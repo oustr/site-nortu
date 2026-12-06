@@ -2,7 +2,7 @@
  * 词汇表页：页头以下整块区域都是列表的滚动视口，筛选板 absolute 浮在它左边。
  * 筛选板与词条列作为一组，整体在页面里居中。
  *
- * 筛选板（圆角深底）第一行是「检索词条」+ 右侧「重置」，
+ * 筛选板（圆角深底）第一行是「检索词条」+ 右侧「重置 / 下载 jsonl」，
  * 下面依次是检索框（左右嵌前缀 / 后缀）、
  * 词 / 释义 / 注解（匹配文本）、全部 / C / N / V / O / U（语块类型），竖着排；
  * 板下一句随机抽样的说明，居中。
@@ -22,6 +22,7 @@ import type {
 } from "react";
 import {
   RiCloseLine,
+  RiDownloadLine,
   RiLoader2Line,
   RiSkipLeftFill,
   RiSkipRightFill,
@@ -34,7 +35,11 @@ import {
 import ScrollArea from "../../components/ScrollArea/ScrollArea.tsx";
 import type { ScrollAreaRef } from "../../components/ScrollArea/ScrollArea.tsx";
 import SiteHeader from "../../components/SiteHeader/SiteHeader.tsx";
-import { loadVocabulary, useVocabulary } from "../../data/vocabulary.ts";
+import {
+  loadVocabulary,
+  useVocabulary,
+  vocabularyUrl,
+} from "../../data/vocabulary.ts";
 import VocabularyWordCard from "./VocabularyWordCard.tsx";
 import {
   buildVocabularyRows,
@@ -239,16 +244,30 @@ const VocabularyPage = () => {
             role="group"
             aria-label="词汇表筛选"
           >
-            {/* 第一行：左上角标题，右上角重置 */}
+            {/* 第一行：左上角标题，右上角重置 + 下载 */}
             <div className={styles.panelHead}>
               <p className={styles.panelTitle}>检索词条</p>
-              <button
-                type="button"
-                className={styles.resetButton}
-                onClick={resetFilters}
-              >
-                重置
-              </button>
+              <div className={styles.panelActions}>
+                <button
+                  type="button"
+                  className={styles.headButton}
+                  onClick={resetFilters}
+                >
+                  重置
+                </button>
+                {/*
+                 * 下载：词表本身就是那份 JSONL，直接指静态资源让浏览器存盘，
+                 * 走原生 download，不做 Blob 中转。
+                 */}
+                <a
+                  className={`${styles.headButton} ${styles.downloadButton}`}
+                  href={vocabularyUrl}
+                  download="Nortu Vocabulary.jsonl"
+                >
+                  <RiDownloadLine size={16} />
+                  jsonl
+                </a>
+              </div>
             </div>
 
             {/*

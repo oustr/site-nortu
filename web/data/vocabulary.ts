@@ -15,6 +15,9 @@
 import { useSyncExternalStore } from "react";
 import vocabularyUrl from "../assets/downloads/nortu-vocabulary.jsonl?url";
 
+/** 词表 JSONL 的静态资源地址：拉取与页面上的「下载」共用同一个 URL */
+export { vocabularyUrl };
+
 /** 一条词条：词卡上要展示的全部字段 */
 export interface WordEntry {
   id: number;

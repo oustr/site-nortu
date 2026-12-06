@@ -4,7 +4,7 @@
  * 词汇表页：页头以下整块区域都是列表的滚动视口，筛选板 absolute 浮在它左边。
  *
  * 筛选板与词条列作为一组在页面里居中：板宽 450、卡片列 430、中间隔 16。
- * 板子是圆角深底：第一行「检索词条」+ 右侧「重置」，下面依次是检索框、
+ * 板子是圆角深底：第一行「检索词条」+ 右侧「重置 / 下载 jsonl」，下面依次是检索框、
  * 匹配文本、语块类型；板下一句随机抽样说明（右对齐）。
  * 卡片列靠列表左侧内距（450 + 16）推出半个组宽，与板子拼起来正好居中。
  */
@@ -75,12 +75,20 @@ $panel-gap: 16px;
   -webkit-user-select: none;
 }
 
-/* 第一行：左边标题，右边重置，两端对齐 */
+/* 第一行：左边标题，右边重置 + 下载，两端对齐 */
 .panelHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+
+/* 右上角按钮组：两枚小胶囊并排靠右，挤的时候也不收缩 */
+.panelActions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
 }
 
 /*
@@ -96,22 +104,24 @@ $panel-gap: 16px;
 }
 
 /*
- * 「重置」：描边小胶囊，宽度只包住字。
+ * 右上角那两枚（重置 / 下载）：描边小胶囊，宽度只包住内容。
+ * 尺寸照下面「匹配文本」那组 chip（32 高、15 号字、圆角 9），
  * 深底上的交互只用白色透明度叠层，不引入新色号。
  */
-.resetButton {
+.headButton {
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  height: 38px;
-  padding: 0 16px;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 10px;
+  border-radius: 9px;
   background: transparent;
   color: t.$ink-dark-2;
   font-family: inherit;
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1;
   letter-spacing: 0.06em;
   cursor: pointer;
@@ -133,6 +143,15 @@ $panel-gap: 16px;
   &:focus-visible {
     outline: 2px solid t.$ink-dark-2;
     outline-offset: 2px;
+  }
+}
+
+/* 下载是链接：去掉默认下划线，图标不参与压缩，与「jsonl」同排居中 */
+.downloadButton {
+  text-decoration: none;
+
+  svg {
+    flex: none;
   }
 }
 

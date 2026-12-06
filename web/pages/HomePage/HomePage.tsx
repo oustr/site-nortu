@@ -13,7 +13,6 @@ import LinkDialog, {
 import LogoDialog from "../../components/LogoDialog/LogoDialog.tsx";
 import NortuLogo from "../../components/NortuLogo/NortuLogo.tsx";
 import styles from "./HomePage.module.scss";
-import vocabularyUrl from "../../assets/downloads/nortu-vocabulary.jsonl?url";
 import textbookPdfUrl from "../../assets/downloads/自由语教材261120a.pdf?url";
 import nozuSansUrl from "../../assets/fonts/nozu-sans-nortu.woff2?url";
 
@@ -42,23 +41,6 @@ interface ResourceLink {
    */
   dialog?: LinkDialogContent;
 }
-
-/** 「自由语词汇表」合并卡：在线词汇表 + JSONL 数据文件 */
-const vocabularyDialog: LinkDialogContent = {
-  title: "自由语词汇表",
-  note: "在线查看，或下载 JSONL 数据文件",
-  items: [
-    {
-      title: "在线词汇表",
-      href: "https://workbuddy.link/p/Ujsotr3QgY8wHUXIXHXgvN?source=2",
-    },
-    {
-      title: "JSONL数据文件",
-      href: vocabularyUrl,
-      download: "Nortu Vocabulary.jsonl",
-    },
-  ],
-};
 
 /** 「自由语教材」合并卡：在线教材 + PDF 文件 */
 const textbookDialog: LinkDialogContent = {
@@ -95,7 +77,8 @@ const sections: ResourceSection[] = [
         {
           title: "自由语词汇表",
           author: "nosto",
-          dialog: vocabularyDialog,
+          /* 站内词汇表页：搜索、筛选、下载 JSONL 都在那一页 */
+          to: "/vocabulary",
         },
         {
           title: "自由语语法",
