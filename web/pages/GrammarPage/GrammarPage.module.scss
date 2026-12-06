@@ -91,14 +91,20 @@ $sidebar-bg: #3b3b3b;
   letter-spacing: 0.02em;
 }
 
-/* 站内导航：首页 / 语法；只有当前页那一项带底色 */
+/* 站内导航：首页 / 语法；只有当前页那一项带底色，两项之间不留缝 */
 .nav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 0;
 }
 
+/*
+ * 导航项：自身不画底色，底色由 HoverFill 的两块浮底负责（悬停一层、当前页一层）。
+ * 这里只留字色，并抬到浮底之上，免得被半透明底色蒙住。
+ */
 .navLink {
+  position: relative;
+  z-index: 1;
   padding: 6px 12px;
   border-radius: 8px;
   color: t.$ink-dark-2;
@@ -107,12 +113,9 @@ $sidebar-bg: #3b3b3b;
   letter-spacing: 0.04em;
   text-decoration: none;
   white-space: nowrap;
-  transition:
-    background-color 180ms,
-    color 180ms;
+  transition: color 180ms;
 
   &:hover {
-    background-color: rgba(255, 255, 255, 0.08);
     color: t.$ink-dark-1;
   }
 
@@ -122,14 +125,9 @@ $sidebar-bg: #3b3b3b;
   }
 }
 
-/* 当前页：浅底 + 更亮的字，与左列选中态同一套 */
+/* 当前页：只提亮字色；底色交给 HoverFill，换页时它是滑过去的 */
 .navLinkActive {
-  background-color: rgba(255, 255, 255, 0.14);
   color: t.$ink-dark-1;
-
-  &:hover {
-    background-color: rgba(255, 255, 255, 0.18);
-  }
 }
 
 /*
@@ -228,10 +226,12 @@ $sidebar-bg: #3b3b3b;
 }
 
 /*
- * 篇目卡：默认什么也不画，悬停只浮一层浅底，选中态只多一层更亮的底——
- * 三档都不画边框。
+ * 篇目卡：自身不画底色（悬停 / 选中那两层底由 HoverFill 画），只留字色；
+ * 抬到浮底之上，文字才不会被半透明底色压灰。卡与卡之间、四边都不画边框。
  */
 .card {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex: none;
   align-items: center;
@@ -248,12 +248,9 @@ $sidebar-bg: #3b3b3b;
   text-align: left;
   cursor: pointer;
   user-select: none;
-  transition:
-    background-color 180ms,
-    color 180ms;
+  transition: color 180ms;
 
   &:hover {
-    background-color: rgba(255, 255, 255, 0.08);
     color: t.$ink-dark-1;
   }
 
@@ -263,14 +260,9 @@ $sidebar-bg: #3b3b3b;
   }
 }
 
-/* 选中态：只有背景，不描边 */
+/* 选中态：只提亮字色；底色由 HoverFill 滑过来 */
 .cardActive {
-  background-color: rgba(255, 255, 255, 0.14);
   color: t.$ink-dark-1;
-
-  &:hover {
-    background-color: rgba(255, 255, 255, 0.18);
-  }
 }
 
 /*

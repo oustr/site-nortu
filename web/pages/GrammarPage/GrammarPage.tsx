@@ -15,6 +15,7 @@ import { Link, useLocation } from "react-router-dom";
 import { RiArrowRightLine, RiShareLine } from "@remixicon/react";
 import ContactDialog from "../../components/ContactDialog/ContactDialog.tsx";
 import DotBackground from "../../components/DotBackground/DotBackground.tsx";
+import HoverFill from "../../components/HoverFill/HoverFill.tsx";
 import NortuLogo from "../../components/NortuLogo/NortuLogo.tsx";
 import ScrollArea from "../../components/ScrollArea/ScrollArea.tsx";
 import type { ScrollAreaRef } from "../../components/ScrollArea/ScrollArea.tsx";
@@ -91,6 +92,15 @@ const GrammarPage = () => {
   /** 正文卡上方那张标题卡的字：旧入口用固定标题，其余取当前篇名 */
   const title = isWorkbuddy ? "WorkBuddy链接版" : activeDoc?.title;
 
+  /** 页头导航里当前页那一项的序号：交给 HoverFill 把选中底滑过去 */
+  const navActiveIndex = NAV_ITEMS.findIndex((item) =>
+    item.to === "/" ? pathname === "/" : pathname.startsWith(item.to),
+  );
+  /** 左列篇目里选中那一项的序号；切到旧入口时为 -1（那一条没有底色） */
+  const docActiveIndex = grammarDocs.findIndex(
+    (doc) => doc.key === activeDoc?.key,
+  );
+
   return (
     <div className={styles.page}>
       <DotBackground />
@@ -104,10 +114,15 @@ const GrammarPage = () => {
           </Link>
         </h1>
 
-        <nav className={styles.nav} aria-label="站内导航">
-          {NAV_ITEMS.map((item) => {
-            const active =
-              item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
+        {/* 站内导航：底色由 HoverFill 的两块浮底画，换页时滑过去 */}
+        <HoverFill
+          className={styles.nav}
+          role="navigation"
+          aria-label="站内导航"
+          activeIndex={navActiveIndex}
+        >
+          {NAV_ITEMS.map((item, index) => {
+            const active = index === navActiveIndex;
             return (
               <Link
                 key={item.to}
@@ -121,7 +136,7 @@ const GrammarPage = () => {
               </Link>
             );
           })}
-        </nav>
+        </HoverFill>
 
         {/* 最右边：联系方式入口，点开复用首页那个弹窗 */}
         <button
@@ -138,9 +153,15 @@ const GrammarPage = () => {
         {/* 左列：上面篇目自己滚，下面的旧入口卡钉在左下角 */}
         <div className={styles.sidebar}>
           <ScrollArea className={styles.sidebarScroll}>
-            <nav className={styles.sidebarList} aria-label="语法篇目">
-              {grammarDocs.map((doc) => {
-                const active = doc.key === activeDoc?.key;
+            {/* 篇目列：选中底与悬停底都由 HoverFill 画，切篇时滑过去 */}
+            <HoverFill
+              className={styles.sidebarList}
+              role="navigation"
+              aria-label="语法篇目"
+              activeIndex={docActiveIndex}
+            >
+              {grammarDocs.map((doc, index) => {
+                const active = index === docActiveIndex;
                 return (
                   <button
                     key={doc.key}
@@ -153,7 +174,7 @@ const GrammarPage = () => {
                   </button>
                 );
               })}
-            </nav>
+            </HoverFill>
           </ScrollArea>
 
           {/* 旧入口只是一行文字：没有按钮外观，也没有选中态 */}

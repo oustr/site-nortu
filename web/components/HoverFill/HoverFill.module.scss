@@ -1,0 +1,40 @@
+/*
+ * HoverFill 的两块浮底：选中底与悬停底。
+ * 位置、尺寸、底色都由组件量完矩形后写成内联样式，这里只管过渡和外形；
+ * 圆角与页头导航、左列篇目卡保持一致（8px）。
+ */
+
+$ease: cubic-bezier(0.32, 0.72, 0, 1);
+$duration: 250ms;
+
+.root {
+  position: relative;
+}
+
+/*
+ * 浮底：不吃指针，垫在项下面（项自己 `position: relative; z-index: 1`）。
+ * 宽高和位移一起过渡，跨项时就是「同一个底被拉过去」——与某组件库的做法一致：
+ * 不留空隙硬切，也不让两块底同时出现。
+ */
+.layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-radius: 8px;
+  background-color: transparent;
+  pointer-events: none;
+  will-change: transform;
+  transition:
+    width $duration $ease,
+    height $duration $ease,
+    transform $duration $ease,
+    background-color $duration $ease,
+    opacity 160ms linear;
+}
+
+/* 选中底：组件挂上后再按选中项显出来（首帧直接落位，不淡入） */
+.active {
+  opacity: 0;
+}
