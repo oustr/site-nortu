@@ -71,14 +71,15 @@ const SiteHeader = () => {
         <div className={styles.actions}>
           {/*
            * 字符转换：按钮上直接写「ij → ıʒ」，一眼看出按下去会换什么。
-           * 开关是全局的，存 localStorage；目前只有词汇表的搜索框接这条线。
+           * 开关是全局的，存 localStorage，按一下裸 Tab 也能切；
+           * 目前只有词汇表的搜索框接这条线。
            */}
           <button
             type="button"
             className={styles.convertButton}
             aria-pressed={nortuZogi}
             onClick={toggleNortuZogi}
-            aria-label="字符转换：ij 转为 ıʒ（影响词汇表搜索）"
+            aria-label="字符转换：ij 转为 ıʒ（影响词汇表搜索），也可按 Tab 切换"
           >
             <span className={styles.convertGlyph}>ij</span>
             <RiArrowRightLine

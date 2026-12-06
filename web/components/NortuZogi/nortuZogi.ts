@@ -1,5 +1,6 @@
 /**
- * 字符转换（Nortu zogı）开关：页头那枚 i → ı 按钮控制，词汇表的搜索框按它换字。
+ * 字符转换（Nortu zogı）开关：页头那枚 i → ı 按钮控制，全站按一下裸 `Tab` 也能切。
+ * 词汇表的搜索框按它换字。
  *
  * 键盘上照原样敲的是 ASCII（`i`），落地词形要的却是 `ı`——开关打开后，每敲下这几个键
  * 都先换成 Nortu 的写法再落进输入框：`i→ı`、`j→ʒ`、`[→｢`、`]→｣`、`<→‹`、`>→›`、`` `→· ``。
@@ -77,6 +78,28 @@ if (typeof window !== "undefined") {
     emit();
   });
 }
+
+/**
+ * 全站 Tab 快捷键：按一下裸 `Tab` 就在开 / 关之间来回。
+ *
+ * 由 `App` 挂一次（首页没有页头、不会引入本模块，光靠页头组件挂不住）；
+ * 监听挂在 window 上，任何页面、焦点在哪儿都生效（搜索框里也一样）。
+ * 只认裸 Tab——带 Ctrl / Alt / Meta 的组合留给系统，Shift+Tab 仍按原样反向走焦点；
+ * 输入法组字中的 Tab 不拦。裸 Tab 默认会移焦点，这里 preventDefault 掉，
+ * 让这一下只做开关。返回卸载函数：热更 / 严格模式重复挂载都不会攒出多个监听。
+ */
+export const installNortuZogiHotkey = (): (() => void) => {
+  const onKeyDown = (event: KeyboardEvent): void => {
+    if (event.key !== "Tab") return;
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (event.isComposing) return;
+    event.preventDefault();
+    toggleNortuZogi();
+  };
+
+  window.addEventListener("keydown", onKeyDown);
+  return () => window.removeEventListener("keydown", onKeyDown);
+};
 
 /** 没有真实按键事件的场合（回填、粘贴）用：把一段 ASCII 直接换成落地字符 */
 export const toNortuZogi = (text: string): string =>
