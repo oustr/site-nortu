@@ -9,7 +9,7 @@
 - Tailwind CSS v4（`@tailwindcss/vite` 插件；无 `tailwind.config.js`）：`web/index.css` 只留 `@import "tailwindcss"` 与 base
 - Sass（`sass`，Vite 内置编译）：页面样式写 `*.module.scss`，灰阶 token 在 `web/styles/_tokens.scss`
 - 字体：全站默认 Nozu Sans for Nortu，自托管在 `web/assets/fonts/nozu-sans-nortu.woff2`，`@font-face` 与 `--font-sans` 写在 `web/index.css`
-- 可下载资源：词汇表 `web/assets/downloads/nortu-vocabulary.jsonl`、字体 `web/assets/fonts/nozu-sans-nortu.woff2`；首页「基建」里用 `?url` 导入地址，以 `<a download>` 直接存盘（存盘文件名写在 `download` 属性里，与仓库内文件名无关）
+- 可下载资源：词汇表 `web/assets/downloads/nortu-vocabulary.jsonl`（beta，开发中）与 `web/assets/downloads/nortu-vocabulary-20261106.jsonl`（2026-11-06 定稿快照，最新正式）、字体 `web/assets/fonts/nozu-sans-nortu.woff2`；首页「基建」里用 `?url` 导入地址，以 `<a download>` 直接存盘（存盘文件名写在 `download` 属性里，与仓库内文件名无关）。词汇表页顶部的版本卡点开 `VocabularyVersionDialog` 选版本，列表与「下载 jsonl」一起跟着换；版本表写在 `web/data/vocabulary.ts` 的 `VOCABULARY_VERSIONS`，最新那一版定稿自动挂「最新正式」
 - 语法稿：`web/assets/grammar/*.nobject.json`（nobject 格式的稿子原样放进来即可），构建时随语法页 chunk 打包；正文里的词 hover 会弹词条卡，数据复用上面那份词汇表
 - 滚动条：`overlayscrollbars` + `overlayscrollbars-react`，全站只有 `web/components/ScrollArea/` 这一份皮肤；整页、语法页左右两栏、关系图、三个弹窗都用它，新写滚动区请改用 `<ScrollArea>`，别再写原生 `overflow: auto`。整页那层钉在 `App.tsx` 的 `.viewport`（`100dvh`），文档本身不再滚动；窄窗的横向滚动也走这一层（内容层 `.viewportContent` 保留 1000px 宽度下限，`html/body` 不再写 `min-width`，否则会冒出原生横条）；触屏设备（`hover: none` + `pointer: coarse`）不初始化 OverlayScrollbars，组件退化成 `overflow: auto` 的外壳，滚动条交给系统
 - 图标：`@remixicon/react`

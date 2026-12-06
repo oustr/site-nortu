@@ -4,7 +4,8 @@
  * 词汇表页：页头以下整块区域都是列表的滚动视口，筛选板 absolute 浮在它左边。
  *
  * 筛选板与词条列作为一组在页面里居中：板宽 450、卡片列 430、中间隔 16。
- * 板子是圆角深底：第一行「检索词条」+ 右侧「重置 / 下载 jsonl」，下面依次是检索框、
+ * 板子上面是一条同色（#3b3b3b）的版本卡（左「版本：…」+ 状态标签，右切换箭头），
+ * 板子本身是圆角深底：第一行「检索词条」+ 右侧「重置 / 下载 jsonl」，下面依次是检索框、
  * 匹配文本、语块类型；板下一句随机抽样说明（右对齐）。
  * 卡片列靠列表左侧内距（450 + 16）推出半个组宽，与板子拼起来正好居中。
  */
@@ -56,6 +57,94 @@ $panel-gap: 16px;
   width: $panel-width;
   /* 说明与空白处不拦滚轮：板子之外滚起来和列表连成一片 */
   pointer-events: none;
+}
+
+/*
+ * 版本卡：压在筛选板上面的一长条，底色与板子同一号 #3b3b3b。
+ * 左边「版本：…」+ 状态标签，右边一枚左右箭头；整条就是一个按钮（开版本弹窗）。
+ * 高度 52 比板子里的控件高一档，与板子同宽，两枚拼成一列、间距沿用板列的 12。
+ */
+.versionCard {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 52px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background-color: #3b3b3b;
+  color: t.$ink-dark-1;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  /* 板列整体不拦事件，这一条要能点 */
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 160ms;
+
+  &:hover {
+    background-color: #464646;
+  }
+
+  &:active {
+    background-color: #525252;
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-dark-2;
+    outline-offset: 2px;
+  }
+
+  /* 悬停时箭头跟着提亮一档，提示这一整条可点 */
+  &:hover .versionSwap {
+    color: t.$ink-dark-1;
+  }
+}
+
+/* 左边那截「版本：20261106」：不参与压缩，标签跟在它后面 */
+.versionText {
+  flex: none;
+  white-space: nowrap;
+}
+
+/*
+ * 状态标签：正式 = 实底浅块（已定稿），开发中 = 虚线描边（还在改）。
+ * 字号比正文小一档，高度与词性小标签同一量级。
+ */
+.versionTag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: t.$ink-dark-1;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+
+  &[data-channel="dev"] {
+    border-color: rgba(255, 255, 255, 0.24);
+    border-style: dashed;
+    background-color: transparent;
+    color: t.$ink-dark-3;
+  }
+}
+
+/* 右侧的切换箭头：贴右边，颜色最浅一档，悬停由卡片统一提亮 */
+.versionSwap {
+  flex: none;
+  margin-left: auto;
+  color: t.$ink-dark-3;
+  transition: color 160ms;
 }
 
 /* 板子本体：深底圆角，不描边也不投影 */
@@ -516,11 +605,12 @@ $panel-gap: 16px;
 /*
  * 空态：一句道歉 + 一行建议。
  * 水平落在卡片列中线（页中线 + (板宽 + 间距) / 2）；
- * 垂直与筛选板的中线对齐——板顶 20、板高 280，中心落在 20 + 140 = 160。
+ * 垂直与筛选板的中线对齐——板顶 20 + 版本卡 52 + 间距 12 = 84，板高 270，
+ * 中心落在 84 + 135 = 219。
  */
 .noticeBox {
   position: absolute;
-  top: 160px;
+  top: 219px;
   left: calc(50% + 233px);
   display: flex;
   flex-direction: column;

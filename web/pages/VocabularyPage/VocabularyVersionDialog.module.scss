@@ -1,0 +1,218 @@
+@use "../../styles/tokens" as t;
+
+/*
+ * 词表版本弹窗：整页压暗一层，正中一块白卡。
+ * 卡里一版一行——浅灰底的行，左边版本名 + 状态标签，选中那行挂对勾。
+ */
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: rgba(19, 19, 19, 0.36);
+  animation: overlay-in 180ms ease-out;
+}
+
+/*
+ * 版本只有两三行，不需要滚动宿主。壳与首页「自由语教材」弹窗同一套：
+ * 内距 26 / 28、圆角 16、跳转条同款浅灰实底。
+ */
+.dialog {
+  width: 100%;
+  max-width: 400px;
+  padding: 26px 28px 28px;
+  border: 1px solid t.$line-strong;
+  border-radius: 16px;
+  background-color: t.$surface;
+  color: t.$ink-1;
+  box-shadow: 0 24px 56px rgba(19, 19, 19, 0.2);
+  animation: dialog-in 220ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title {
+  margin: 0;
+  font-size: 20px;
+  /* 字体只有 400 一个字重，写 500 只会触发合成加粗 */
+  font-weight: 400;
+  line-height: 28px;
+  letter-spacing: 0.02em;
+}
+
+/* 关闭钮：与联系方式弹窗同一枚方钮 */
+.close {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid t.$line;
+  border-radius: 8px;
+  background-color: t.$surface;
+  color: t.$ink-3;
+  cursor: pointer;
+  transition:
+    background-color 160ms,
+    border-color 160ms,
+    color 160ms;
+
+  &:hover {
+    border-color: t.$line-strong;
+    background-color: t.$paper;
+    color: t.$ink-1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-3;
+    outline-offset: 2px;
+  }
+}
+
+/* 标题下的一句注解：位置与「自由语教材」弹窗的说明一致（浅灰小字，距标题 16） */
+.subtitle {
+  margin: 16px 0 0;
+  color: t.$ink-4;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+}
+
+/* 版本列表：一版一行，行与行之间留 8；有注解时注解已经隔开，再收一点 */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.subtitle + .list {
+  margin-top: 12px;
+}
+
+/*
+ * 一行版本：整行都是按钮，样式照首页「自由语教材」弹窗的跳转条——
+ * 浅灰实底、内距 14 / 16、悬停压深一档。
+ * 选中与未选中都是这个实底，只在选中那行多一道描边，右端再挂一枚对勾。
+ */
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background-color: t.$paper;
+  color: t.$ink-1;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 180ms,
+    border-color 160ms;
+
+  &:hover {
+    background-color: t.$line;
+  }
+
+  /* 选中：实底再压深一档（比悬停的 $line 还深），加一道描边 */
+  &[data-selected="true"] {
+    border-color: t.$ink-5;
+    background-color: #e0e0e0;
+
+    &:hover {
+      background-color: #d9d9d9;
+    }
+
+    /* 实底标签本来也是这一档灰，压深后换成白底才不会糊进背景；虚线的开发中标签照旧透明 */
+    .tag:not([data-channel="dev"]) {
+      background-color: t.$surface;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-3;
+    outline-offset: 2px;
+  }
+}
+
+.optionLabel {
+  flex: none;
+  white-space: nowrap;
+}
+
+/*
+ * 状态标签：浅底上的版本标签——正式 / 最新正式 = 实底浅灰块，
+ * 开发中 = 虚线描边、字更浅一档（与版本卡上的两个形态一一对应）。
+ */
+.tag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background-color: t.$line-strong;
+  color: t.$ink-2;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+
+  &[data-channel="dev"] {
+    border-color: t.$line-strong;
+    border-style: dashed;
+    background-color: transparent;
+    color: t.$ink-3;
+  }
+}
+
+/* 对勾：贴右端，比版本名浅一档，只做「当前是这个」的标记 */
+.check {
+  flex: none;
+  margin-left: auto;
+  color: t.$ink-3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .dialog {
+    animation: none;
+  }
+}

@@ -2,7 +2,11 @@
  * 词汇表页：页头以下整块区域都是列表的滚动视口，筛选板 absolute 浮在它左边。
  * 筛选板与词条列作为一组，整体在页面里居中。
  *
- * 筛选板（圆角深底）第一行是「检索词条」+ 右侧「重置 / 下载 jsonl」，
+ * 筛选板（圆角深底）之上还有一张同样深底的版本卡：左边「版本：…」+ 状态标签，
+ * 右边一枚左右箭头，点一下弹出 `VocabularyVersionDialog` 在里面挑版本（beta ↔ 20261106）；
+ * 切到哪一版，列表读哪一份词表、「下载 jsonl」也换哪一份。
+ *
+ * 筛选板第一行是「检索词条」+ 右侧「重置 / 下载 jsonl」，
  * 下面依次是检索框（左右嵌前缀 / 后缀）、
  * 词 / 释义 / 注解（匹配文本）、全部 / C / N / V / O / U（语块类型），竖着排；
  * 板下一句随机抽样的说明，居中。
@@ -21,6 +25,7 @@ import type {
   WheelEvent as ReactWheelEvent,
 } from "react";
 import {
+  RiArrowLeftRightFill,
   RiCloseLine,
   RiDownloadLine,
   RiLoader2Line,
@@ -36,10 +41,14 @@ import ScrollArea from "../../components/ScrollArea/ScrollArea.tsx";
 import type { ScrollAreaRef } from "../../components/ScrollArea/ScrollArea.tsx";
 import SiteHeader from "../../components/SiteHeader/SiteHeader.tsx";
 import {
+  DEFAULT_VOCABULARY_VERSION,
+  getVocabularyVersion,
   loadVocabulary,
   useVocabulary,
-  vocabularyUrl,
+  vocabularyVersionTag,
 } from "../../data/vocabulary.ts";
+import type { VocabularyVersionId } from "../../data/vocabulary.ts";
+import VocabularyVersionDialog from "./VocabularyVersionDialog.tsx";
 import VocabularyWordCard from "./VocabularyWordCard.tsx";
 import {
   buildVocabularyRows,
@@ -73,7 +82,14 @@ const SCOPE_ITEMS: readonly {
 ];
 
 const VocabularyPage = () => {
-  const vocabulary = useVocabulary();
+  /** 当前看哪一版词表：在版本弹窗里挑，挑到哪版读哪版，拉过的版本留在缓存里 */
+  const [versionId, setVersionId] = useState<VocabularyVersionId>(
+    DEFAULT_VOCABULARY_VERSION,
+  );
+  const version = getVocabularyVersion(versionId);
+  const vocabulary = useVocabulary(versionId);
+  /** 版本弹窗开着没有：版本卡只负责打开它，切换都在弹窗里做 */
+  const [versionDialogOpen, setVersionDialogOpen] = useState(false);
   const nortuZogi = useNortuZogi();
 
   const [query, setQuery] = useState("");
@@ -88,10 +104,10 @@ const VocabularyPage = () => {
   /** 右列滚动框：切换筛选时滚回顶部 */
   const listRef = useRef<ScrollAreaRef | null>(null);
 
-  /** 词表与页面一起预热：拉到之后卡片自动铺开 */
+  /** 词表与页面一起预热：拉到之后卡片自动铺开；切版本时拉另一份 */
   useEffect(() => {
-    void loadVocabulary();
-  }, []);
+    void loadVocabulary(versionId);
+  }, [versionId]);
 
   /** 索引行：词表就绪后只归一化一次，后面每次敲字只做 `includes` */
   const rows = useMemo(() => buildVocabularyRows(vocabulary), [vocabulary]);
@@ -121,14 +137,15 @@ const VocabularyPage = () => {
   const visible = useMemo(() => matches.slice(0, shown), [matches, shown]);
 
   /*
-   * 关键词或筛选一变就回顶部、并把分页收回第一批：
-   * 否则换了搜索词还停在上一次滚到一半的位置，看不出结果从头开始了。
+   * 关键词、筛选或版本一变就回顶部、并把分页收回第一批：
+   * 否则换了搜索词 / 换了词表还停在上一次滚到一半的位置，看不出结果从头开始了。
    */
   useEffect(() => {
     setShown(PAGE_SIZE);
     const viewport = listRef.current?.scrollElement();
     if (viewport) viewport.scrollTop = 0;
   }, [
+    versionId,
     needle,
     flags.startsWith,
     flags.endsWith,
@@ -193,6 +210,19 @@ const VocabularyPage = () => {
     inputRef.current?.focus();
   }, []);
 
+  /** 版本卡只负责开弹窗，切换都在弹窗里做 */
+  const openVersionDialog = useCallback(() => setVersionDialogOpen(true), []);
+  const closeVersionDialog = useCallback(
+    () => setVersionDialogOpen(false),
+    [],
+  );
+
+  /** 弹窗里选中某一版：换数据并关窗；滚动位置与分页由跟着 `versionId` 的 effect 复位 */
+  const selectVersion = useCallback((id: VocabularyVersionId) => {
+    setVersionId(id);
+    setVersionDialogOpen(false);
+  }, []);
+
   /**
    * 筛选板浮在滚动区上：滚轮落在板子上时手动转给列表，
    * 免得「页头以下整块都能滚」在板子上断开。
@@ -235,10 +265,31 @@ const VocabularyPage = () => {
       <div className={styles.body}>
         {/*
          * 筛选板：absolute 浮在词条列左侧，列表怎么滚它都不动。
-         * 第一行是「检索词条」+ 重置，其余控件竖着排在下面；
+         * 板子上面是一张版本卡，第一行是「检索词条」+ 重置，其余控件竖着排在下面；
          * 板子底下再挂一句随机抽样的说明。
          */}
         <div className={styles.filterDock} onWheel={forwardWheel}>
+          {/*
+           * 版本卡：深底一长条，左边「版本：…」+ 状态标签，右边一枚左右箭头。
+           * 整条就是一个按钮——点哪儿都开版本弹窗，切换在弹窗里做。
+           */}
+          <button
+            type="button"
+            className={styles.versionCard}
+            onClick={openVersionDialog}
+            aria-haspopup="dialog"
+            aria-expanded={versionDialogOpen}
+            aria-label={`词表版本 ${version.label}（${vocabularyVersionTag(
+              version,
+            )}），点击切换版本`}
+          >
+            <span className={styles.versionText}>版本：{version.label}</span>
+            <span className={styles.versionTag} data-channel={version.channel}>
+              {vocabularyVersionTag(version)}
+            </span>
+            <RiArrowLeftRightFill className={styles.versionSwap} size={18} />
+          </button>
+
           <div
             className={styles.filterPanel}
             role="group"
@@ -257,12 +308,12 @@ const VocabularyPage = () => {
                 </button>
                 {/*
                  * 下载：词表本身就是那份 JSONL，直接指静态资源让浏览器存盘，
-                 * 走原生 download，不做 Blob 中转。
+                 * 走原生 download，不做 Blob 中转；下的是当前选中版本那一份。
                  */}
                 <a
                   className={`${styles.headButton} ${styles.downloadButton}`}
-                  href={vocabularyUrl}
-                  download="Nortu Vocabulary.jsonl"
+                  href={version.url}
+                  download={version.downloadName}
                 >
                   <RiDownloadLine size={16} />
                   jsonl
@@ -405,6 +456,13 @@ const VocabularyPage = () => {
           </div>
         </ScrollArea>
       </div>
+
+      <VocabularyVersionDialog
+        open={versionDialogOpen}
+        versionId={versionId}
+        onSelect={selectVersion}
+        onClose={closeVersionDialog}
+      />
     </div>
   );
 };
