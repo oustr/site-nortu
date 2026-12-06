@@ -1,0 +1,25 @@
+@use "../../styles/tokens" as t;
+
+/*
+ * 词汇表页：顶一条深色页头（共用 SiteHeader），页头以下整块留空——
+ * 词汇内容与侧边栏后面再补。页面钉在一屏里，将来内容多了再由内容区自己滚。
+ */
+
+.page {
+  position: relative;
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  flex-direction: column;
+  background-color: t.$paper;
+  color: t.$ink-1;
+  overflow: hidden;
+}
+
+/* 页头以下：先是一块空的纸色区域，点阵从下面透上来 */
+.body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+}

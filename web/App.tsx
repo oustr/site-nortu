@@ -10,6 +10,9 @@ import styles from "./App.module.scss";
  */
 const TestPage = lazy(() => import("./pages/TestPage/TestPage.tsx"));
 const GrammarPage = lazy(() => import("./pages/GrammarPage/GrammarPage.tsx"));
+const VocabularyPage = lazy(
+  () => import("./pages/VocabularyPage/VocabularyPage.tsx")
+);
 
 /**
  * 站点挂在 GitHub Pages 项目页 /nortu/ 下：构建时 base 是 /nortu/，dev/preview 是 /。
@@ -47,6 +50,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/grammar" element={<GrammarPage />} />
+            <Route path="/vocabulary" element={<VocabularyPage />} />
             <Route path="/test" element={<TestPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

@@ -11,14 +11,12 @@
  * 就排成十张跳转卡。
  */
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { RiArrowRightLine, RiShareLine } from "@remixicon/react";
-import ContactDialog from "../../components/ContactDialog/ContactDialog.tsx";
+import { RiArrowRightLine } from "@remixicon/react";
 import DotBackground from "../../components/DotBackground/DotBackground.tsx";
 import HoverFill from "../../components/HoverFill/HoverFill.tsx";
-import NortuLogo from "../../components/NortuLogo/NortuLogo.tsx";
 import ScrollArea from "../../components/ScrollArea/ScrollArea.tsx";
 import type { ScrollAreaRef } from "../../components/ScrollArea/ScrollArea.tsx";
+import SiteHeader from "../../components/SiteHeader/SiteHeader.tsx";
 import GrammarDocView from "./GrammarDocView";
 import { grammarDocs } from "./grammar.data";
 import { grammarLinkItems } from "./grammar.links";
@@ -27,12 +25,6 @@ import styles from "./GrammarPage.module.scss";
 
 /** 左列那张「WorkBuddy链接版」的 key：和稿子文件路径不会撞 */
 const WORKBUDDY_KEY = "workbuddy";
-
-/** 页头导航：首页与语法；`/` 要全等匹配，否则任何路径都会被它命中 */
-const NAV_ITEMS = [
-  { label: "首页", to: "/" },
-  { label: "语法", to: "/grammar" },
-];
 
 /** 旧入口的十张跳转卡：点任意一条在新标签页打开 */
 const WorkBuddyLinks = () => (
@@ -59,15 +51,10 @@ const WorkBuddyLinks = () => (
 );
 
 const GrammarPage = () => {
-  /** 当前路径：页头导航靠它判断选中哪一项 */
-  const { pathname } = useLocation();
   /** 当前选中的篇目（默认第一篇） */
   const [activeKey, setActiveKey] = useState(grammarDocs[0]?.key ?? "");
   /** 稿纸那层滚动框：切篇要把它滚回顶部 */
   const paperRef = useRef<ScrollAreaRef | null>(null);
-  /** 页头最右边的联系方式钮：复用首页那个弹窗 */
-  const [contactOpen, setContactOpen] = useState(false);
-  const closeContact = useCallback(() => setContactOpen(false), []);
 
   /** 词表与页面一起预热：拉到之后各枚语块自己换字 */
   useEffect(() => {
@@ -92,10 +79,6 @@ const GrammarPage = () => {
   /** 正文卡上方那张标题卡的字：旧入口用固定标题，其余取当前篇名 */
   const title = isWorkbuddy ? "WorkBuddy链接版" : activeDoc?.title;
 
-  /** 页头导航里当前页那一项的序号：交给 HoverFill 把选中底滑过去 */
-  const navActiveIndex = NAV_ITEMS.findIndex((item) =>
-    item.to === "/" ? pathname === "/" : pathname.startsWith(item.to),
-  );
   /** 左列篇目里选中那一项的序号；切到旧入口时为 -1（那一条没有底色） */
   const docActiveIndex = grammarDocs.findIndex(
     (doc) => doc.key === activeDoc?.key,
@@ -105,49 +88,8 @@ const GrammarPage = () => {
     <div className={styles.page}>
       <DotBackground />
 
-      <header className={styles.header}>
-        {/* 品牌：点回首页，logo 与「Nortu」垂直居中 */}
-        <h1 className={styles.brandHeading}>
-          <Link to="/" className={styles.brand} aria-label="Nortu 自由语首页">
-            <NortuLogo className={styles.brandLogo} />
-            <span className={styles.brandName}>Nortu</span>
-          </Link>
-        </h1>
-
-        {/* 站内导航：底色由 HoverFill 的两块浮底画，换页时滑过去 */}
-        <HoverFill
-          className={styles.nav}
-          role="navigation"
-          aria-label="站内导航"
-          activeIndex={navActiveIndex}
-        >
-          {NAV_ITEMS.map((item, index) => {
-            const active = index === navActiveIndex;
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                className={`${styles.navLink} ${
-                  active ? styles.navLinkActive : ""
-                }`}
-                aria-current={active ? "page" : undefined}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </HoverFill>
-
-        {/* 最右边：联系方式入口，点开复用首页那个弹窗 */}
-        <button
-          type="button"
-          className={styles.contactButton}
-          onClick={() => setContactOpen(true)}
-          aria-label="联系方式"
-        >
-          <RiShareLine size={18} />
-        </button>
-      </header>
+      {/* 页头：全站共用，导航选中态与联系方式弹窗都在组件内部处理 */}
+      <SiteHeader />
 
       <div className={styles.body}>
         {/* 左列：上面篇目自己滚，下面的旧入口卡钉在左下角 */}
@@ -233,8 +175,6 @@ const GrammarPage = () => {
           </div>
         </ScrollArea>
       </div>
-
-      <ContactDialog open={contactOpen} onClose={closeContact} />
     </div>
   );
 };

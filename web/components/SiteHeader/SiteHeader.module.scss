@@ -1,0 +1,140 @@
+@use "../../styles/tokens" as t;
+
+/*
+ * 页头：深底浅字、通栏；左边是品牌（logo + 自由语），紧跟着站内导航，
+ * 最右边是联系方式。高度固定 56px，页面内容在它下面排。
+ */
+
+$header-bg: #333333;
+
+.header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 28px;
+  height: 56px;
+  /*
+   * 左边距对齐左列文字的左缘：12 列表留白 + 12 卡片内边距；
+   * 右边只留 12px，让最右边的联系方式钮更贴边一些。
+   */
+  padding: 0 12px 0 24px;
+  background-color: $header-bg;
+  color: t.$ink-dark-1;
+}
+
+/* 品牌外面那层 h1：只是个语义容器，不参与排版 */
+.brandHeading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: inherit;
+}
+
+/* 品牌：标记与「Nortu」垂直居中对齐 */
+.brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  color: t.$ink-dark-1;
+  text-decoration: none;
+  transition: opacity 160ms;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-dark-2;
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+}
+
+.brandLogo {
+  display: block;
+  width: 29px;
+  height: 23px;
+}
+
+.brandName {
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 28px;
+  letter-spacing: 0.02em;
+}
+
+/* 站内导航：首页 / 语法 / 词汇表；只有当前页那一项带底色，项与项之间不留缝 */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+/*
+ * 导航项：自身不画底色，底色由 HoverFill 的两块浮底负责（悬停一层、当前页一层）。
+ * 这里只留字色，并抬到浮底之上，免得被半透明底色蒙住。
+ */
+.navLink {
+  position: relative;
+  z-index: 1;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: t.$ink-dark-2;
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 180ms;
+
+  &:hover {
+    color: t.$ink-dark-1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-dark-2;
+    outline-offset: 2px;
+  }
+}
+
+/* 当前页：只提亮字色；底色交给 HoverFill，换页时它是滑过去的 */
+.navLinkActive {
+  color: t.$ink-dark-1;
+}
+
+/*
+ * 页头最右边的联系方式钮：`margin-left: auto` 把它推到另一端，
+ * 与左侧的品牌 / 导航分开。页头本来就是深底，所以这里不画边框、只用悬停那层浅底，
+ * 和导航项同一套手感；尺寸与导航项等高（34px），在 56px 的页头里垂直居中。
+ */
+.contactButton {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-left: auto;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  color: t.$ink-dark-2;
+  cursor: pointer;
+  transition:
+    background-color 180ms,
+    color 180ms;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: t.$ink-dark-1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-dark-2;
+    outline-offset: 2px;
+  }
+}
