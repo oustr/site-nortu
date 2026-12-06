@@ -1,23 +1,21 @@
 @use "../../styles/tokens" as t;
 
 /*
- * 词汇表页：左边 280px 一块深底「操作区」，右边一列词条卡。
+ * 词汇表页：页头以下整块区域都是列表的滚动视口，筛选板 absolute 浮在它左边。
  *
- * 左列比语法页宽一档（那里是 200px 的篇目导航）——它装的是搜索框与两组筛选标签，
- * 控件竖着排，「重置」跟在最后一行。右列一列 430px 的卡，在剩余宽度里居中；
- * 窗口窄过 280 + 470 = 750 时由右列横向滚动，不把卡片压窄。
- *
- * 与语法页同一套骨架：整页钉在一屏里，页头不动，左右各自滚（左列其实不滚）。
+ * 筛选板与词条列作为一组在页面里居中：板宽 450、卡片列 430、中间隔 16。
+ * 板子是圆角深底：第一行「检索词条」+ 右侧「重置」，下面依次是检索框、
+ * 匹配文本、语块类型；板下一句随机抽样说明（右对齐）。
+ * 卡片列靠列表左侧内距（450 + 16）推出半个组宽，与板子拼起来正好居中。
  */
 
-$sidebar-width: 280px;
-/* 右列那一列 470px：卡片 430px（358 × 1.2），两侧各留 20px 给点阵 */
-$column-width: 470px;
+/* 卡片 430px（358 × 1.2） */
 $card-width: 430px;
 /* 卡片圆角也按同一把尺子折算（10 × 1.2） */
 $card-radius: 12px;
-/* 左列底色：比页头浅一档，两块深色的层次才分得开 */
-$sidebar-bg: #3b3b3b;
+/* 筛选板与它和卡片之间的间距：卡片列偏移、板子定位都从这两个值推 */
+$panel-width: 450px;
+$panel-gap: 16px;
 
 .page {
   position: relative;
@@ -30,7 +28,7 @@ $sidebar-bg: #3b3b3b;
   overflow: hidden;
 }
 
-/* 页头以下：左列 + 右列，两块各自铺满剩下的高度 */
+/* 页头以下：整块区域都归列表滚，筛选板浮在它左边 */
 .body {
   position: relative;
   z-index: 1;
@@ -39,245 +37,82 @@ $sidebar-bg: #3b3b3b;
   min-height: 0;
 }
 
-/* ── 左列：操作区 ──────────────────────────────────────────────────────── */
+/* ── 筛选板 ────────────────────────────────────────────────────────────── */
 
 /*
- * 左列：定宽、深底，一竖两段——上面是控件区（不滚），下面钉住「重置」。
- * 深底上的交互只用白色透明度叠层，不引入新色号。
+ * 筛选板这一列：absolute 在页头以下这块区域里，不随列表滚动。
+ * 左缘 = 50% − 448（板宽 + 间距 + 卡宽 的一半），与卡片列拼成居中的一组；
+ * 页面比内容窄、需要横向滚动时也跟内容一起移，不会错位。
  */
-.sidebar {
+.filterDock {
+  position: absolute;
+  z-index: 2;
+  top: 20px;
+  left: calc(50% - 448px);
   display: flex;
-  flex: none;
   flex-direction: column;
-  width: $sidebar-width;
-  min-height: 0;
-  background-color: $sidebar-bg;
-  /* 除了输入框，侧栏里的字一律不给选：点标签、拖控件时不会误选出一片高亮 */
+  gap: 12px;
+  box-sizing: border-box;
+  width: $panel-width;
+  /* 说明与空白处不拦滚轮：板子之外滚起来和列表连成一片 */
+  pointer-events: none;
+}
+
+/* 板子本体：深底圆角，不描边也不投影 */
+.filterPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  background-color: #3b3b3b;
+  /* 板子本身要能点，滚轮以外的事件照常 */
+  pointer-events: auto;
+  /* 除了输入框，板子里的字一律不给选：点标签、拖控件时不会误选出一片高亮 */
   user-select: none;
   -webkit-user-select: none;
 }
 
-/* 控件区：从上往下依次是搜索框、搜索范围、词性、条数 */
-.panel {
+/* 第一行：左边标题，右边重置，两端对齐 */
+.panelHead {
   display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 20px;
-  min-height: 0;
-  padding: 20px 16px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 /*
- * 搜索框：白底胶囊压在深底上。描边交给聚焦环（`:has` 精确对准 input，
- * 点完清空钮后焦点留在按钮上时不会留一圈光环）。
+ * 左上角的「检索词条」：字号与粗细照语法页的文章标题（24 / 32）；
+ * 加 0.4px 描边略微加粗（不用 700，Nozu 只有 400，拉丁会走合成加粗）。
  */
-.search {
-  display: flex;
-  flex: none;
-  align-items: stretch;
-  height: 40px;
-  overflow: hidden;
-  border-radius: 10px;
-  background-color: t.$surface;
-}
-
-/*
- * 框内左右两枚贴边开关（前缀 / 后缀）：撑满整个高度，外侧两角由 `.search`
- * 的圆角裁掉，所以看起来是「从框边长出来的一块」，不是浮在框里的圆钮。
- */
-.toggle {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  padding: 0;
-  border: 0;
-  outline: none;
-  background: none;
-  color: t.$ink-4;
-  cursor: pointer;
-  transition:
-    color 140ms,
-    background-color 140ms;
-
-  &:hover {
-    background-color: t.$paper;
-    color: t.$ink-2;
-  }
-
-  /* 选中：框里一块明确的深灰，字只深到 ink-3——不用纯黑，免得又闷又硬 */
-  &[aria-pressed="true"] {
-    background-color: #cfcfcf;
-    color: t.$ink-3;
-  }
-}
-
-/* 内侧那道分界线：贴着框边，没有它分不清哪里是按钮、哪里是输入区 */
-.toggleLeft {
-  box-shadow: inset -1px 0 0 t.$line-strong;
-}
-
-.toggleRight {
-  box-shadow: inset 1px 0 0 t.$line-strong;
-}
-
-/* 裸 input：框、底、圆角都挂在外层 `.search` 上；左右留给两枚开关 */
-.searchInput {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  padding: 0 8px;
-  border: 0;
-  outline: none;
-  background: none;
-  color: t.$ink-1;
-  font-family: inherit;
-  font-size: 15px;
-  line-height: 20px;
-  /* 侧栏整体禁选，输入框里要放开：输进来的词能正常选中、复制、拖拽 */
-  user-select: text;
-  -webkit-user-select: text;
-
-  &::placeholder {
-    color: t.$ink-4;
-  }
-}
-
-/* 清空：框内的小方块，有内容时才渲染 */
-.clear {
-  display: flex;
-  flex: none;
-  align-self: center;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  padding: 0;
-  border: 0;
-  border-radius: 7px;
-  background: none;
-  color: t.$ink-4;
-  cursor: pointer;
-  transition:
-    background-color 140ms,
-    color 140ms;
-
-  &:hover {
-    background-color: t.$paper;
-    color: t.$ink-1;
-  }
-
-  &:focus-visible {
-    outline: 2px solid t.$ink-4;
-    outline-offset: 1px;
-  }
-}
-
-/* 一组标签：上面一行小号标签，下面一枚连成一块的分段控件 */
-.group {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.groupLabel {
+.panelTitle {
   margin: 0;
-  color: t.$ink-dark-3;
-  font-size: 12px;
-  line-height: 16px;
-  letter-spacing: 0.08em;
+  color: t.$ink-dark-1;
+  font-size: 24px;
+  line-height: 32px;
+  -webkit-text-stroke: 0.4px currentColor;
 }
 
 /*
- * 分段控件的外框：最外圈一道浅描边 + 圆角，里面不画竖线。
- * 格与格之间留 2px 缝：两格同时选中时，选中底的圆角之间还隔着这条缝，看得出是两枚；
- * 缝再大就会把整组拆散。
+ * 「重置」：描边小胶囊，宽度只包住字。
+ * 深底上的交互只用白色透明度叠层，不引入新色号。
  */
-.chips {
-  display: flex;
-  width: fit-content;
-  gap: 2px;
-  padding: 2px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 10px;
-}
-
-/*
- * 组内一格：宽度跟着字走（不拉伸），字浅灰；选中只把自己那格提亮一档。
- * 高度 32 + 上下 2 的缝 = 36，比搜索框（40）矮一档，但比原来的 28 大一档。
- */
-.chip {
+.resetButton {
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  height: 32px;
-  padding: 0 13px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: t.$ink-dark-2;
-  font-family: inherit;
-  font-size: 13px;
-  line-height: 1;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color 160ms,
-    color 160ms;
-
-  /* 只有首 / 尾两格朝外那侧收圆，内侧相接的两边是直角 */
-  &:first-child {
-    border-radius: 8px 0 0 8px;
-  }
-
-  &:last-child {
-    border-radius: 0 8px 8px 0;
-  }
-
-  &:only-child {
-    border-radius: 8px;
-  }
-
-  &:hover {
-    background-color: rgba(255, 255, 255, 0.07);
-    color: t.$ink-dark-1;
-  }
-
-  /* 选中：浅白底抬一格，字色也提一档——底色是主要信号，字色是辅证 */
-  &[aria-pressed="true"] {
-    background-color: rgba(255, 255, 255, 0.2);
-    color: t.$ink-dark-1;
-  }
-
-  &:focus-visible {
-    outline: 2px solid t.$ink-dark-2;
-    outline-offset: -2px;
-  }
-}
-
-/*
- * 重置：控件区最后一行，宽度只包住字（不铺满整列）；
- * 与上面的分组多隔一档，免得和「语块类型」粘成一组。
- */
-.resetButton {
-  display: flex;
-  align-self: flex-start;
-  align-items: center;
-  justify-content: center;
-  width: fit-content;
-  height: 34px;
-  margin-top: 12px;
-  padding: 0 18px;
+  height: 38px;
+  padding: 0 16px;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 8px;
+  border-radius: 10px;
   background: transparent;
   color: t.$ink-dark-2;
   font-family: inherit;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 14.5px;
+  line-height: 1;
   letter-spacing: 0.06em;
   cursor: pointer;
   transition:
@@ -301,9 +136,201 @@ $sidebar-bg: #3b3b3b;
   }
 }
 
+/*
+ * 搜索框：白底胶囊压在深底上。
+ * 左右各嵌一枚贴边开关，撑满整个高度，外侧两角由 `.search` 的圆角裁掉。
+ */
+.search {
+  display: flex;
+  flex: none;
+  box-sizing: border-box;
+  align-items: stretch;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: t.$surface;
+}
+
+/*
+ * 框内左右两枚贴边开关（前缀 / 后缀）：撑满整个高度，外侧两角由 `.search`
+ * 的圆角裁掉，所以看起来是「从框边长出来的一块」，不是浮在框里的圆钮。
+ */
+.toggle {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: t.$ink-4;
+  cursor: pointer;
+  transition:
+    color 140ms,
+    background-color 140ms;
+
+  &:hover {
+    background-color: rgba(19, 19, 19, 0.05);
+    color: t.$ink-2;
+  }
+
+  /* 选中：框里一块明确的深灰，字提深一档——不用纯黑，免得又闷又硬 */
+  &[aria-pressed="true"] {
+    background-color: #cfcfcf;
+    color: t.$ink-2;
+  }
+}
+
+/* 内侧那道分界线：贴着框边，没有它分不清哪里是按钮、哪里是输入区 */
+.toggleLeft {
+  box-shadow: inset -1px 0 0 t.$line-strong;
+}
+
+.toggleRight {
+  box-shadow: inset 1px 0 0 t.$line-strong;
+}
+
+/* 裸 input：框、底、圆角都挂在外层 `.search` 上；左右留给两枚开关 */
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 10px;
+  border: 0;
+  outline: none;
+  background: none;
+  color: t.$ink-1;
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 22px;
+  /* 板子整体禁选，输入框里要放开：输进来的词能正常选中、复制、拖拽 */
+  user-select: text;
+  -webkit-user-select: text;
+
+  &::placeholder {
+    color: t.$ink-4;
+  }
+}
+
+/* 清空：框内的小方块，有内容时才渲染 */
+.clear {
+  display: flex;
+  flex: none;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: t.$ink-4;
+  cursor: pointer;
+  transition:
+    background-color 140ms,
+    color 140ms;
+
+  &:hover {
+    background-color: rgba(19, 19, 19, 0.06);
+    color: t.$ink-1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-4;
+    outline-offset: 1px;
+  }
+}
+
+/* 一组标签：上面一行小号标签，下面一枚连成一块的分段控件 */
+.group {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.groupLabel {
+  margin: 0;
+  color: t.$ink-dark-3;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.08em;
+}
+
+/*
+ * 分段控件的外框：一道浅描边 + 圆角，里面不画竖线。
+ * 格与格之间留 2px 缝：两格同时选中时，选中底的圆角之间还隔着这条缝，看得出是两枚；
+ * 缝再大就会把整组拆散。
+ */
+.chips {
+  display: flex;
+  width: fit-content;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+}
+
+/*
+ * 组内一格：宽度跟着字走（不拉伸）；选中只把自己那格提亮一档。
+ * 高度 32 + 上下 2 的缝 = 36，比搜索框（48）矮两档。
+ */
+.chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: t.$ink-dark-2;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 160ms,
+    color 160ms;
+
+  /* 只有首 / 尾两格朝外那侧收圆，内侧相接的两边是直角 */
+  &:first-child {
+    border-radius: 9px 0 0 9px;
+  }
+
+  &:last-child {
+    border-radius: 0 9px 9px 0;
+  }
+
+  &:only-child {
+    border-radius: 9px;
+  }
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+    color: t.$ink-dark-1;
+  }
+
+  /* 选中：浅白底抬一格，字色也提一档——底色是主要信号，字色是辅证 */
+  &[aria-pressed="true"] {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: t.$ink-dark-1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-dark-2;
+    outline-offset: -2px;
+  }
+}
+
 /* ── 右列：词条卡 ──────────────────────────────────────────────────────── */
 
-/* 右列的滚动宿主：宽高吃满剩余空间，横向纵向都由它滚；不铺底色，让点阵透上来 */
+/* 列表的滚动宿主：页头以下整块区域都由它滚；不铺底色，让点阵透上来 */
 .list {
   flex: 1;
   min-width: 0;
@@ -311,17 +338,22 @@ $sidebar-bg: #3b3b3b;
   overscroll-behavior: contain;
 }
 
-/* 卡片列：装得下就居中，装不下就撑住 470px 让右列横向滚 */
+/*
+ * 卡片列：左侧留出「板宽 + 间距」，剩下的宽度里居中，
+ * 卡片于是正好落在筛选板右边，两者合成居中的一组。
+ * `position: relative` 给空态做定位锚点。
+ */
 .listTrack {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
   box-sizing: border-box;
-  min-width: $column-width;
   /* 内容不满一屏时也撑满高度，空态那句才能靠 `margin: auto` 垂直居中 */
   min-height: 100%;
-  padding: 20px 0 72px;
+  /* 顶部 20 与卡片列上缘对齐；底部 12 与列表末尾提示的上间距一致 */
+  padding: 20px 0 12px calc(#{$panel-width} + #{$panel-gap});
 }
 
 /*
@@ -447,30 +479,43 @@ $sidebar-bg: #3b3b3b;
   color: inherit;
 }
 
-/* 空检索时压在列表头上的一句说明：随机抽样，不是全部；与卡片同宽对齐 */
+/*
+ * 板子下方的一句说明：随机抽样，不是全部。
+ * 挂在板子外面的点阵上，左缩进与板内控件对齐；字号比板内小标签大，读起来像一句旁白。
+ */
 .randomHint {
   box-sizing: border-box;
-  width: $card-width;
   margin: 0;
-  padding: 0 2px;
-  color: t.$ink-4;
-  font-size: 12px;
-  line-height: 16px;
+  padding: 0 14px;
+  color: t.$ink-3;
+  font-size: 16px;
+  line-height: 22px;
   letter-spacing: 0.01em;
+  text-align: center;
 }
 
-/* 空态：一句道歉 + 一行建议，整块在列表里居中（靠 .listTrack 的 min-height） */
+/*
+ * 空态：一句道歉 + 一行建议。
+ * 水平落在卡片列中线（页中线 + (板宽 + 间距) / 2）；
+ * 垂直与筛选板的中线对齐——板顶 20、板高 280，中心落在 20 + 140 = 160。
+ */
 .noticeBox {
+  position: absolute;
+  top: 160px;
+  left: calc(50% + 233px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  margin: auto;
+  gap: 10px;
   padding: 48px 24px;
   color: t.$ink-4;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: 16px;
+  line-height: 24px;
   text-align: center;
+  transform: translate(-50%, -50%);
+  /* 空态只是说明文字，不给选 */
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 /*
@@ -479,9 +524,9 @@ $sidebar-bg: #3b3b3b;
  * 用 steps(1) 让两端之间不插值——硬切，不是转过去的。
  */
 .noticeLoader {
-  width: 36px;
-  height: 36px;
-  margin-bottom: 6px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 10px;
   color: t.$ink-5;
   animation: noticeTwitch 1.9s steps(1, end) infinite;
 }
@@ -502,7 +547,8 @@ $sidebar-bg: #3b3b3b;
 
 .noticeTitle {
   color: t.$ink-2;
-  font-size: 15px;
+  font-size: 20px;
+  line-height: 28px;
   font-weight: 600;
 }
 
@@ -514,11 +560,17 @@ $sidebar-bg: #3b3b3b;
   line-height: 24px;
 }
 
-/* 列表末尾：还能续批时提示可以继续滑，到底了报总数 */
+/*
+ * 列表末尾：还能续批时提示可以继续滑，到底了报总数。
+ * 与上一张卡、与底部各留 20（列表自身 12 的缝 + 8）；提示语不给选。
+ */
 .listFoot {
-  margin: 12px 0 0;
+  margin: 8px 0 0;
+  padding: 0 0 8px;
   color: t.$ink-4;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: 16px;
+  line-height: 22px;
   letter-spacing: 0.04em;
+  user-select: none;
+  -webkit-user-select: none;
 }

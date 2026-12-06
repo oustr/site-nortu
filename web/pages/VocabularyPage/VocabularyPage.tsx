@@ -1,21 +1,25 @@
 /**
- * 词汇表页：左边一块「操作区」侧边栏，右边是从上到下的词条卡。
+ * 词汇表页：页头以下整块区域都是列表的滚动视口，筛选板 absolute 浮在它左边。
+ * 筛选板与词条列作为一组，整体在页面里居中。
  *
- * 左列比语法页那一列（200px）宽一档（280px），因为它不是篇目导航，而是一整组控件：
- * 搜索框（左右嵌前缀 / 后缀）→ 词 / 释义 / 注解（匹配文本）→
- * 全部 / C / N / V / O / U（语块类型）→ 重置，竖着排。
- * 控件形态沿用词汇表原来的那几行（搜索 / 匹配文本 / 语块类型 / 重置），只是从横排改成竖排。
+ * 筛选板（圆角深底）第一行是「检索词条」+ 右侧「重置」，
+ * 下面依次是检索框（左右嵌前缀 / 后缀）、
+ * 词 / 释义 / 注解（匹配文本）、全部 / C / N / V / O / U（语块类型），竖着排；
+ * 板下一句随机抽样的说明，居中。
  *
- * 右列一摞词条卡，滚动、分页都在右列自己身上：一次只渲染 50 条，
+ * 一列词条卡，滚动、分页都在列表自己身上：一次只渲染 50 条，
  * 滑到底再加一批（五千多条全进 DOM 太重）。
- * 没输入时不是空着，而是随机抽 100 条铺上去，头上点一句「暂无输入，以下为随机 N 个词条」；
+ * 没输入时不是空着，而是随机抽 100 条铺上去，板下点一句「暂无输入，随机匹配 N 个词条」；
  * 真的一条都没命中才走空态（「呜呼，找不到词条」）。
  *
  * 页头右边那枚 i → ı 按钮控制「字符转换」：打开后搜索框里敲 `i` 落成 `ı`，
  * 与词表里的写法一致（搜索本身也会把 ı / i、ʒ / j 互相折平）。
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { KeyboardEvent as ReactKeyboardEvent } from "react";
+import type {
+  KeyboardEvent as ReactKeyboardEvent,
+  WheelEvent as ReactWheelEvent,
+} from "react";
 import {
   RiCloseLine,
   RiLoader2Line,
@@ -184,6 +188,16 @@ const VocabularyPage = () => {
     inputRef.current?.focus();
   }, []);
 
+  /**
+   * 筛选板浮在滚动区上：滚轮落在板子上时手动转给列表，
+   * 免得「页头以下整块都能滚」在板子上断开。
+   */
+  const forwardWheel = useCallback((event: ReactWheelEvent<HTMLDivElement>) => {
+    const viewport = listRef.current?.scrollElement();
+    if (!viewport || event.deltaY === 0) return;
+    viewport.scrollTop += event.deltaY;
+  }, []);
+
   const convertKeyDown = useMemo(
     () => createNortuZogiKeyDown(nortuZogi),
     [nortuZogi],
@@ -214,11 +228,31 @@ const VocabularyPage = () => {
       <SiteHeader />
 
       <div className={styles.body}>
-        {/* 左列：操作区。控件从上往下排，重置跟在最后一行 */}
-        <aside className={styles.sidebar} aria-label="词汇表筛选">
-          <div className={styles.panel}>
+        {/*
+         * 筛选板：absolute 浮在词条列左侧，列表怎么滚它都不动。
+         * 第一行是「检索词条」+ 重置，其余控件竖着排在下面；
+         * 板子底下再挂一句随机抽样的说明。
+         */}
+        <div className={styles.filterDock} onWheel={forwardWheel}>
+          <div
+            className={styles.filterPanel}
+            role="group"
+            aria-label="词汇表筛选"
+          >
+            {/* 第一行：左上角标题，右上角重置 */}
+            <div className={styles.panelHead}>
+              <p className={styles.panelTitle}>检索词条</p>
+              <button
+                type="button"
+                className={styles.resetButton}
+                onClick={resetFilters}
+              >
+                重置
+              </button>
+            </div>
+
             {/*
-             * 搜索框：白底胶囊压在深底上。
+             * 搜索框：浅底胶囊。
              * 左右各嵌一枚开关（前缀 / 后缀），贴边撑满高度，内侧那道分界把它们与输入区分开。
              */}
             <div className={styles.search}>
@@ -229,14 +263,14 @@ const VocabularyPage = () => {
                 aria-label="前缀匹配"
                 onClick={() => toggleFlag("startsWith")}
               >
-                <RiSkipLeftFill size={20} />
+                <RiSkipLeftFill size={22} />
               </button>
 
               <input
                 ref={inputRef}
                 type="text"
                 className={styles.searchInput}
-                placeholder="检索词条"
+                placeholder="在这里输入"
                 aria-label="检索词条"
                 value={query}
                 spellCheck={false}
@@ -254,7 +288,7 @@ const VocabularyPage = () => {
                   aria-label="清空搜索"
                   onClick={clearQuery}
                 >
-                  <RiCloseLine size={16} />
+                  <RiCloseLine size={18} />
                 </button>
               )}
 
@@ -265,7 +299,7 @@ const VocabularyPage = () => {
                 aria-label="后缀匹配"
                 onClick={() => toggleFlag("endsWith")}
               >
-                <RiSkipRightFill size={20} />
+                <RiSkipRightFill size={22} />
               </button>
             </div>
 
@@ -311,19 +345,17 @@ const VocabularyPage = () => {
                 ))}
               </div>
             </div>
-
-            {/* 最后一行：重置。与上面的控件多隔一档，宽度只包住字 */}
-            <button
-              type="button"
-              className={styles.resetButton}
-              onClick={resetFilters}
-            >
-              重置
-            </button>
           </div>
-        </aside>
 
-        {/* 右列：一摞词条卡，自己滚，滑到底自动续批 */}
+          {/* 空检索：说明下面是随机抽样，不是全部；挂在板子下方、板子外面 */}
+          {needle === "" && total > 0 && (
+            <p className={styles.randomHint}>
+              暂无输入，随机匹配 {matches.length} 个词条
+            </p>
+          )}
+        </div>
+
+        {/* 列表：一摞词条卡，自己滚，滑到底自动续批 */}
         <ScrollArea ref={listRef} className={styles.list}>
           <div className={styles.listTrack}>
             {loading ? (
@@ -336,13 +368,6 @@ const VocabularyPage = () => {
               </div>
             ) : (
               <>
-                {/* 空检索：说明下面是随机抽样，别让人误以为只有这几十条 */}
-                {needle === "" && (
-                  <p className={styles.randomHint}>
-                    暂无输入，以下为随机 {matches.length} 个词条
-                  </p>
-                )}
-
                 {visible.map((row) => (
                   <VocabularyWordCard
                     key={row.item.id}
