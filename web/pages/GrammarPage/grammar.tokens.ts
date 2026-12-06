@@ -9,7 +9,7 @@
  */
 import { JOIN_MARK, SHARED_APOSTROPHE, SYMBOL_ID_TO_INFO } from "./grammar.symbols";
 import type { NortuToken, Segment, Syntanode } from "./grammar.type";
-import type { Vocabulary, WordEntry } from "./grammar.vocabulary";
+import type { Vocabulary, WordEntry } from "../../data/vocabulary.ts";
 
 /** 词条 id → 展示词形 */
 export type { Vocabulary };

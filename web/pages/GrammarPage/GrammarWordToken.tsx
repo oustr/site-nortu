@@ -18,7 +18,7 @@ import type { PointerEvent as ReactPointerEvent } from "react";
 import DefinitionText from "../../components/DefinitionText/DefinitionText.tsx";
 import Popover from "../../components/Popover/Popover.tsx";
 import styles from "./GrammarPage.module.scss";
-import type { WordEntry } from "./grammar.vocabulary";
+import type { WordEntry } from "../../data/vocabulary.ts";
 
 interface GrammarWordTokenProps {
   /** 这一格命中的词条 */

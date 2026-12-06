@@ -19,7 +19,7 @@ import {
   renderedTextOfCell,
   syntaSegmentsOf,
 } from "./grammar.tokens";
-import { useVocabulary } from "./grammar.vocabulary";
+import { useVocabulary } from "../../data/vocabulary.ts";
 import type { NortuToken, Segment, Syntanode } from "./grammar.type";
 import GrammarWordToken from "./GrammarWordToken";
 

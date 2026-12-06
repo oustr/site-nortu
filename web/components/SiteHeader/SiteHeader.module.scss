@@ -106,8 +106,78 @@ $header-bg: #333333;
 }
 
 /*
- * 页头最右边的联系方式钮：`margin-left: auto` 把它推到另一端，
- * 与左侧的品牌 / 导航分开。页头本来就是深底，所以这里不画边框、只用悬停那层浅底，
+ * 页头右端那一组（字符转换 + 联系方式）：`margin-left: auto` 把整组推到另一端，
+ * 与左侧的品牌 / 导航分开；两枚按钮之间只留 8px。
+ */
+.actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/*
+ * 字符转换开关：一枚描边小胶囊，按钮上直接写「i → ı」。
+ * 关着的时候只是一圈浅描边；打开（`aria-pressed`）后压一层浅白底、描边提亮一档，
+ * 与导航项的悬停手感保持同一档深浅。高度与联系方式钮一致（34px）。
+ */
+.convertButton {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background-color: transparent;
+  color: t.$ink-dark-2;
+  cursor: pointer;
+  transition:
+    background-color 180ms,
+    border-color 180ms,
+    color 180ms;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: t.$ink-dark-1;
+  }
+
+  &[aria-pressed="true"] {
+    border-color: rgba(255, 255, 255, 0.34);
+    background-color: rgba(255, 255, 255, 0.14);
+    color: t.$ink-dark-1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-dark-2;
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * 按钮里左右两组字符（ij / ıʒ）：每组都是一个等高的盒子，字在盒子里垂直居中，
+ * 左右两组不会因为一个带点、一个不带点而一高一低。
+ */
+.convertGlyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+/* 中间的右箭头：比字小一档、浅一档，只当方向记号 */
+.convertArrow {
+  flex: none;
+  color: t.$ink-dark-3;
+}
+
+/*
+ * 页头最右边的联系方式钮：页头本来就是深底，所以这里不画边框、只用悬停那层浅底，
  * 和导航项同一套手感；尺寸与导航项等高（34px），在 56px 的页头里垂直居中。
  */
 .contactButton {
@@ -117,7 +187,6 @@ $header-bg: #333333;
   justify-content: center;
   width: 34px;
   height: 34px;
-  margin-left: auto;
   padding: 0;
   border: none;
   border-radius: 8px;

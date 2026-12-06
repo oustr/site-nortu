@@ -1,0 +1,95 @@
+/**
+ * 词汇表里的一条词条卡：词形 / 词性 / #id 一行，下面读音、释义、用法块。
+ *
+ * 卡片在整页里是「从上下排」的一摞，所以不再像语法页的浮层那样限宽 260px，
+ * 字号也放大到正文可读的尺寸；配色、圆角与全站其它卡片同一套。
+ *
+ * 搜索命中时把命中的那段字包进 `<mark>`——归一化（ı→i、ʒ→j、折叠大小写）
+ * 是逐字符 1:1 的，所以归一化串上的位置可以直接拿去切原文。
+ */
+import type { ReactNode } from "react";
+import DefinitionText from "../../components/DefinitionText/DefinitionText.tsx";
+import type { WordEntry } from "../../data/vocabulary.ts";
+import { normalizeVocabularyText } from "./vocabulary.search.ts";
+import styles from "./VocabularyPage.module.scss";
+
+/** 把一段原文按已归一化的搜索串切成「命中 / 未命中」若干段 */
+const highlight = (text: string, needle: string): ReactNode => {
+  if (needle === "" || text === "") return text;
+
+  const flat = normalizeVocabularyText(text);
+  /*
+   * 折叠大小写偶尔会改变长度（极端字符），这时切出来的位置对不上原文，
+   * 宁可整段不高亮，也不能切错字。
+   */
+  if (flat.length !== text.length) return text;
+
+  const pieces: ReactNode[] = [];
+  let from = 0;
+
+  for (;;) {
+    const at = flat.indexOf(needle, from);
+    if (at === -1) break;
+
+    if (at > from) pieces.push(text.slice(from, at));
+    pieces.push(
+      <mark key={at} className={styles.mark}>
+        {text.slice(at, at + needle.length)}
+      </mark>,
+    );
+    from = at + needle.length;
+  }
+
+  if (from === 0) return text;
+  if (from < text.length) pieces.push(text.slice(from));
+  return pieces;
+};
+
+interface VocabularyWordCardProps {
+  item: WordEntry;
+  /** 已归一化的搜索串；空串表示没在搜，整张卡都不高亮 */
+  needle: string;
+}
+
+const VocabularyWordCard = ({ item, needle }: VocabularyWordCardProps) => {
+  const definition = item.definition.trim();
+  const detail = item.detail.trim();
+
+  return (
+    <article className={styles.wordCard}>
+      <header className={styles.wordHead}>
+        <h3 className={styles.wordForm}>{highlight(item.rendered, needle)}</h3>
+
+        {item.type && <span className={styles.wordType}>{item.type}</span>}
+
+        <span className={styles.wordId}>#{item.id}</span>
+      </header>
+
+      <div className={styles.wordBody}>
+        {item.pronunciation && (
+          <p className={styles.wordPronunciation}>/{item.pronunciation}/</p>
+        )}
+
+        <p className={styles.wordDefinition}>
+          {definition ? (
+            /* 原文交给 DefinitionText 输出（它会补颜色块），命中段顺手套上高亮 */
+            <DefinitionText
+              text={definition}
+              renderText={(value) => highlight(value, needle)}
+            />
+          ) : (
+            <span className={styles.wordEmpty}>空置词条</span>
+          )}
+        </p>
+
+        {detail && (
+          <p className={styles.wordDetail}>
+            {highlight(detail, needle)}
+          </p>
+        )}
+      </div>
+    </article>
+  );
+};
+
+export default VocabularyWordCard;

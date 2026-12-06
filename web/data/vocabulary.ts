@@ -1,19 +1,19 @@
 /**
- * 语法页要用的词表：`id → 词条`。
+ * 全站词表：`id → 词条`。
  *
  * 数据就是站里那份可下载的 `nortu-vocabulary.jsonl`（首页「自由语词汇表」下载的同一个文件），
  * 走 `?url` 当静态资源发出去、进页面才拉——整份 700 多 KB，不该进 JS bundle。
  *
  * 每行只取渲染与词条卡用得到的字段：`rendered`（词形）、`type`（类型字母）、
- * `pronunciation`（读音）、`definition`（释义）、`detail`（用法块）——词条卡就按这几个字段画。
+ * `pronunciation`（读音）、`definition`（释义）、`detail`（用法块）。
  *
- * 拉取 / 解析 / 分发用一个模块级的小 store（`useSyncExternalStore`）：页面里可能同时有
- * 几十枚语块，各自订阅同一份结果，拉到之后一起换字，不必层层传 props。
+ * 拉取 / 解析 / 分发用一个模块级的小 store（`useSyncExternalStore`）：语法页里可能同时有
+ * 几十枚语块，词汇表页则要一次摊开几千条，各自订阅同一份结果，拉到之后一起换字。
  *
  * 未就绪时按「未收录」处理（`#id` 占位），就绪后自动重渲染。
  */
 import { useSyncExternalStore } from "react";
-import vocabularyUrl from "../../assets/downloads/nortu-vocabulary.jsonl?url";
+import vocabularyUrl from "../assets/downloads/nortu-vocabulary.jsonl?url";
 
 /** 一条词条：词卡上要展示的全部字段 */
 export interface WordEntry {
@@ -103,7 +103,7 @@ export const loadVocabulary = (): Promise<void> => {
     })
     .catch((error) => {
       // 失败就保持未就绪（词条显示 `#id`），下次进页面还能重试
-      console.error("语法页词表加载失败:", error);
+      console.error("词表加载失败:", error);
     })
     .finally(() => {
       inflight = null;

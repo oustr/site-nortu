@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import styles from "./DefinitionText.module.scss";
 
 /**
@@ -20,6 +21,11 @@ const colorsIn = (text: string): string[] =>
 interface DefinitionTextProps {
   /** 释义原文 */
   text: string;
+  /**
+   * 可选：把原文交给调用方渲染（词汇表搜索时用来套 `<mark>`）。
+   * 不传就原样输出，语法页那边不需要高亮。
+   */
+  renderText?: (text: string) => ReactNode;
 }
 
 /**
@@ -31,12 +37,12 @@ interface DefinitionTextProps {
  * 色块底色只能走行内样式：十六进制是运行时才知道的，写进类名扫不到。
  * 色块对读屏无意义（原文里已有那串颜色），故 `aria-hidden`。
  */
-const DefinitionText = ({ text }: DefinitionTextProps) => {
+const DefinitionText = ({ text, renderText }: DefinitionTextProps) => {
   const colors = colorsIn(text);
 
   return (
     <>
-      {text}
+      {renderText ? renderText(text) : text}
       {colors.length > 0 && (
         <span aria-hidden="true" className={styles.colors}>
           {colors.map((color, index) => (

@@ -20,7 +20,7 @@ import SiteHeader from "../../components/SiteHeader/SiteHeader.tsx";
 import GrammarDocView from "./GrammarDocView";
 import { grammarDocs } from "./grammar.data";
 import { grammarLinkItems } from "./grammar.links";
-import { loadVocabulary } from "./grammar.vocabulary";
+import { loadVocabulary } from "../../data/vocabulary.ts";
 import styles from "./GrammarPage.module.scss";
 
 /** 左列那张「WorkBuddy链接版」的 key：和稿子文件路径不会撞 */

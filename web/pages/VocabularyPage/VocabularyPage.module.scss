@@ -1,9 +1,23 @@
 @use "../../styles/tokens" as t;
 
 /*
- * 词汇表页：顶一条深色页头（共用 SiteHeader），页头以下整块留空——
- * 词汇内容与侧边栏后面再补。页面钉在一屏里，将来内容多了再由内容区自己滚。
+ * 词汇表页：左边 280px 一块深底「操作区」，右边一列词条卡。
+ *
+ * 左列比语法页宽一档（那里是 200px 的篇目导航）——它装的是搜索框与两组筛选标签，
+ * 控件竖着排，「重置」跟在最后一行。右列一列 430px 的卡，在剩余宽度里居中；
+ * 窗口窄过 280 + 470 = 750 时由右列横向滚动，不把卡片压窄。
+ *
+ * 与语法页同一套骨架：整页钉在一屏里，页头不动，左右各自滚（左列其实不滚）。
  */
+
+$sidebar-width: 280px;
+/* 右列那一列 470px：卡片 430px（358 × 1.2），两侧各留 20px 给点阵 */
+$column-width: 470px;
+$card-width: 430px;
+/* 卡片圆角也按同一把尺子折算（10 × 1.2） */
+$card-radius: 12px;
+/* 左列底色：比页头浅一档，两块深色的层次才分得开 */
+$sidebar-bg: #3b3b3b;
 
 .page {
   position: relative;
@@ -16,10 +30,495 @@
   overflow: hidden;
 }
 
-/* 页头以下：先是一块空的纸色区域，点阵从下面透上来 */
+/* 页头以下：左列 + 右列，两块各自铺满剩下的高度 */
 .body {
   position: relative;
   z-index: 1;
+  display: flex;
   flex: 1;
   min-height: 0;
+}
+
+/* ── 左列：操作区 ──────────────────────────────────────────────────────── */
+
+/*
+ * 左列：定宽、深底，一竖两段——上面是控件区（不滚），下面钉住「重置」。
+ * 深底上的交互只用白色透明度叠层，不引入新色号。
+ */
+.sidebar {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: $sidebar-width;
+  min-height: 0;
+  background-color: $sidebar-bg;
+  /* 除了输入框，侧栏里的字一律不给选：点标签、拖控件时不会误选出一片高亮 */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 控件区：从上往下依次是搜索框、搜索范围、词性、条数 */
+.panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 0;
+  padding: 20px 16px;
+}
+
+/*
+ * 搜索框：白底胶囊压在深底上。描边交给聚焦环（`:has` 精确对准 input，
+ * 点完清空钮后焦点留在按钮上时不会留一圈光环）。
+ */
+.search {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: t.$surface;
+}
+
+/*
+ * 框内左右两枚贴边开关（前缀 / 后缀）：撑满整个高度，外侧两角由 `.search`
+ * 的圆角裁掉，所以看起来是「从框边长出来的一块」，不是浮在框里的圆钮。
+ */
+.toggle {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: t.$ink-4;
+  cursor: pointer;
+  transition:
+    color 140ms,
+    background-color 140ms;
+
+  &:hover {
+    background-color: t.$paper;
+    color: t.$ink-2;
+  }
+
+  /* 选中：框里一块明确的深灰，字只深到 ink-3——不用纯黑，免得又闷又硬 */
+  &[aria-pressed="true"] {
+    background-color: #cfcfcf;
+    color: t.$ink-3;
+  }
+}
+
+/* 内侧那道分界线：贴着框边，没有它分不清哪里是按钮、哪里是输入区 */
+.toggleLeft {
+  box-shadow: inset -1px 0 0 t.$line-strong;
+}
+
+.toggleRight {
+  box-shadow: inset 1px 0 0 t.$line-strong;
+}
+
+/* 裸 input：框、底、圆角都挂在外层 `.search` 上；左右留给两枚开关 */
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 8px;
+  border: 0;
+  outline: none;
+  background: none;
+  color: t.$ink-1;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 20px;
+  /* 侧栏整体禁选，输入框里要放开：输进来的词能正常选中、复制、拖拽 */
+  user-select: text;
+  -webkit-user-select: text;
+
+  &::placeholder {
+    color: t.$ink-4;
+  }
+}
+
+/* 清空：框内的小方块，有内容时才渲染 */
+.clear {
+  display: flex;
+  flex: none;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: t.$ink-4;
+  cursor: pointer;
+  transition:
+    background-color 140ms,
+    color 140ms;
+
+  &:hover {
+    background-color: t.$paper;
+    color: t.$ink-1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-4;
+    outline-offset: 1px;
+  }
+}
+
+/* 一组标签：上面一行小号标签，下面一枚连成一块的分段控件 */
+.group {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.groupLabel {
+  margin: 0;
+  color: t.$ink-dark-3;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+}
+
+/*
+ * 分段控件的外框：最外圈一道浅描边 + 圆角，里面不画竖线。
+ * 格与格之间留 2px 缝：两格同时选中时，选中底的圆角之间还隔着这条缝，看得出是两枚；
+ * 缝再大就会把整组拆散。
+ */
+.chips {
+  display: flex;
+  width: fit-content;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+}
+
+/*
+ * 组内一格：宽度跟着字走（不拉伸），字浅灰；选中只把自己那格提亮一档。
+ * 高度 32 + 上下 2 的缝 = 36，比搜索框（40）矮一档，但比原来的 28 大一档。
+ */
+.chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: t.$ink-dark-2;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 160ms,
+    color 160ms;
+
+  /* 只有首 / 尾两格朝外那侧收圆，内侧相接的两边是直角 */
+  &:first-child {
+    border-radius: 8px 0 0 8px;
+  }
+
+  &:last-child {
+    border-radius: 0 8px 8px 0;
+  }
+
+  &:only-child {
+    border-radius: 8px;
+  }
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+    color: t.$ink-dark-1;
+  }
+
+  /* 选中：浅白底抬一格，字色也提一档——底色是主要信号，字色是辅证 */
+  &[aria-pressed="true"] {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: t.$ink-dark-1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-dark-2;
+    outline-offset: -2px;
+  }
+}
+
+/*
+ * 重置：控件区最后一行，宽度只包住字（不铺满整列）；
+ * 与上面的分组多隔一档，免得和「语块类型」粘成一组。
+ */
+.resetButton {
+  display: flex;
+  align-self: flex-start;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  height: 34px;
+  margin-top: 12px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  background: transparent;
+  color: t.$ink-dark-2;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition:
+    background-color 160ms,
+    border-color 160ms,
+    color 160ms;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.32);
+    background-color: rgba(255, 255, 255, 0.08);
+    color: t.$ink-dark-1;
+  }
+
+  &:active {
+    background-color: rgba(255, 255, 255, 0.14);
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-dark-2;
+    outline-offset: 2px;
+  }
+}
+
+/* ── 右列：词条卡 ──────────────────────────────────────────────────────── */
+
+/* 右列的滚动宿主：宽高吃满剩余空间，横向纵向都由它滚；不铺底色，让点阵透上来 */
+.list {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+
+/* 卡片列：装得下就居中，装不下就撑住 470px 让右列横向滚 */
+.listTrack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-width: $column-width;
+  /* 内容不满一屏时也撑满高度，空态那句才能靠 `margin: auto` 垂直居中 */
+  min-height: 100%;
+  padding: 20px 0 72px;
+}
+
+/*
+ * 一张词条卡：白底、大圆角。
+ * 卡内所有尺寸都以释义的 18px 为基准、按同一比例（1.2）折算：
+ * 词形 20×1.2、读音 14×1.2……内距与圆角同理。改释义字号时，其余数值照此重算。
+ */
+.wordCard {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: $card-width;
+  padding: 11px 14px 14px;
+  border-radius: $card-radius;
+  background-color: t.$surface;
+}
+
+/* 首行：词形 + 词性小标签 + 右侧 #id */
+.wordHead {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.wordForm {
+  min-width: 0;
+  margin: 0;
+  color: t.$ink-1;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: 0.05em;
+  overflow-wrap: anywhere;
+}
+
+/* 词性小标签：按基线对齐会往下沉一截，改成在这一行里居中，再往下压 1px 对齐视觉中线 */
+.wordType {
+  position: relative;
+  top: 1px;
+  flex: none;
+  align-self: center;
+  padding: 0 8px;
+  border-radius: 3.5px;
+  background-color: t.$paper;
+  color: t.$ink-3;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 19px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* 词条 id：贴右边，等宽数字，最浅一档；基线上的 # 略显低，单独上提一档 */
+.wordId {
+  position: relative;
+  top: -2.5px;
+  flex: none;
+  margin-left: auto;
+  color: t.$ink-5;
+  font-size: 13px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * 词形以下整组左缩进 19：词形贴着卡片内沿，读音 / 释义 / 用法块往里收，
+ * 于是词形与下面几行是「悬挂缩进」的错位关系（词条卡的固定版式）。
+ */
+.wordBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 2.5px;
+  padding-left: 19px;
+}
+
+.wordPronunciation {
+  margin: 0;
+  color: t.$ink-4;
+  font-size: 17px;
+  line-height: 21.5px;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+/* 释义：与语法页正文同级（18px），行高按同一比例折算 */
+.wordDefinition {
+  margin: 0;
+  color: t.$ink-2;
+  font-size: 18px;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+/* 空释义：同一套字号行高，只换颜色与斜体 */
+.wordEmpty {
+  color: t.$ink-4;
+  font-style: italic;
+}
+
+/*
+ * 用法块：浅底小方块，换行照原文保留（词条里一行一条用法）。
+ * 左缘比信息区再多出 5（负外边距），块里的字才与上面的释义对齐。
+ */
+.wordDetail {
+  margin: 5px 0 0 -5px;
+  padding: 5px;
+  border-radius: 5px;
+  background-color: t.$paper;
+  color: t.$ink-3;
+  font-size: 16px;
+  line-height: 23px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 搜索命中的那一段：只垫一层固定灰底，字色不动，读起来还是原本的句子 */
+.mark {
+  padding: 0 1px;
+  border-radius: 2px;
+  background-color: #e4e4e4;
+  color: inherit;
+}
+
+/* 空检索时压在列表头上的一句说明：随机抽样，不是全部；与卡片同宽对齐 */
+.randomHint {
+  box-sizing: border-box;
+  width: $card-width;
+  margin: 0;
+  padding: 0 2px;
+  color: t.$ink-4;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.01em;
+}
+
+/* 空态：一句道歉 + 一行建议，整块在列表里居中（靠 .listTrack 的 min-height） */
+.noticeBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: auto;
+  padding: 48px 24px;
+  color: t.$ink-4;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+}
+
+/*
+ * 空态图标：单独一枚 RiLoader2Line，不加底板，只靠字形本身。
+ * 姿态只在「摆正」与「转 22.5°」两档之间跳，颜色、透明度都不动；
+ * 用 steps(1) 让两端之间不插值——硬切，不是转过去的。
+ */
+.noticeLoader {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 6px;
+  color: t.$ink-5;
+  animation: noticeTwitch 1.9s steps(1, end) infinite;
+}
+
+@keyframes noticeTwitch {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(22.5deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.noticeTitle {
+  color: t.$ink-2;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* 加载中：右列中间一句话，不铺卡片 */
+.state {
+  margin: 120px 0 0;
+  color: t.$ink-3;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+/* 列表末尾：还能续批时提示可以继续滑，到底了报总数 */
+.listFoot {
+  margin: 12px 0 0;
+  color: t.$ink-4;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0.04em;
 }
