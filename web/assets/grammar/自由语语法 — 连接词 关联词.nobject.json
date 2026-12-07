@@ -1,0 +1,1545 @@
+{
+"type": "nobject",
+"data": {
+"blocks": [
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "自由语里，按连接的对象有多大，连接词分三档。"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "连接两个"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+188
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "："
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3157
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（并且）、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2696
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（或者）、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4711
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（而，两者对立、相反）。"
+}
+}
+]
+}
+},
+{
+"type": "syntanode",
+"data": {
+"node": {
+"nodeType": "n",
+"meaning": "我和TA",
+"subNodes": [
+{
+"nodeType": "n",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "x",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3157
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "n",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2212
+]
+}
+}
+],
+"subNodes": []
+}
+]
+}
+}
+},
+{
+"type": "syntanode",
+"data": {
+"node": {
+"nodeType": "o",
+"meaning": "好吃或者昂贵的",
+"subNodes": [
+{
+"nodeType": "o",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4430
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "x",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2696
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "o",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1266
+]
+}
+}
+],
+"subNodes": []
+}
+]
+}
+}
+},
+{
+"type": "syntanode",
+"data": {
+"node": {
+"nodeType": "n",
+"meaning": "美味却昂贵的蛋糕",
+"subNodes": [
+{
+"nodeType": "o",
+"meaning": "美味却昂贵的",
+"subNodes": [
+{
+"nodeType": "o",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4430
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "x",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4711
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "o",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1266
+]
+}
+}
+],
+"subNodes": []
+}
+]
+},
+{
+"nodeType": "n",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4335
+]
+}
+}
+],
+"subNodes": []
+}
+]
+}
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "连接两个不含"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4513
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "/"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4639
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "/"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3320
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "的语块："
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+892
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（并且）、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3732
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（或者）、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1361
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（而）。"
+}
+}
+]
+}
+},
+{
+"type": "syntanode",
+"data": {
+"node": {
+"nodeType": "v",
+"meaning": "喜欢很多，却买不起",
+"subNodes": [
+{
+"nodeType": "v",
+"meaning": "喜欢很多",
+"subNodes": [
+{
+"nodeType": "n",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2605
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "v",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+726
+]
+}
+}
+],
+"subNodes": []
+}
+]
+},
+{
+"nodeType": "x",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1361
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "v",
+"meaning": "买不起",
+"subNodes": [
+{
+"nodeType": "v",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2733
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "v",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1670
+]
+}
+}
+],
+"subNodes": []
+}
+]
+}
+]
+}
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "连接两个有可能含"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4513
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "/"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4639
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "/"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3320
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "的语块（为了方便指代，这种我们叫它“分句”）：用"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3157,
+5316
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2696,
+5316
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4711,
+5316
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "；不强调对立关系时也可以用"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3147
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "。它们是不可分割的整体，看作一个词也说得通。"
+}
+}
+]
+}
+},
+{
+"type": "syntanode",
+"data": {
+"node": {
+"meaning": "我很多都喜欢，但买不起",
+"subNodes": [
+{
+"subNodes": [
+{
+"nodeType": "n",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "c",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1314
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "v",
+"isCore": true,
+"subNodes": [
+{
+"nodeType": "n",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2605
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "v",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+726
+]
+}
+}
+],
+"subNodes": []
+}
+]
+}
+]
+},
+{
+"nodeType": "x",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3147
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"subNodes": [
+{
+"nodeType": "v",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2733
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "v",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1670
+]
+}
+}
+],
+"subNodes": []
+}
+]
+}
+]
+}
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4892
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2589
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3137
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2730
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+5228
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1522
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1329
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3347
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "等连接词一般来说有三种形式。以"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4892
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "为例："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "分句"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4892
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "分句：因为后面，所以前面。"
+}
+}
+]
+}
+},
+{
+"type": "syntanode",
+"data": {
+"node": {
+"meaning": "TA很不开心，因为失败了",
+"subNodes": [
+{
+"nodeType": "v",
+"subNodes": [
+{
+"nodeType": "n",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2212
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "c",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1314
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "o",
+"subNodes": [
+{
+"nodeType": "o",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+58
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "u",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1733
+]
+}
+}
+],
+"subNodes": []
+}
+]
+}
+]
+},
+{
+"nodeType": "x",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4892
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "o",
+"subNodes": [
+{
+"nodeType": "o",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2562
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "u",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4636
+]
+}
+}
+],
+"subNodes": []
+}
+]
+}
+]
+}
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "分句"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4892,
+1100
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "分句：因为前面，所以后面。"
+}
+}
+]
+}
+},
+{
+"type": "syntanode",
+"data": {
+"node": {
+"meaning": "因为失败了，所以TA很不开心",
+"subNodes": [
+{
+"nodeType": "o",
+"subNodes": [
+{
+"nodeType": "o",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2562
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "u",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4636
+]
+}
+}
+],
+"subNodes": []
+}
+]
+},
+{
+"nodeType": "x",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4892,
+1100
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "v",
+"subNodes": [
+{
+"nodeType": "n",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2212
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "c",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1314
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "o",
+"subNodes": [
+{
+"nodeType": "o",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+58
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "u",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1733
+]
+}
+}
+],
+"subNodes": []
+}
+]
+}
+]
+}
+]
+}
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx",
+4892,
+4571
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：因为xxx。这里"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4892,
+4571
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "是"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1080
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，和前面的"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4288
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "一起组成"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4778
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，修饰后面的部分。"
+}
+}
+]
+}
+},
+{
+"type": "syntanode",
+"data": {
+"node": {
+"nodeType": "o",
+"meaning": "因为你而开心",
+"subNodes": [
+{
+"nodeType": "u",
+"meaning": "因为你",
+"subNodes": [
+{
+"nodeType": "n",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4633
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "z",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4892,
+4571
+]
+}
+}
+],
+"subNodes": []
+}
+]
+},
+{
+"nodeType": "o",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1706
+]
+}
+}
+],
+"subNodes": []
+}
+]
+}
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "当然，能这么用不意味着常用，比如几乎不会有"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2730,
+1100
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "这种奇怪的用法"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "此外，有时候可能加上"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1972
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2640
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "等来形容这些连接词，比如（注意下面这些例子里这些词所加的位置）："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4892,
+2640,
+4986,
+1314,
+726
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：只是因为我喜欢"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3902,
+5228,
+2640,
+1100,
+3603,
+140
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：试试就会了"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+21,
+1329,
+1972,
+4571,
+4590,
+3764
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：只有人类除外的世界"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+358
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "连接两个分句，表示逻辑或时间上的先后。"
+}
+}
+]
+}
+},
+{
+"type": "syntanode",
+"data": {
+"node": {
+"meaning": "把蛋准备好后生火",
+"subNodes": [
+{
+"nodeType": "v",
+"subNodes": [
+{
+"nodeType": "n",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3246,
+662
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "v",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4484
+]
+}
+}
+],
+"subNodes": []
+}
+]
+},
+{
+"nodeType": "x",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+358
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "v",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1777
+]
+}
+}
+],
+"subNodes": []
+}
+]
+}
+}
+}
+]
+}
+}
