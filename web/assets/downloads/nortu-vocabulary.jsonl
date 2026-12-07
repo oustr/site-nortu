@@ -4728,7 +4728,7 @@
 {"id":4728,"entry":"nogı","type":"n","pronunciation":"no gı","definition":"核心 kernel core nucleus","detail":"","rendered":"nogı"}
 {"id":4729,"entry":["usn-",2794],"type":"n","pronunciation":"a sen ~","definition":"中微子 neutrino","detail":"1usn-vogı\n2usn-vogı\n3usn-vogı","rendered":"usn-vogı"}
 {"id":4730,"entry":"sognı","type":"o","pronunciation":"so ge nı","definition":"渊博的 knowledgeable learned","detail":"","rendered":"sognı"}
-{"id":4731,"entry":"'vu","type":"c","pronunciation":"va","definition":"(表强调)","detail":"no'vu us nur su. 我已经说过了\nno's nur'vu su. 我已经说过了\nno's nur su'vu. 我已经说过了","rendered":"'vu"}
+{"id":4731,"entry":"'vu","type":"c","pronunciation":"va","definition":"= vu","detail":"no'vu us nur su. 我已经说过了\nno's nur'vu su. 我已经说过了\nno's nur su'vu. 我已经说过了","rendered":"'vu"}
 {"id":4732,"entry":"ondo","type":"n","pronunciation":"ong do","definition":"青年 adolescent","detail":"","rendered":"ondo"}
 {"id":4733,"entry":"O","type":"c","pronunciation":"eu","definition":"~","detail":"","rendered":"O"}
 {"id":4734,"entry":"xuq","type":"n","pronunciation":"xa qı","definition":"连块 ks: 连词","detail":"","rendered":"xuq"}
@@ -5312,3 +5312,6 @@
 {"id":5312,"entry":[203,577],"type":"n","pronunciation":"","definition":"interference disrupt disturb 打扰 干扰","detail":"","rendered":"ındurud"}
 {"id":5313,"entry":["xo-",248],"type":"n","pronunciation":"xo ~","definition":"关系图 示意图 diagram","detail":"","rendered":"xo-uonı"}
 {"id":5314,"entry":[4942,3356],"type":"n","pronunciation":"","definition":"网红 ks: influencer","detail":"","rendered":"uzı vosoıdt"}
+{"id":5315,"entry":"vu","type":"c","pronunciation":"va","definition":"(表强调)","detail":"","rendered":"vu"}
+{"id":5316,"entry":"'nu","type":"c","pronunciation":"na","definition":"","detail":"用于特殊的组合 如oı'nu","rendered":"'nu"}
+{"id":5317,"entry":"ouvo","type":"o","pronunciation":"u vo","definition":"可爱的 lovely","detail":"","rendered":"ouvo"}
