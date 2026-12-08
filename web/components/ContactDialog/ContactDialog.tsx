@@ -223,8 +223,11 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
   return createPortal(
     /* 遮罩不挂关闭事件：只有 ✕ 能关，点空白处不做任何事 */
     <div className={styles.overlay}>
-      {/* 卡片自己就是滚动宿主：内容多时在卡里滚，滚动条贴卡的内缘浮出来 */}
-      <ScrollArea
+      {/*
+       * 卡片分两层：卡头（标题 + ✕）定在卡上不跟着滚，
+       * 下面的内容区自己滚，滚动条贴卡的内缘浮出来。
+       */}
+      <div
         className={styles.dialog}
         role="dialog"
         aria-modal="true"
@@ -244,27 +247,31 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
           </button>
         </header>
 
-        <h3 className={styles.sectionTitle}>自由语及作者</h3>
-        <div className={styles.grid}>
-          {/* 自由语讨论群：二维码与群号合并在同一张卡里 */}
-          {renderGroupCard()}
-          {renderBlock(authorBlock)}
-        </div>
+        <ScrollArea className={styles.body}>
+          <div className={styles.bodyInner}>
+            <h3 className={styles.sectionTitle}>自由语及作者</h3>
+            <div className={styles.grid}>
+              {/* 自由语讨论群：二维码与群号合并在同一张卡里 */}
+              {renderGroupCard()}
+              {renderBlock(authorBlock)}
+            </div>
 
-        <hr className={styles.divider} />
+            <hr className={styles.divider} />
 
-        <h3 className={styles.sectionTitle}>自由语贡献者</h3>
-        <div className={styles.grid}>
-          {contributorBlocks.map((block) => renderBlock(block))}
-        </div>
+            <h3 className={styles.sectionTitle}>自由语贡献者</h3>
+            <div className={styles.grid}>
+              {contributorBlocks.map((block) => renderBlock(block))}
+            </div>
 
-        <hr className={styles.divider} />
+            <hr className={styles.divider} />
 
-        <p className={styles.note}>
-          以下为社区自由语，即为社区对标准自由语进行改造后的衍生语言，和标准自由语有较大区别
-        </p>
-        <div className={styles.grid}>{renderCard(communityCard)}</div>
-      </ScrollArea>
+            <p className={styles.note}>
+              以下为社区自由语，即为社区对标准自由语进行改造后的衍生语言，和标准自由语有较大区别
+            </p>
+            <div className={styles.grid}>{renderCard(communityCard)}</div>
+          </div>
+        </ScrollArea>
+      </div>
     </div>,
     document.body
   );

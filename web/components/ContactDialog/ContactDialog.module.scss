@@ -44,14 +44,17 @@
  * 最宽定在 680px：两列时每半列够宽，「平台名 + 用户名 + 16 位 id」能排在同一个行里。
  */
 /*
- * 卡片：内容多时在卡里滚，滚动交给 `ScrollArea`（宿主就是这张卡）——
- * 不再写 `overflow-y`，让 OverlayScrollbars 画那条统一的条子。
+ * 卡片：竖着切成两段——卡头（标题 + ✕）定高不动，内容区自己滚。
+ * 滚动交给 `ScrollArea`（宿主是内容区），不再写 `overflow-y`，
+ * 让 OverlayScrollbars 画那条统一的条子。
  */
 .dialog {
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: 680px;
   max-height: calc(100vh - 48px);
-  padding: 26px 28px 28px;
+  overflow: hidden;
   border: 1px solid t.$line-strong;
   border-radius: 16px;
   background-color: t.$surface;
@@ -60,11 +63,33 @@
   animation: dialog-in 220ms cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
+/* 卡头：不参与滚动，`flex: none` 让它始终保持自身高度 */
 .header {
+  flex: none;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
+  padding: 26px 28px 10px;
+}
+
+/*
+ * 内容区：卡片里唯一能滚的一块，吃掉卡头的剩余高度。
+ * `min-height: 0` 是 flex 里能正常收缩出滚动的前提。
+ */
+.body {
+  flex: 1;
+  min-height: 0;
+}
+
+/* 左右留白放在内层，滚动条因此仍贴在卡的内缘浮出来 */
+.bodyInner {
+  padding: 0 28px 28px;
+}
+
+/* 第一个分组标题紧贴卡头，间距由卡头的下留白补足，不再额外往下压 */
+.bodyInner > .sectionTitle:first-child {
+  margin-top: 12px;
 }
 
 .title {
