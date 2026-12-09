@@ -300,6 +300,314 @@
 {
 "type": "plaintext",
 "data": {
+"value": "注意，有的"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+675
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "意思只有“自己做什么”："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+1314,
+3062
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：我害怕"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+3062
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：害怕我"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+307
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：使我害怕"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3062,
+4986
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：感到害怕的我"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+307,
+4986
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：让人害怕的我"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "但有的"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+675
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "有两种用法，有的情况是“自己做什么”（A），有的情况下是“让什么做什么”（B），这取决于是用的什么形式（同样的形式在各种语境里意思是一样的，不会出现同样的形式在不同语境有不同意思），比如："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+1314,
+3588
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：我（让自己）藏起来——A"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+3588
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：把我藏起来——B"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3588,
+4986
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：躲藏的我——A"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4863,
+4986
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：把其他什么藏起来的我——B"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "因此上面两类"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+675
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "在是否加"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+5191
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "上是略有区别的"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
 "value": "此外，"
 }
 },

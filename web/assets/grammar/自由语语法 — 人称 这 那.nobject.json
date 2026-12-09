@@ -1,0 +1,1084 @@
+{
+"type": "nobject",
+"data": {
+"blocks": [
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "人称词一共八个："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "我、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4633
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "你、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2212
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "TA、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+5260
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "它；复数分别是"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3655
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "我们、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+163
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "你们、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1927
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "TA们、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3448
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "它们。"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "自由语原则上不分性别；人称词也没有主格、宾格之分，同一个词放主语还是放宾语都是它，区别只靠后面的"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4513
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "。"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "自由语中有一个概念是"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，大致相当于“人”，指具备人格的、包括人在内的高级智慧生命——除了人，还包括各种虚构设定里的外星人、兽人、智械等。"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4633
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2212
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "指的就是"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（还算不上"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、但你愿意大致当成"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "的，比如宠物，也算）；"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+5260
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "则是剩下的一切：够不上“TA”却又得用第三人称说到的东西，既包括具体的生命、事物，也包括抽象的概念，大致相当于英语的it。"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "人称词直接接在"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4288
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "前面时，意思就是“~的”："
+}
+}
+]
+}
+},
+{
+"type": "syntanode",
+"data": {
+"node": {
+"nodeType": "n",
+"meaning": "我的手机",
+"subNodes": [
+{
+"nodeType": "o",
+"meaning": "我的",
+"subNodes": [
+{
+"nodeType": "n",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986
+]
+}
+}
+],
+"subNodes": []
+}
+]
+},
+{
+"nodeType": "n",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1081
+]
+}
+}
+],
+"subNodes": []
+}
+]
+}
+}
+},
+{
+"type": "syntanode",
+"data": {
+"node": {
+"nodeType": "n",
+"meaning": "TA的花",
+"subNodes": [
+{
+"nodeType": "o",
+"meaning": "TA的",
+"subNodes": [
+{
+"nodeType": "n",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2212
+]
+}
+}
+],
+"subNodes": []
+}
+]
+},
+{
+"nodeType": "n",
+"meaning": "花",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3081
+]
+}
+}
+],
+"subNodes": []
+}
+]
+}
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "这/那一共有三个："
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2917
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "这、这个，"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+5084
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "那、那个，以及"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4528
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（即"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2917
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "或"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+5084
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，不明确区分到底是“这”还是“那”，但反正是某个特别指定的存在，某种程度上可以类比英语的the）。复数分别是"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2391
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "这些、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+945
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "那些、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4528,
+662
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "。"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "单独用语法都正确，但"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4528
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4528,
+662
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "几乎不单用，而是直接说"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+5260
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3448
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "。"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "接在"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4288
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "前面，就是修饰这个"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4288
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "："
+}
+}
+]
+}
+},
+{
+"type": "syntanode",
+"data": {
+"node": {
+"nodeType": "n",
+"meaning": "这个蛋",
+"subNodes": [
+{
+"nodeType": "o",
+"meaning": "这个",
+"subNodes": [
+{
+"nodeType": "n",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2917
+]
+}
+}
+],
+"subNodes": []
+}
+]
+},
+{
+"nodeType": "n",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3246
+]
+}
+}
+],
+"subNodes": []
+}
+]
+}
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2391,
+3246
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "和"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2917,
+3246,
+662
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "说的是同一件事（“这些蛋”），都语法正确——不过复数只加一次，不要两边都加；"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4528
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "也一样，"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4528,
+3246,
+662
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "和"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4528,
+662,
+3246
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "都行（后者语法正确，只是几乎不用）。"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "“人称+"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4528
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "+"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4288
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "”，和“人称+"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4288
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "”不一样："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+1145
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：我的车（车是我拥有的、属于我的）"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+4528,
+1145
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：我的车（车不一定属于我，但和我有关联——比如是我正坐着的那一辆）"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "这种用法最典型的是那些比当事人更大的概念："
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+4528,
+1161
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（我乘坐的列车）、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+4528,
+485
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（我来自的、身份所在的或当前居留的国家）、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+4528,
+3477
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（我所信仰的神）。这些概念和当事人不一定存在拥有/属于关系，比如列车并不拥有这个乘客，乘客也并不拥有这辆列车。"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "人称、这/那、数值（一般来说按这个顺序）可以同时修饰同一个"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4288
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，而且三者之间没有修饰关系，组合时一律优先组合右边："
+}
+}
+]
+}
+},
+{
+"type": "syntanode",
+"data": {
+"node": {
+"nodeType": "n",
+"meaning": "我的那四个蛋",
+"subNodes": [
+{
+"nodeType": "n",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "n",
+"isCore": true,
+"subNodes": [
+{
+"nodeType": "n",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+5084
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "n",
+"isCore": true,
+"subNodes": [
+{
+"nodeType": "n",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "n",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3246
+]
+}
+}
+],
+"subNodes": []
+}
+]
+}
+]
+}
+]
+}
+}
+}
+]
+}
+}

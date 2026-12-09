@@ -1,0 +1,1209 @@
+{
+"type": "nobject",
+"data": {
+"blocks": [
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4288
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "变"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+675
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx",
+138
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：做什么，比如"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4942,
+138
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3175,
+138
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（注意，一般是有固定搭配的，不是随便都能加"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+138
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "的）"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx",
+1557
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：什么化，比如"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2291,
+1557
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+564,
+1557
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（注意，有一些加"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1557
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "后是有特定意思的，比如"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+527
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1398
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2462
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "）"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4288
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "变"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3138
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx",
+4590
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：带有xxx性质的，比如"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1193,
+4590,
+1737
+]
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx",
+3759
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：（属于）xxx的，比如"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2508,
+3759,
+1848
+]
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4288
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "变"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4778
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx",
+1205
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：xxx地，比如"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1193,
+1205,
+4205
+]
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+675
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "变"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4288
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx",
+577
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx"
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "不以"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"u"
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "结尾）或者"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx",
+4516
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx"
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "以"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"u"
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "结尾），比如"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4828,
+577
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+729,
+4516
+]
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+675
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "变"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3138
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx",
+3734
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx",
+3771
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "等，可见其他专门的篇章"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+675
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "变"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4778
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx",
+1205
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：xxx地，比如"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1957,
+1205,
+4917
+]
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3138
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "变"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4288
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx",
+577
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx"
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "不以"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"u"
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "结尾）或者"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx",
+4516
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx"
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "以"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"u"
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "结尾），比如"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+580,
+577
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+123,
+4516
+]
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3138
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "变"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+675
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx",
+1557
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：什么化，比如"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2590,
+1557
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4369,
+1557
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（同样地，有一些加"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1557
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "后是有特定意思的，比如"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1051
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2322
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "）"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3138
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "变"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4778
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx",
+1205
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：xxx地，比如"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4447,
+1205,
+3495
+]
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "此外，"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3138
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "有一个比较特殊的变"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4778
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "的用法"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx",
+4571
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，只用于一些固定搭配，比如"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+640
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（尤其是）、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+718
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（怎么样）"
+}
+}
+]
+}
+}
+]
+}
+}

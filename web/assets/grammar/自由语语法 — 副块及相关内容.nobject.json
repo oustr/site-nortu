@@ -1,0 +1,1035 @@
+{
+"type": "nobject",
+"data": {
+"blocks": [
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "自由语中，"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4778
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（这里指的是"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+188
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "的，下同）通常放在"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3138
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "或"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+675
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "后面，比如："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+726,
+1733
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：很喜欢"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+580,
+1448
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：太大"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "有的"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4778
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "可以放在"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4513
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4639
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3320
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "后面，用于修饰后面整个部分，比如："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+1314,
+140,
+1928
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：我要睡了"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+1314,
+2124,
+3747,
+4762
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：我在看电影"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "当然，"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+1314,
+1928,
+140
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+1314,
+3747,
+4762,
+2124
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "更常用/更自然"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "有的"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4778
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "可以放在句首，比如："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4672,
+3655,
+1314,
+4828,
+2892
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：我们一起跑步吧"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "当然，"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3655,
+1314,
+4672,
+4828,
+2892
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3655,
+1314,
+4828,
+3236,
+2892
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（最常用）、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3655,
+1314,
+4828,
+2892,
+3236
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "等表述都可以"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "注意，有些"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4778
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "一般只放在句首，比如："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1508,
+4633,
+1314,
+1706,
+2444
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：祝你永远快乐"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2930,
+4986,
+1475
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：请帮帮我"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "有的看似是“"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4778
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "”放在"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4288
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "后面形容"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4288
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，但其实是严格来说是作为"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3138
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "在形容"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4288
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，比如："
+}
+}
+]
+}
+},
+{
+"type": "syntanode",
+"data": {
+"node": {
+"nodeType": "v",
+"meaning": "只爱你",
+"subNodes": [
+{
+"nodeType": "n",
+"subNodes": [
+{
+"nodeType": "n",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4633
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "o",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1972
+]
+}
+}
+],
+"subNodes": []
+}
+]
+},
+{
+"nodeType": "v",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+184
+]
+}
+}
+],
+"subNodes": []
+}
+]
+}
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "这里"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1972
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "并不是"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4778
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，但是需要放在"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4633
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "的后面"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "这一类词包括"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1972
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2640
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4670
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+5315
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，它们的位置非常自由，比如："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4670,
+4986,
+1314,
+5260,
+3550
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：甚至我知道（“甚至”形容的是"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+1314,
+5260,
+3550
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "）"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+4670,
+1314,
+5260,
+3550
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：甚至连我都知道（“甚至”形容的是"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "）"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+1314,
+4670,
+5260,
+3550
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：我甚至还知道（“甚至”形容的是"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+5260,
+3550
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "）"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+1314,
+5260,
+4670,
+3550
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：甚至连那个我也知道（“甚至”形容的是"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+5260
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "）"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+1314,
+5260,
+3550,
+4670
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：对于那个，我甚至还知道（“甚至”形容的是"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3550
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "）"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "注意，"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2416
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "不属于上面这一类，“几乎所有人”应该表述为"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1209,
+3163,
+1
+]
+}
+}
+]
+}
+}
+]
+}
+}

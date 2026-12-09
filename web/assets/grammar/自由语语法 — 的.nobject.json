@@ -1,0 +1,746 @@
+{
+"type": "nobject",
+"data": {
+"blocks": [
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "人称词直接放在"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4288
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "前面可以表示“的”（"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+1081
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，我的手机），属于人称词的特殊用法，可见《自由语语法 — 人称 这 那》"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "下面三种则是更通用的"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "第一种"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx",
+4590
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：xxx这样的"
+}
+}
+]
+}
+},
+{
+"type": "syntanode",
+"data": {
+"node": {
+"nodeType": "n",
+"meaning": "电子游戏般的梦",
+"subNodes": [
+{
+"nodeType": "o",
+"subNodes": [
+{
+"nodeType": "n",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3484
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "z",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4590
+]
+}
+}
+],
+"subNodes": []
+}
+]
+},
+{
+"nodeType": "n",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3621
+]
+}
+}
+],
+"subNodes": []
+}
+]
+}
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "这里"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3484
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "本身是"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4288
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，被"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4590
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "一带，整块变成"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3138
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，去修饰后面的"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3621
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "。"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4590
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "也常用于把下面这种"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4778
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "变成"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3138
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "："
+}
+}
+]
+}
+},
+{
+"type": "syntanode",
+"data": {
+"node": {
+"nodeType": "n",
+"meaning": "来自别的星球的你",
+"subNodes": [
+{
+"nodeType": "o",
+"subNodes": [
+{
+"nodeType": "u",
+"subNodes": [
+{
+"nodeType": "n",
+"subNodes": [
+{
+"nodeType": "o",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1336
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "n",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4023
+]
+}
+}
+],
+"subNodes": []
+}
+]
+},
+{
+"nodeType": "z",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2195
+]
+}
+}
+],
+"subNodes": []
+}
+]
+},
+{
+"nodeType": "z",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4590
+]
+}
+}
+],
+"subNodes": []
+}
+]
+},
+{
+"nodeType": "n",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4633
+]
+}
+}
+],
+"subNodes": []
+}
+]
+}
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "这里"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1336,
+4023,
+2195
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "是"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4778
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "（来自别的星球的），补上"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4590
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "之后才是"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3138
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，才能挂到"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4633
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "前面。"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "第二种"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx",
+3015
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，通常缩写为"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+"xxx",
+3759
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：属于xxx的"
+}
+}
+]
+}
+},
+{
+"type": "syntanode",
+"data": {
+"node": {
+"nodeType": "n",
+"meaning": "我们队伍的旗帜",
+"subNodes": [
+{
+"nodeType": "o",
+"subNodes": [
+{
+"nodeType": "n",
+"subNodes": [
+{
+"nodeType": "n",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3655
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "n",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4301
+]
+}
+}
+],
+"subNodes": []
+}
+]
+},
+{
+"nodeType": "z",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3759
+]
+}
+}
+],
+"subNodes": []
+}
+]
+},
+{
+"nodeType": "n",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3546
+]
+}
+}
+],
+"subNodes": []
+}
+]
+}
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "第三种"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+207,
+"xxx"
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：属于xxx的。但方向反过来，它修饰自己前面的那个"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4288
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，类似英语的of"
+}
+}
+]
+}
+},
+{
+"type": "syntanode",
+"data": {
+"node": {
+"nodeType": "n",
+"meaning": "我们队伍的旗帜",
+"subNodes": [
+{
+"nodeType": "n",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3546
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "o",
+"subNodes": [
+{
+"nodeType": "z",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+207
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "n",
+"subNodes": [
+{
+"nodeType": "n",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3655
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "n",
+"isCore": true,
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4301
+]
+}
+}
+],
+"subNodes": []
+}
+]
+}
+]
+}
+]
+}
+}
+}
+]
+}
+}

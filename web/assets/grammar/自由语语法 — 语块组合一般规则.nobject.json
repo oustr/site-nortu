@@ -767,6 +767,69 @@
 "type": "syntanode",
 "data": {
 "node": {
+"subNodes": [
+{
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4778
+]
+}
+}
+],
+"subNodes": [
+{
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3138
+]
+}
+}
+],
+"subNodes": []
+},
+{
+"nodeType": "z",
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1205
+]
+}
+}
+],
+"subNodes": []
+}
+]
+},
+{
+"textSegments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+675
+]
+}
+}
+],
+"subNodes": []
+}
+]
+}
+}
+},
+{
+"type": "syntanode",
+"data": {
+"node": {
 "nodeType": "v",
 "meaning": "快速地跑",
 "subNodes": [
@@ -840,81 +903,13 @@
 "data": {
 "segments": [
 {
-"type": "plaintext",
-"data": {
-"value": ""
-}
-}
-]
-}
-},
-{
-"type": "syntanode",
-"data": {
-"node": {
-"subNodes": [
-{
-"textSegments": [
-{
-"type": "nortu",
-"data": {
-"tokens": [
-4778
-]
-}
-}
-],
-"subNodes": [
-{
-"textSegments": [
-{
 "type": "nortu",
 "data": {
 "tokens": [
 3138
 ]
 }
-}
-],
-"subNodes": []
 },
-{
-"nodeType": "z",
-"textSegments": [
-{
-"type": "nortu",
-"data": {
-"tokens": [
-1205
-]
-}
-}
-],
-"subNodes": []
-}
-]
-},
-{
-"textSegments": [
-{
-"type": "nortu",
-"data": {
-"tokens": [
-675
-]
-}
-}
-],
-"subNodes": []
-}
-]
-}
-}
-},
-{
-"type": "text",
-"data": {
-"segments": [
 {
 "type": "plaintext",
 "data": {

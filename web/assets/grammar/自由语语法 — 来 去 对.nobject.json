@@ -1,0 +1,377 @@
+{
+"type": "nobject",
+"data": {
+"blocks": [
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+337,
+4154,
+1957
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：飞向太空"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+337,
+2195,
+1957
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：从太空飞来"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "而如果是从什么到什么，自由语有一个很方便的词"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4681
+]
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3574,
+2620,
+1910,
+1957
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：从地球飞向月球"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "有的"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+675
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "可能涉及"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+66
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "“直接宾语”、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2832
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "“间接宾语”的问题，这时可以用"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2832,
+4154,
+66,
+675
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，比如："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3550,
+1654,
+1,
+4154,
+-115,
+5260,
+-116,
+2050
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：告诉不知道的人"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "部分人称词和"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2147
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "有现成的缩写："
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4236
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": " = "
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+2147
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3548
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": " = "
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4633,
+2147
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1167
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": " = "
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2212,
+2147
+]
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "具体使用比如："
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4236,
+2540
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "给我、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3548,
+2540
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "给你、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1167,
+2540
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "给TA"
+}
+}
+]
+}
+}
+]
+}
+}

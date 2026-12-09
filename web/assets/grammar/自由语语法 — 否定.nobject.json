@@ -1,0 +1,476 @@
+{
+"type": "nobject",
+"data": {
+"blocks": [
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4288
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "的否定可以加"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2021
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2592
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，比如："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3323,
+2021
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：没有路"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1092,
+2021
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：没有答案"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3381
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：非科学"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+2592,
+21
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：非人类"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+675
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "的否定加"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1654
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，比如："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3550,
+1654
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+726,
+1654
+]
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3138
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "的否定加"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3024
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，比如："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3380,
+3024
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "、"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+580,
+3024
+]
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": ""
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "句子的否定加"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+1654
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，比如："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+1314,
+1654,
+5260,
+3550
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：我不知道"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
+"value": "而由于"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4639
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "="
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4513,
+1654
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，也可以这样说："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4986,
+4639,
+5260,
+3550
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：我不知道"
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4639
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "前面不是必须要表明主语，因此这样说也是可以的："
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "nortu",
+"data": {
+"tokens": [
+4639,
+5260,
+3550
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "：不知道那个"
+}
+}
+]
+}
+}
+]
+}
+}
