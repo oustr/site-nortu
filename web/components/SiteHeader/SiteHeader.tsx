@@ -60,6 +60,7 @@ const SiteHeader = () => {
                   active ? styles.navLinkActive : ""
                 }`}
                 aria-current={active ? "page" : undefined}
+                data-hover-fill-item=""
               >
                 {item.label}
               </Link>

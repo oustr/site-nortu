@@ -76,9 +76,21 @@ $sidebar-bg: #3b3b3b;
 .sidebarList {
   display: flex;
   flex-direction: column;
-  /* 条与条紧挨着，不留竖直缝 */
+  /* 每个分组是一个子项：段与段之间留一档，段内紧挨（见 .group） */
+  gap: 12px;
+  /* 左右只留 8px：200px 的列本来就窄，省下的都留给篇名 */
+  padding: 12px 8px;
+}
+
+/*
+ * 一段：分组标题 + 这一段里的 tab。
+ * 段内 gap 为 0，段间距交给上面的 `.sidebarList`，标题自己不带外边距——
+ * 所以列表顶部只有容器的 padding，不会多出一截空白。
+ */
+.group {
+  display: flex;
+  flex-direction: column;
   gap: 0;
-  padding: 12px;
 }
 
 /*
@@ -87,8 +99,8 @@ $sidebar-bg: #3b3b3b;
  */
 .sidebarFoot {
   flex: none;
-  /* 上下 16px、左右 12px：左右那一档要留给文字对齐 */
-  padding: 16px 12px;
+  /* 上下 16px、左右 8px：左右那一档与上面篇目列一致，文字才对得齐 */
+  padding: 16px 8px;
   background-color: $header-bg;
 }
 
@@ -104,7 +116,8 @@ $sidebar-bg: #3b3b3b;
   align-items: center;
   gap: 10px;
   width: 100%;
-  padding: 10px 12px;
+  /* 上下只留 4px：一段下来条目多，行距紧一点才不用滚太久 */
+  padding: 4px 8px;
   border: none;
   border-radius: 8px;
   background-color: transparent;
@@ -133,13 +146,35 @@ $sidebar-bg: #3b3b3b;
 }
 
 /*
+ * 分组标题：把篇目分成「基础 → 骨架 → 谓语 → 修饰 → 从句」几段。
+ * 只当路标，不带选中 / 悬停底——它没有 `data-hover-fill-item`，浮底不会落到这里；
+ * 位置抬到浮底之上，滑动的底从标题上经过时不会把字压灰。
+ */
+.groupTitle {
+  position: relative;
+  z-index: 1;
+  /*
+   * 比篇目卡矮一档（3 + 20 + 3 = 26，卡是 30）：字小一号，这行不必跟卡等高。
+   * 这里不写外边距——段间距由 `.sidebarList` 的 flex gap 给。
+   */
+  margin: 0;
+  padding: 3px 8px;
+  color: t.$ink-dark-3;
+  font-size: 12px;
+  /* 标题是 h3，默认会加粗；Nozu 只有 400，合成加粗会发虚，这里压回 400 */
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.08em;
+}
+
+/*
  * 左下角那条旧入口：只是文字，不带按钮外观——
- * 没有上下内边距、没有底色、也没有选中态；左边留 12px 与上面的篇目文字对齐。
+ * 没有上下内边距、没有底色、也没有选中态；左边留 8px 与上面的篇目文字对齐。
  */
 .auxLink {
   display: block;
   width: 100%;
-  padding: 0 0 0 12px;
+  padding: 0 0 0 8px;
   border: none;
   background: none;
   color: t.$ink-dark-2;

@@ -21,33 +21,54 @@ export interface GrammarDoc {
   blocks: Block[];
 }
 
+/** 左列的一段：分组标题 + 这一段里的篇目 */
+export interface GrammarGroup {
+  title: string;
+  docs: GrammarDoc[];
+}
+
 const modules = import.meta.glob("../../assets/grammar/*.nobject.json", {
   eager: true,
   import: "default",
 }) as Record<string, unknown>;
 
 /**
- * 篇目顺序：先按首页「自由语语法」弹窗里那十篇的次序排，再放后来补的几篇。
- * 不在表里的新稿子一律排在末尾、按篇名排——所以以后加文件不用回来改这张表。
+ * 篇目的分组与顺序：左列按这里的标题分段，段内次序照 `topics` 排。
+ * 从「概念 → 句子骨架 → 谓语 → 修饰 → 从句」一层层往里走。
+ * 不在表里的新稿子统一落进末尾的「其他」段、按篇名排——
+ * 所以以后加文件不用回来改这张表。
  */
-const ORDER = [
-  "语块",
-  "“动词时态”",
-  "主宾 主被动",
-  "uv",
-  "使动",
-  "更 最 倍",
-  "能 可能",
-  "数字",
-  "ud、xu从句",
-  "xuz“从句”",
-  "o' ons",
-  "单复数",
-  "“时间状语从句”",
-  "其他“状语从句”",
-  "语块组合一般规则",
-  "疑问句",
+const GROUPS: { title: string; topics: string[] }[] = [
+  {
+    title: "基础概念",
+    topics: ["语块", "语块组合一般规则", "语块转换一般规则"],
+  },
+  {
+    title: "句子骨架",
+    topics: ["人称 这 那", "单复数", "主宾 主被动", "的", "uv", "o' ons"],
+  },
+  {
+    title: "谓语与句式",
+    topics: ["“动词时态”", "使动", "能 可能", "否定", "疑问句"],
+  },
+  {
+    title: "修饰与扩展",
+    topics: ["副块及相关内容", "更 最 倍", "数字", "来 去 对"],
+  },
+  {
+    title: "从句",
+    topics: [
+      "连接词 关联词",
+      "ud、xu从句",
+      "xuz“从句”",
+      "“时间状语从句”",
+      "其他“状语从句”",
+    ],
+  },
 ];
+
+/** 表里没收录的稿子统一归到这一段 */
+const FALLBACK_GROUP_TITLE = "其他";
 
 const TITLE_PREFIX = /^自由语语法\s*[—–-]\s*/;
 const FILE_SUFFIX = /\.nobject\.json$/i;
@@ -77,24 +98,51 @@ const isBlock = (value: unknown): value is Block =>
   KNOWN_BLOCK_TYPES.has(value.type) &&
   isRecord(value.data);
 
-const byOrder = (a: GrammarDoc, b: GrammarDoc): number => {
-  const ai = ORDER.indexOf(a.title);
-  const bi = ORDER.indexOf(b.title);
+/** 篇标题 → 它该落在哪一段的第几位 */
+const positionOf = new Map<string, { group: number; index: number }>();
+GROUPS.forEach((group, groupIndex) => {
+  group.topics.forEach((topic, index) => {
+    positionOf.set(topic, { group: groupIndex, index });
+  });
+});
 
-  if (ai !== -1 && bi !== -1) return ai - bi;
-  if (ai !== -1) return -1;
-  if (bi !== -1) return 1;
-
-  return a.title.localeCompare(b.title, "zh-Hans-CN");
-};
-
-export const grammarDocs: GrammarDoc[] = Object.entries(modules)
-  .flatMap(([path, value]): GrammarDoc[] => {
+const allDocs: GrammarDoc[] = Object.entries(modules).flatMap(
+  ([path, value]): GrammarDoc[] => {
     if (!isNobjectFile(value)) return [];
 
     const blocks = value.data.blocks.filter(isBlock);
     if (blocks.length === 0) return [];
 
     return [{ key: path, title: topicOfPath(path), blocks }];
-  })
-  .sort(byOrder);
+  },
+);
+
+export const grammarGroups: GrammarGroup[] = GROUPS.map((group) => ({
+  title: group.title,
+  docs: [],
+}));
+/** 表里没收录的稿子先攒着，最后单独起一段 */
+const unlisted: GrammarDoc[] = [];
+
+for (const doc of allDocs) {
+  const position = positionOf.get(doc.title);
+  if (position) grammarGroups[position.group].docs.push(doc);
+  else unlisted.push(doc);
+}
+
+for (const group of grammarGroups) {
+  group.docs.sort(
+    (a, b) =>
+      (positionOf.get(a.title)?.index ?? 0) - (positionOf.get(b.title)?.index ?? 0),
+  );
+}
+
+if (unlisted.length > 0) {
+  unlisted.sort((a, b) => a.title.localeCompare(b.title, "zh-Hans-CN"));
+  grammarGroups.push({ title: FALLBACK_GROUP_TITLE, docs: unlisted });
+}
+
+/** 扁平列表：左列的卡片序号（HoverFill 的 activeIndex）与「当前篇」都按这一份算 */
+export const grammarDocs: GrammarDoc[] = grammarGroups.flatMap(
+  (group) => group.docs,
+);

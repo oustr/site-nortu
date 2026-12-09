@@ -16,14 +16,22 @@ import styles from "./HoverFill.module.scss";
  * 写法上只量矩形、不依赖 flex 顺序：项的宽高（篇名折行）、容器的内边距
  * 怎么变都不会算歪；容器与每一项都挂 ResizeObserver，滚动也重算一次。
  * 项本身要 `position: relative; z-index: 1` 才压得住这两块底（见各页样式）。
+ *
+ * 用法：一个容器 = 一组两两互斥的项（平铺、不嵌套树）。项自己带
+ * `data-hover-fill-item` 声明身份，中间夹标题、分组的 wrapper 都不影响——
+ * 容器只量带标记的那些元素，别的子元素不参与选中 / 悬停底。
  */
 
 /** 冒出 / 缩回去时那一档缩放：够看出是从哪个点长出来的，又不显得夸张 */
 const SCALE_START = 0.94;
 /** 指针离开后等这么久再缩回去：划过项与项之间的缝时不会闪一下 */
 const LEAVE_DELAY = 100;
-/** 容器的直接子元素里，除了两块浮底，其余都是「项」 */
-const ITEM_QUERY = ":scope > :not([data-hover-fill-layer])";
+/**
+ * 「项」由自己声明：一个容器就是一组两两互斥的项，谁带这个属性谁是项，层级不限。
+ * 分组标题、分组容器、装饰块不标，就自然不参与选中 / 悬停底；
+ * `querySelectorAll` 按文档顺序返回，号与视觉顺序一致。
+ */
+const ITEM_QUERY = "[data-hover-fill-item]";
 
 const DEFAULT_ACTIVE_COLOR = "rgba(255, 255, 255, 0.14)";
 const DEFAULT_HOVER_COLOR = "rgba(255, 255, 255, 0.08)";
@@ -200,22 +208,15 @@ const HoverFill = (props: HoverFillProps) => {
     }, LEAVE_DELAY);
   }, [boxOf, cancelLeave]);
 
-  /** 事件目标属于容器里的哪一项（项里还可能有 span 之类） */
+  /**
+   * 事件目标属于容器里的哪一项（项里还可能有 span 之类）。
+   * 项自己带标记，向上取最近的一个即可，不关心它在容器下第几层。
+   */
   const itemFrom = useCallback((target: EventTarget | null): HTMLElement | null => {
     const root = rootRef.current;
-    if (!root || !(target instanceof Node)) return null;
-    let node: Node | null = target;
-    while (node && node !== root) {
-      if (
-        node.parentNode === root &&
-        node instanceof HTMLElement &&
-        !node.hasAttribute("data-hover-fill-layer")
-      ) {
-        return node;
-      }
-      node = node.parentNode;
-    }
-    return null;
+    if (!root || !(target instanceof Element)) return null;
+    const el = target.closest<HTMLElement>(ITEM_QUERY);
+    return el && el !== root && root.contains(el) ? el : null;
   }, []);
 
   /** 指针位置换算成「项内的坐标」，缩回去时的那一档缩放原点用得上 */

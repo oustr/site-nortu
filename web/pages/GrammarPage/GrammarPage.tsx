@@ -2,7 +2,8 @@
  * 语法页：顶一条带导航的深色页头，下面左边一列篇目卡，右边把选中的那篇摊成成品正文。
  *
  * 稿子的来源见 `grammar.data.ts`：把 `*.nobject.json` 原样放进
- * `web/assets/grammar/` 就会自动变成一张卡，顺序与标题也都由文件名推出来。
+ * `web/assets/grammar/` 就会自动变成一张卡，标题由文件名推出来，
+ * 分组与顺序则由那张表里的 `GROUPS` 定。
  * 这里只管交互（选哪篇、切篇时把正文滚回顶部）与版面，渲染细节分别在
  * `GrammarDocView` / `GrammarRender` / `SyntaGraph` 里。
  *
@@ -18,13 +19,19 @@ import ScrollArea from "../../components/ScrollArea/ScrollArea.tsx";
 import type { ScrollAreaRef } from "../../components/ScrollArea/ScrollArea.tsx";
 import SiteHeader from "../../components/SiteHeader/SiteHeader.tsx";
 import GrammarDocView from "./GrammarDocView";
-import { grammarDocs } from "./grammar.data";
+import { grammarDocs, grammarGroups } from "./grammar.data";
 import { grammarLinkItems } from "./grammar.links";
 import { loadVocabulary } from "../../data/vocabulary.ts";
 import styles from "./GrammarPage.module.scss";
 
 /** 左列那张「WorkBuddy链接版」的 key：和稿子文件路径不会撞 */
 const WORKBUDDY_KEY = "workbuddy";
+
+/**
+ * 篇目 → 扁平列表里的序号（HoverFill 的 activeIndex 只数带
+ * `data-hover-fill-item` 的卡片，分组标题与分组容器都不占号）
+ */
+const DOC_INDEX = new Map(grammarDocs.map((doc, index) => [doc.key, index]));
 
 /** 旧入口的十张跳转卡：点任意一条在新标签页打开 */
 const WorkBuddyLinks = () => (
@@ -102,20 +109,29 @@ const GrammarPage = () => {
               aria-label="语法篇目"
               activeIndex={docActiveIndex}
             >
-              {grammarDocs.map((doc, index) => {
-                const active = index === docActiveIndex;
-                return (
-                  <button
-                    key={doc.key}
-                    type="button"
-                    className={`${styles.card} ${active ? styles.cardActive : ""}`}
-                    aria-current={active ? "true" : undefined}
-                    onClick={() => selectDoc(doc.key)}
-                  >
-                    <span className={styles.cardTitle}>{doc.title}</span>
-                  </button>
-                );
-              })}
+              {grammarGroups.map((group) => (
+                /* 一段 = 一个分组容器：段间距由列表的 flex gap 给，标题不带外边距 */
+                <div key={group.title} className={styles.group}>
+                  {/* 分组标题只是路标：没带 `data-hover-fill-item`，浮底不会落到它上面 */}
+                  <h3 className={styles.groupTitle}>{group.title}</h3>
+                  {group.docs.map((doc) => {
+                    const index = DOC_INDEX.get(doc.key) ?? -1;
+                    const active = index === docActiveIndex;
+                    return (
+                      <button
+                        key={doc.key}
+                        type="button"
+                        className={`${styles.card} ${active ? styles.cardActive : ""}`}
+                        aria-current={active ? "true" : undefined}
+                        data-hover-fill-item=""
+                        onClick={() => selectDoc(doc.key)}
+                      >
+                        <span className={styles.cardTitle}>{doc.title}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
             </HoverFill>
           </ScrollArea>
 
