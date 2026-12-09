@@ -20,7 +20,7 @@
 | 路径 | 组件 | 说明 |
 | --- | --- | --- |
 | `/` | `web/pages/HomePage/` | 首页，静态 import（入口页不做懒加载） |
-| `/grammar` | `web/pages/GrammarPage/` | 语法页：左列篇目卡 + 「WorkBuddy链接版」，右侧渲染成品稿（首页「自由语语法」卡直达） |
+| `/grammar` | `web/pages/GrammarPage/` | 语法页：左列篇目卡，右侧渲染成品稿（首页「自由语语法」卡直达） |
 | `/test` | `web/pages/TestPage/` | 测试页，`React.lazy` 按需加载，仅用于验证路由 |
 | `*` | `App.tsx` 内 `NotFound` | 兜底提示 + 回首页 |
 

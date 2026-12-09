@@ -6,13 +6,8 @@
  * 分组与顺序则由那张表里的 `GROUPS` 定。
  * 这里只管交互（选哪篇、切篇时把正文滚回顶部）与版面，渲染细节分别在
  * `GrammarDocView` / `GrammarRender` / `SyntaGraph` 里。
- *
- * 左列最后一张「WorkBuddy链接版」是旧入口的收容所：首页那张合并卡现在直接跳这里，
- * 当年那十条 WorkBuddy 链接原样收在这一页里（见 `grammar.links.ts`），点开右边
- * 就排成十张跳转卡。
  */
 import { useCallback, useEffect, useRef, useState } from "react";
-import { RiArrowRightLine } from "@remixicon/react";
 import DotBackground from "../../components/DotBackground/DotBackground.tsx";
 import HoverFill from "../../components/HoverFill/HoverFill.tsx";
 import ScrollArea from "../../components/ScrollArea/ScrollArea.tsx";
@@ -20,42 +15,14 @@ import type { ScrollAreaRef } from "../../components/ScrollArea/ScrollArea.tsx";
 import SiteHeader from "../../components/SiteHeader/SiteHeader.tsx";
 import GrammarDocView from "./GrammarDocView";
 import { grammarDocs, grammarGroups } from "./grammar.data";
-import { grammarLinkItems } from "./grammar.links";
 import { loadVocabulary } from "../../data/vocabulary.ts";
 import styles from "./GrammarPage.module.scss";
-
-/** 左列那张「WorkBuddy链接版」的 key：和稿子文件路径不会撞 */
-const WORKBUDDY_KEY = "workbuddy";
 
 /**
  * 篇目 → 扁平列表里的序号（HoverFill 的 activeIndex 只数带
  * `data-hover-fill-item` 的卡片，分组标题与分组容器都不占号）
  */
 const DOC_INDEX = new Map(grammarDocs.map((doc, index) => [doc.key, index]));
-
-/** 旧入口的十张跳转卡：点任意一条在新标签页打开 */
-const WorkBuddyLinks = () => (
-  <article className={styles.article}>
-    <p className={styles.linkNote}>
-      这十篇仍挂在 WorkBuddy 上，与上面渲染出来的稿子内容一致；点任意一条在新标签页打开。
-    </p>
-
-    <div className={styles.linkGrid}>
-      {grammarLinkItems.map((item) => (
-        <a
-          key={item.href}
-          className={styles.linkCard}
-          href={item.href}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <span className={styles.linkTitle}>{item.title}</span>
-          <RiArrowRightLine size={18} className={styles.linkIcon} />
-        </a>
-      ))}
-    </div>
-  </article>
-);
 
 const GrammarPage = () => {
   /** 当前选中的篇目（默认第一篇） */
@@ -79,14 +46,12 @@ const GrammarPage = () => {
     if (viewport) viewport.scrollTop = 0;
   }, []);
 
-  const isWorkbuddy = activeKey === WORKBUDDY_KEY;
-  const activeDoc = isWorkbuddy
-    ? undefined
-    : (grammarDocs.find((doc) => doc.key === activeKey) ?? grammarDocs[0]);
-  /** 正文卡上方那张标题卡的字：旧入口用固定标题，其余取当前篇名 */
-  const title = isWorkbuddy ? "WorkBuddy链接版" : activeDoc?.title;
+  const activeDoc =
+    grammarDocs.find((doc) => doc.key === activeKey) ?? grammarDocs[0];
+  /** 正文卡上方那张标题卡的字：取当前篇名 */
+  const title = activeDoc?.title;
 
-  /** 左列篇目里选中那一项的序号；切到旧入口时为 -1（那一条没有底色） */
+  /** 左列篇目里选中那一项的序号 */
   const docActiveIndex = grammarDocs.findIndex(
     (doc) => doc.key === activeDoc?.key,
   );
@@ -99,7 +64,7 @@ const GrammarPage = () => {
       <SiteHeader />
 
       <div className={styles.body}>
-        {/* 左列：上面篇目自己滚，下面的旧入口卡钉在左下角 */}
+        {/* 左列：篇目列占满整列，自己滚 */}
         <div className={styles.sidebar}>
           <ScrollArea className={styles.sidebarScroll}>
             {/* 篇目列：选中底与悬停底都由 HoverFill 画，切篇时滑过去 */}
@@ -135,17 +100,8 @@ const GrammarPage = () => {
             </HoverFill>
           </ScrollArea>
 
-          {/* 旧入口只是一行文字：没有按钮外观，也没有选中态 */}
-          <div className={styles.sidebarFoot}>
-            <button
-              type="button"
-              className={styles.auxLink}
-              aria-current={isWorkbuddy ? "true" : undefined}
-              onClick={() => selectDoc(WORKBUDDY_KEY)}
-            >
-              WorkBuddy链接版
-            </button>
-          </div>
+          {/* 左下角留一块更深的底：只是分隔用的空块，没有内容 */}
+          <div className={styles.sidebarFoot} />
         </div>
 
         {/* 右栏也自己滚：页头与左列固定，读长文时始终知道自己在哪一篇 */}
@@ -167,9 +123,7 @@ const GrammarPage = () => {
             )}
 
             <main className={styles.paperMain}>
-              {isWorkbuddy ? (
-                <WorkBuddyLinks />
-              ) : activeDoc ? (
+              {activeDoc ? (
                 /* key 换篇即重挂：正文里的关系图不必自己处理「换了一棵树」 */
                 <GrammarDocView key={activeDoc.key} doc={activeDoc} />
               ) : (

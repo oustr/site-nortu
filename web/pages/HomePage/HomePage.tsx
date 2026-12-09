@@ -83,7 +83,7 @@ const sections: ResourceSection[] = [
         {
           title: "自由语语法",
           author: "nosto",
-          /* 站内语法页：左列篇目、右侧成品稿；旧的 WorkBuddy 十条也收在那页里 */
+          /* 站内语法页：左列篇目、右侧成品稿 */
           to: "/grammar",
         },
         {

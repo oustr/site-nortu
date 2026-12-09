@@ -83,6 +83,17 @@ $sidebar-bg: #3b3b3b;
 }
 
 /*
+ * 底部那格：钉在左下角，篇目怎么滚都不动。
+ * 底色比左列再深一档（与页头同色），把这一格和上面的篇目从视觉上分开；
+ * 里面没有内容，高度取原先那行入口文字（54px）的四分之一，只当一条分隔。
+ */
+.sidebarFoot {
+  flex: none;
+  min-height: 14px;
+  background-color: $header-bg;
+}
+
+/*
  * 一段：分组标题 + 这一段里的 tab。
  * 段内 gap 为 0，段间距交给上面的 `.sidebarList`，标题自己不带外边距——
  * 所以列表顶部只有容器的 padding，不会多出一截空白。
@@ -91,17 +102,6 @@ $sidebar-bg: #3b3b3b;
   display: flex;
   flex-direction: column;
   gap: 0;
-}
-
-/*
- * 底部那格：旧入口固定钉在左下角，篇目怎么滚都不动。
- * 底色比左列再深一档（与页头同色），把这一格和上面的篇目从视觉上分开。
- */
-.sidebarFoot {
-  flex: none;
-  /* 上下 16px、左右 8px：左右那一档与上面篇目列一致，文字才对得齐 */
-  padding: 16px 8px;
-  background-color: $header-bg;
 }
 
 /*
@@ -165,35 +165,6 @@ $sidebar-bg: #3b3b3b;
   font-weight: 400;
   line-height: 20px;
   letter-spacing: 0.08em;
-}
-
-/*
- * 左下角那条旧入口：只是文字，不带按钮外观——
- * 没有上下内边距、没有底色、也没有选中态；左边留 8px 与上面的篇目文字对齐。
- */
-.auxLink {
-  display: block;
-  width: 100%;
-  padding: 0 0 0 8px;
-  border: none;
-  background: none;
-  color: t.$ink-dark-2;
-  font-family: inherit;
-  font-size: 15px;
-  line-height: 22px;
-  text-align: left;
-  cursor: pointer;
-  user-select: none;
-  transition: color 180ms;
-
-  &:hover {
-    color: t.$ink-dark-1;
-  }
-
-  &:focus-visible {
-    outline: 2px solid t.$ink-dark-2;
-    outline-offset: 2px;
-  }
 }
 
 .cardTitle {
@@ -287,72 +258,6 @@ $sidebar-bg: #3b3b3b;
 /* 卡片里的正文：宽度由卡片的内边距决定，不再单独限宽 */
 .article {
   min-width: 0;
-}
-
-/* ── WorkBuddy链接版：说明 + 两列跳转卡 ─────────────────────────────────── */
-
-.linkNote {
-  margin: 0 0 20px;
-  color: t.$ink-3;
-  font-size: 14px;
-  line-height: 24px;
-}
-
-.linkGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-/* 跳转卡：浅底细描边，与左列篇目卡同一套；这里只是入口，不是正文 */
-.linkCard {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 16px 18px;
-  border: 1px solid t.$line-strong;
-  border-radius: 12px;
-  background-color: t.$surface;
-  color: t.$ink-1;
-  text-decoration: none;
-  user-select: none;
-  transition:
-    background-color 200ms,
-    border-color 200ms,
-    box-shadow 200ms;
-
-  &:hover {
-    background-color: t.$paper;
-    border-color: t.$ink-5;
-    box-shadow: 0 4px 12px rgba(19, 19, 19, 0.1);
-
-    .linkIcon {
-      color: t.$ink-1;
-      transform: translateX(2px);
-    }
-  }
-
-  &:focus-visible {
-    outline: 2px solid t.$ink-3;
-    outline-offset: 2px;
-  }
-}
-
-.linkTitle {
-  min-width: 0;
-  font-size: 16px;
-  line-height: 24px;
-  letter-spacing: 0.02em;
-  overflow-wrap: anywhere;
-}
-
-.linkIcon {
-  flex: none;
-  color: t.$ink-4;
-  transition:
-    color 200ms,
-    transform 200ms;
 }
 
 /* ── 正文 ──────────────────────────────────────────────────────────────── */
