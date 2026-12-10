@@ -1924,7 +1924,7 @@
 {"id":1924,"entry":"zıvıuz","type":"n","pronunciation":"zı vya z","definition":"注射器 syringe","detail":"有可能没有针 反正就是那种东西\nzı 没有词源\nvıuz 器具","rendered":"zıvıuz"}
 {"id":1925,"entry":"ıuxo","type":"o","pronunciation":"yu xo","definition":"simple 不复杂的","detail":"","rendered":"ıuxo"}
 {"id":1926,"entry":"gusug","type":"n","pronunciation":"ga sa ge","definition":"恶心的人/东西","detail":"","rendered":"gusug"}
-{"id":1927,"entry":[2212,662],"type":"c","pronunciation":"","definition":"TA们 ","detail":"第三人称复数 无特定性别","rendered":"zos"}
+{"id":1927,"entry":[2212,662],"type":"c","pronunciation":"","definition":"TA们 TA们的","detail":"第三人称复数 无特定性别","rendered":"zos"}
 {"id":1928,"entry":"nozr","type":"v","pronunciation":"no z ru","definition":"睡觉 睡眠 睡","detail":"","rendered":"nozr"}
 {"id":1929,"entry":"vutu","type":"u","pronunciation":"va ta","definition":"相当 还挺 quite","detail":"","rendered":"vutu"}
 {"id":1930,"entry":"ud","type":"c","pronunciation":"a de","definition":"that","detail":"后面接从句 缩写是'd","rendered":"ud"}
@@ -2209,7 +2209,7 @@
 {"id":2209,"entry":"oıt","type":"n","pronunciation":"oı te","definition":"𬭳 Sg","detail":"随便造的一个词","rendered":"oıt"}
 {"id":2210,"entry":[4862,662,860,1205,1010],"type":"v","pronunciation":"","definition":"蜷腿坐在地上双手抱着膝盖","detail":"","rendered":"ucıgus onvg nu zunvg"}
 {"id":2211,"entry":"suzgr","type":"v","pronunciation":"sa z ge ru","definition":"使得疲惫 让人疲惫","detail":"","rendered":"suzgr"}
-{"id":2212,"entry":"zo","type":"n","pronunciation":"zo","definition":"TA ks: 他/她","detail":"第三人称 性别中立的TA","rendered":"zo"}
+{"id":2212,"entry":"zo","type":"c","pronunciation":"zo","definition":"TA TA的 ks: 他 她 他的 她的","detail":"第三人称 性别中立的TA","rendered":"zo"}
 {"id":2213,"entry":[2592,3706],"type":"n","pronunciation":"","definition":"平民","detail":"","rendered":"nus noxgdt"}
 {"id":2214,"entry":["xu-",5142],"type":"o","pronunciation":"xa ~","definition":"历史遗留的 legacy","detail":"一般是不好的东西","rendered":"xu-ovugı"}
 {"id":2215,"entry":"noıro","type":"n","pronunciation":"no ı ro","definition":"曲歌","detail":"不止是唱歌 还包括背后各种音乐的 比如歌剧的那种","rendered":"noıro"}
@@ -3652,7 +3652,7 @@
 {"id":3652,"entry":"ıuz","type":"c","pronunciation":"yu z","definition":"像 like","detail":"","rendered":"ıuz"}
 {"id":3653,"entry":"unsuor","type":"v","pronunciation":"ang sao ru","definition":"抵消 offset","detail":"","rendered":"unsuor"}
 {"id":3654,"entry":"unzo","type":"n","pronunciation":"ang zo","definition":"审美 美学 aesthetics","detail":"不止是视觉","rendered":"unzo"}
-{"id":3655,"entry":"ouc","type":"n","pronunciation":"u cu","definition":"我们","detail":"ouc xxx 我们的xxx","rendered":"ouc"}
+{"id":3655,"entry":"ouc","type":"c","pronunciation":"u cu","definition":"我们 我们的","detail":"","rendered":"ouc"}
 {"id":3656,"entry":"vun","type":"n","pronunciation":"vang","definition":"锰 Mn","detail":"随便造的一个词","rendered":"vun"}
 {"id":3657,"entry":"ıocu","type":"n","pronunciation":"yo ca","definition":"头绪 clue 线索","detail":"","rendered":"ıocu"}
 {"id":3658,"entry":"ıusr","type":"v","pronunciation":"ya s ru","definition":"声称 claim","detail":"不等于口头说 也可以是字面","rendered":"ıusr"}
@@ -4983,7 +4983,7 @@
 {"id":4983,"entry":"vonzr","type":"v","pronunciation":"vong z ru","definition":"载 承载 load","detail":"","rendered":"vonzr"}
 {"id":4984,"entry":"-uz","type":"c","pronunciation":"u z","definition":"被做了什么","detail":"","rendered":"-uz"}
 {"id":4985,"entry":"ıunozt","type":"n","pronunciation":"yu no ze","definition":"上午 早上","detail":"","rendered":"ıunozt"}
-{"id":4986,"entry":"no","type":"n","pronunciation":"no","definition":"我","detail":"no xxx 我的xxx","rendered":"no"}
+{"id":4986,"entry":"no","type":"c","pronunciation":"no","definition":"我 我的","detail":"","rendered":"no"}
 {"id":4987,"entry":"cıog","type":"n","pronunciation":"cıo ge","definition":"煤炭 木炭 coal charcoal","detail":"","rendered":"cıog"}
 {"id":4988,"entry":"uoux","type":"n","pronunciation":"au xu","definition":"show 秀 表演","detail":"一般是舞台的那种\nxxx-oux 代表是某种具体类型的 和uoux同性质\nxxx uoux 代表各种表演在一起","rendered":"uoux"}
 {"id":4989,"entry":"puz","type":"n","pronunciation":"pa z","definition":"磷 P","detail":"","rendered":"puz"}
