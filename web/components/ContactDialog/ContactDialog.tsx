@@ -33,11 +33,12 @@ const groupInfo = {
 };
 
 const authorBlock: ContactBlock = {
-  heading: "nosto",
+  heading: "Nosto",
   rows: [
     { label: "X", name: "nosto", value: "nosto__" },
     { label: "B站", name: "nosto_", value: "3546889005828619" },
     { label: "小红书", name: "nosto", value: "nosto_" },
+    { label: "抖音", name: "nosto", value: "nosto" },
   ],
 };
 

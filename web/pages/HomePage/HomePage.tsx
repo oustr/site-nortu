@@ -76,13 +76,13 @@ const sections: ResourceSection[] = [
       [
         {
           title: "自由语词汇表",
-          author: "nosto",
+          author: "Nosto",
           /* 站内词汇表页：搜索、筛选、下载 JSONL 都在那一页 */
           to: "/vocabulary",
         },
         {
           title: "自由语语法",
-          author: "nosto",
+          author: "Nosto",
           /* 站内语法页：左列篇目、右侧成品稿 */
           to: "/grammar",
         },
@@ -94,7 +94,7 @@ const sections: ResourceSection[] = [
         {
           label: "WOFF2自由语字体",
           title: "Nozu硬黑体",
-          author: "nosto",
+          author: "Nosto",
           href: nozuSansUrl,
           download: "Nozu Sans for Nortu.woff2",
         },
@@ -130,7 +130,7 @@ const sections: ResourceSection[] = [
         {
           label: "土豆农场",
           title: "orgoz su-nonz",
-          author: "nosto",
+          author: "Nosto",
           href: "https://workbuddy.link/p/7HgSXDrvI9h9jGaqaNhYMK?source=2",
         },
         {
