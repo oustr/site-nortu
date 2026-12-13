@@ -44,7 +44,7 @@ const authorBlock: ContactBlock = {
 
 const communityCard: ContactCard = {
   label: "QQ群",
-  desc: "社区自由语设计/讨论群 Ainz-soro ote Anoz'i Noruts",
+  desc: "社区自由语讨论群 Onarige-soro ote Anoz'i Noruts",
   value: "1134401051",
 };
 
