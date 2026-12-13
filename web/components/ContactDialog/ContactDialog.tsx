@@ -57,6 +57,10 @@ const contributorBlocks: ContactBlock[] = [
     heading: "九列茉芙",
     rows: [{ label: "GitHub", name: "Myoslatal", value: "Myoslatal" }],
   },
+  {
+    heading: "Old_Ma_Studio",
+    rows: [{ label: "B站", name: "Old_Ma_Studio", value: "3546891694377150" }],
+  },
 ];
 
 const COPIED_HOLD_MS = 1400;
