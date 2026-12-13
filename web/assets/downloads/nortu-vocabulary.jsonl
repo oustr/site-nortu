@@ -781,7 +781,7 @@
 {"id":781,"entry":["xu-",1145],"type":"n","pronunciation":"","definition":"方程式赛车 racing car","detail":"几乎只有四个轮子那种的","rendered":"xu-nızn"}
 {"id":782,"entry":"xıugr","type":"v","pronunciation":"xıa ge ru","definition":"引体向上 pull up","detail":"","rendered":"xıugr"}
 {"id":783,"entry":"uzoxo","type":"n","pronunciation":"a zo xo","definition":"表格","detail":"比如excel那种\n但不完全是n*m的，可能比如元素周期表不规则的","rendered":"uzoxo"}
-{"id":784,"entry":"oıng","type":"n","pronunciation":"o ın ge","definition":"case 某种情况的时候 ks: 情形","detail":"","rendered":"oıng"}
+{"id":784,"entry":"oıng","type":"n","pronunciation":"o ın ge","definition":"case 情况 情形 ks: 场景 情境 situation","detail":"oıng强调某一种可能性\nzurıg强调身处某种情况/情境/情形中","rendered":"oıng"}
 {"id":785,"entry":["ıu-",58],"type":"o","pronunciation":"ya ~","definition":"难过的 不开心的 情绪低落的","detail":"","rendered":"ıu-nuv"}
 {"id":786,"entry":"cıv","type":"n","pronunciation":"cı vu","definition":"刺 尖刺 spike","detail":"","rendered":"cıv"}
 {"id":787,"entry":"uorgnr","type":"v","pronunciation":"wo ru gen ru","definition":"尊重 respect","detail":"","rendered":"uorgnr"}
@@ -1349,7 +1349,6 @@
 {"id":1349,"entry":"ıotu","type":"u","pronunciation":"yo ta","definition":"轻微 些微地 稍微地 slightly","detail":"","rendered":"ıotu"}
 {"id":1350,"entry":"ıngr","type":"v","pronunciation":"ın ge ru","definition":"创造 发明 create invent","detail":"","rendered":"ıngr"}
 {"id":1351,"entry":[5284,3126],"type":"o","pronunciation":"~ nı ts","definition":"双人的","detail":"","rendered":"ınz 2"}
-{"id":1352,"entry":"uosu","type":"u","pronunciation":"wo sa","definition":"不管怎样 不论怎样 无论如何 anyway anyhow","detail":"","rendered":"uosu"}
 {"id":1353,"entry":"ognor","type":"v","pronunciation":"o ge no ru","definition":"认可 肯定 赏识","detail":"知道、认识到并认可能力/好处","rendered":"ognor"}
 {"id":1354,"entry":"uonxog","type":"n","pronunciation":"wong xo ge","definition":"糖果 candy","detail":"","rendered":"uonxog"}
 {"id":1355,"entry":"zıvıo","type":"n","pronunciation":"zı vıo","definition":"剪刀 scissors","detail":"","rendered":"zıvıo"}
@@ -2518,7 +2517,7 @@
 {"id":2518,"entry":"ıosux","type":"o","pronunciation":"yo sa xu","definition":"过多 过量","detail":"","rendered":"ıosux"}
 {"id":2519,"entry":"nugıu","type":"c","pronunciation":"na qa","definition":"更不用说","detail":"","rendered":"nugıu"}
 {"id":2520,"entry":["uz-",3950],"type":"n","pronunciation":"a z ~","definition":"拼图组件 jigsaw piece","detail":"","rendered":"uz-uzong"}
-{"id":2521,"entry":"uogıuru","type":"n","pronunciation":"wo qa ra","definition":"法院 审判庭","detail":"","rendered":"uogıuru"}
+{"id":2521,"entry":"uoguru","type":"n","pronunciation":"wo ga ra","definition":"判定处 ks: 法院 审判庭","detail":"","rendered":"uoguru"}
 {"id":2522,"entry":["ıus-",294],"type":"c","pronunciation":"ya s ~","definition":"就这样吧 暂且这样吧 到这为止吧","detail":"","rendered":"ıus-ıu"}
 {"id":2523,"entry":"zouro","type":"n","pronunciation":"zu ro","definition":"旅行 远行","detail":"","rendered":"zouro"}
 {"id":2524,"entry":["nou",2900],"type":"n","pronunciation":"nu ~","definition":"首领 首长 元首 队长 president 总统 主席 老板 boss","detail":"","rendered":"noudt"}
@@ -2897,7 +2896,7 @@
 {"id":2897,"entry":"oıgur","type":"v","pronunciation":"o ı ga ru","definition":"假设 assume 设定 预设","detail":"","rendered":"oıgur"}
 {"id":2898,"entry":"erugz","type":"o","pronunciation":"e ra ge z","definition":"令人上瘾的 令人成瘾的","detail":"","rendered":"erugz"}
 {"id":2899,"entry":[1,4155],"type":"n","pronunciation":"","definition":"人口密度","detail":"准确来说是 nız novg nunso","rendered":"nız nunso"}
-{"id":2900,"entry":"·dt","type":"n","pronunciation":"qen","definition":"人 者","detail":"","rendered":"·dt"}
+{"id":2900,"entry":"·dt","type":"n","pronunciation":"qen","definition":"人 者","detail":"不是局限于nız的范围 而是任何都可以 但一般是有能动性的主体 而不是某个无生命的事物","rendered":"·dt"}
 {"id":2901,"entry":"uorgı","type":"n","pronunciation":"wo ru gı","definition":"小腿","detail":"","rendered":"uorgı"}
 {"id":2902,"entry":[2291,2900],"type":"n","pronunciation":"","definition":"律师 lawyer","detail":"","rendered":"unusgdt"}
 {"id":2903,"entry":[2592,4752],"type":"o","pronunciation":"","definition":"无肉 不吃肉的素食","detail":"","rendered":"nus vout"}
@@ -3259,7 +3258,6 @@
 {"id":3259,"entry":"uoxın","type":"n","pronunciation":"wo xın","definition":"手掌内侧 巴掌","detail":"","rendered":"uoxın"}
 {"id":3260,"entry":"9","type":"n","pronunciation":"gu","definition":"九 9","detail":"","rendered":"9"}
 {"id":3261,"entry":"2sog","type":"n","pronunciation":"nı so ge","definition":"面","detail":"","rendered":"2sog"}
-{"id":3262,"entry":"zıorıg","type":"n","pronunciation":"zı o rı ge","definition":"指代的东西/事物","detail":"","rendered":"zıorıg"}
 {"id":3263,"entry":"noust","type":"n","pronunciation":"nu se","definition":"温度 temperature","detail":"为什么不用mochzh之类的，因为冷的东西不能算moch","rendered":"noust"}
 {"id":3264,"entry":[2338,2294],"type":"n","pronunciation":"","definition":"战舰 warship battleship","detail":"具有战斗力的","rendered":"uzgn vouz"}
 {"id":3265,"entry":"uogzo","type":"n","pronunciation":"wo ge zo","definition":"传统 传统做法 习惯做法","detail":"","rendered":"uogzo"}
@@ -3514,7 +3512,7 @@
 {"id":3514,"entry":"cıvro","type":"n","pronunciation":"cı vu ro","definition":"海胆 urchin","detail":"","rendered":"cıvro"}
 {"id":3515,"entry":"uznrıg","type":"n","pronunciation":"a zen rı ge","definition":"计算机 computer","detail":"包括大型机、小型机、微型计算机","rendered":"uznrıg"}
 {"id":3516,"entry":"ınvıx","type":"o","pronunciation":"ın vı xu","definition":"implicit covert unstated 隐含的 暗地的","detail":"","rendered":"ınvıx"}
-{"id":3517,"entry":"uos","type":"n","pronunciation":"wo s","definition":"任何 any","detail":"","rendered":"uos"}
+{"id":3517,"entry":"uos","type":"n","pronunciation":"wo s","definition":"任何 any ks: 无论","detail":"","rendered":"uos"}
 {"id":3518,"entry":"uov","type":"n","pronunciation":"wo vu","definition":"时间上什么之后","detail":"","rendered":"uov"}
 {"id":3519,"entry":"nuvo","type":"n","pronunciation":"na vo","definition":"敌方 enemy","detail":"","rendered":"nuvo"}
 {"id":3520,"entry":"nugıvr","type":"v","pronunciation":"na gı vu ru","definition":"区别 区分 分别 辨别 distinguish","detail":"nugı 不同的","rendered":"nugıvr"}
@@ -3862,7 +3860,7 @@
 {"id":3862,"entry":"uego","type":"n","pronunciation":"we go","definition":"玩笑 joking kidding trick","detail":"","rendered":"uego"}
 {"id":3863,"entry":[3918,2021],"type":"n","pronunciation":"","definition":"没有地方 nowhere","detail":"","rendered":"zou vo"}
 {"id":3864,"entry":[4939,553],"type":"n","pronunciation":"","definition":"nuclear fuel 核燃料","detail":"","rendered":"nogıgı unogo"}
-{"id":3865,"entry":"zurıg","type":"n","pronunciation":"","definition":"处境 境况 situation ks: 环境 际遇","detail":"","rendered":"zurıg"}
+{"id":3865,"entry":"zurıg","type":"n","pronunciation":"","definition":"处境 境况 situation 情境 情形 ks: 环境 际遇","detail":"","rendered":"zurıg"}
 {"id":3866,"entry":"zouıx","type":"o","pronunciation":"zu ı xu","definition":"珍贵的 宝贵的 precious","detail":"","rendered":"zouıx"}
 {"id":3867,"entry":"uovnu","type":"n","pronunciation":"wo vu na","definition":"仓库 warehouse storehouse","detail":"","rendered":"uovnu"}
 {"id":3868,"entry":["on-",4363],"type":"n","pronunciation":"ong ~","definition":"长按","detail":"","rendered":"on-uıtz"}
@@ -3962,7 +3960,7 @@
 {"id":3962,"entry":[5248,4383,2420],"type":"o","pronunciation":"","definition":"异性恋的","detail":"","rendered":"oungo nugı ınc"}
 {"id":3963,"entry":"ıuvt","type":"n","pronunciation":"yu ve","definition":"幼苗 新芽 花苞 seedling sprout shoot bud","detail":"","rendered":"ıuvt"}
 {"id":3964,"entry":"ınvnr","type":"v","pronunciation":"ın ven ru","definition":"消化 吸收 digest","detail":"","rendered":"ınvnr"}
-{"id":3965,"entry":"usur","type":"v","pronunciation":"a sa ru","definition":"要求 ask 让做什么","detail":"xxx'x usur 要求做什么","rendered":"usur"}
+{"id":3965,"entry":"usur","type":"v","pronunciation":"a sa ru","definition":"要求 ask 让做什么","detail":"xxx'x usur 要求做什么\n中性词 要求和被要求的双方不默认有地位差别","rendered":"usur"}
 {"id":3966,"entry":[358,4427],"type":"c","pronunciation":"","definition":"那又怎样 so what","detail":"","rendered":"un vung"}
 {"id":3967,"entry":["zuz-",1141],"type":"v","pronunciation":"za z ~","definition":"vibrate 手机震动 声带震动","detail":"","rendered":"zuz-vonor"}
 {"id":3968,"entry":"oıotuv","type":"n","pronunciation":"o yo ta vu","definition":"生石花 lithops 屁股花","detail":"","rendered":"oıotuv"}
@@ -4625,7 +4623,7 @@
 {"id":4625,"entry":"noucr","type":"n","pronunciation":"nu ts ru","definition":"盆子 basin","detail":"","rendered":"noucr"}
 {"id":4626,"entry":"nugıo","type":"n","pronunciation":"na qo","definition":"依赖 依靠的事物","detail":"","rendered":"nugıo"}
 {"id":4627,"entry":[902,13],"type":"n","pronunciation":"","definition":"电流率 amperage","detail":"单位安培的那个","rendered":"onzon oxuızh"}
-{"id":4628,"entry":"uogıur","type":"v","pronunciation":"wo qa ru","definition":"审判 判决","detail":"","rendered":"uogıur"}
+{"id":4628,"entry":"uogur","type":"v","pronunciation":"wo ga ru","definition":"判定 裁判 仲裁 裁决 判决 ks: 审判","detail":"","rendered":"uogur"}
 {"id":4629,"entry":"zuh","type":"c","pronunciation":"z a","definition":"(表怒斥批评)","detail":"z和a分开，发得很重","rendered":"zuh"}
 {"id":4630,"entry":[4823,2479],"type":"o","pronunciation":"","definition":"精妙的","detail":"复杂但是弄得很好","rendered":"zogsh ıoz"}
 {"id":4631,"entry":"zurıx","type":"o","pronunciation":"za rı xu","definition":"实质性的 构成实质意义的 切实有的","detail":"","rendered":"zurıx"}
@@ -4656,7 +4654,7 @@
 {"id":4656,"entry":[3334,3024],"type":"o","pronunciation":"","definition":"不可行的 不现实的 不可能的 不feasible的","detail":"","rendered":"vosıx ung"}
 {"id":4657,"entry":"Uen","type":"n","pronunciation":"yu en","definition":"元 ks: 人民币元 日元 韩元","detail":"词源：“圆”或者“文”\n起源于中国的”圆“，古代一直读作yuan","rendered":"Uen"}
 {"id":4658,"entry":"ıour","type":"v","pronunciation":"yu ru","definition":"发光","detail":"","rendered":"ıour"}
-{"id":4659,"entry":"ıngnvr","type":"v","pronunciation":"ın gen vu ru","definition":"审查 censor","detail":"","rendered":"ıngnvr"}
+{"id":4659,"entry":"ıngnvr","type":"v","pronunciation":"ın gen vu ru","definition":"审查 censor 审核","detail":"","rendered":"ıngnvr"}
 {"id":4660,"entry":"unzır","type":"v","pronunciation":"ang zı ru","definition":"忍受 容忍 忍耐 bear stand","detail":"","rendered":"unzır"}
 {"id":4661,"entry":"ınvonr","type":"v","pronunciation":"ın vong ru","definition":"存钱 充值","detail":"","rendered":"ınvonr"}
 {"id":4662,"entry":"uıvuo","type":"o","pronunciation":"aı vao","definition":"低微 humble ks: 卑贱 低贱","detail":"","rendered":"uıvuo"}
@@ -5315,3 +5313,18 @@
 {"id":5315,"entry":"vu","type":"c","pronunciation":"va","definition":"(表强调)","detail":"","rendered":"vu"}
 {"id":5316,"entry":"'nu","type":"c","pronunciation":"na","definition":"","detail":"用于特殊的组合 如oı'nu","rendered":"'nu"}
 {"id":5317,"entry":"ouvo","type":"o","pronunciation":"u vo","definition":"可爱的 lovely","detail":"","rendered":"ouvo"}
+{"id":5318,"entry":["xu-",2306],"type":"o","pronunciation":"xa ~","definition":"忌惮 顾忌","detail":"对某种不喜欢/不好的东西oıun","rendered":"xu-oıun"}
+{"id":5319,"entry":"heh","type":"c","pronunciation":"he","definition":"嘿","detail":"","rendered":"heh"}
+{"id":5320,"entry":"ıovu","type":"c","pronunciation":"yo va","definition":"不管 无论 no matter","detail":"","rendered":"ıovu"}
+{"id":5321,"entry":["ou-",3865],"type":"n","pronunciation":"u ~","definition":"场景 场面 情景","detail":"实际场面情景 比如舞台/剧场/小说场景 而非抽象的","rendered":"ou-zurıg"}
+{"id":5322,"entry":"udt","type":"n","pronunciation":"a qen","definition":"one","detail":"英语中的泛指人称代词one（但不仅包括nız，也包括非nız，哪怕是动物）","rendered":"udt"}
+{"id":5323,"entry":[5322,662],"type":"n","pronunciation":"","definition":"ones","detail":"","rendered":"udts"}
+{"id":5324,"entry":["su-",612],"type":"o","pronunciation":"sa ~","definition":"of one's best 全力的 尽最好的","detail":"","rendered":"su-vıux"}
+{"id":5325,"entry":["su-",5263],"type":"v","pronunciation":"sa ~","definition":"do one's best 尽全力 尽最好","detail":"","rendered":"su-vıuxr"}
+{"id":5326,"entry":[4628,2900],"type":"n","pronunciation":"","definition":"referee 裁判 arbitrator 仲裁员","detail":"","rendered":"uogurdt"}
+{"id":5327,"entry":"usun","type":"n","pronunciation":"a sang","definition":"申请 application","detail":"一份具体的申请\n词源usur","rendered":"usun"}
+{"id":5328,"entry":"usunr","type":"v","pronunciation":"a sang ru","definition":"申请 apply","detail":"中性词 不默认双方地位不平等","rendered":"usunr"}
+{"id":5329,"entry":["nu-",3871],"type":"v","pronunciation":"","definition":"通过 accept approve","detail":"","rendered":"nu-vucr"}
+{"id":5330,"entry":["nu-",1822],"type":"v","pronunciation":"na ~","definition":"不通过 deny","detail":"","rendered":"nu-vungr"}
+{"id":5331,"entry":["nu-",1982],"type":"o","pronunciation":"na ~","definition":"通过的 approved","detail":"","rendered":"nu-vuc"}
+{"id":5332,"entry":["nu-",4427],"type":"o","pronunciation":"na ~","definition":"不通过的 declined","detail":"","rendered":"nu-vung"}
