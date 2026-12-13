@@ -11,6 +11,11 @@ $cards-width: 900px;
 $cards-gap: 16px;
 /* 一行四张时的单卡宽度；少 1px 留余量，避免亚像素取整把第四张挤到下一行 */
 $card-width: math.div($cards-width - 3 * $cards-gap, 4) - 1px;
+/*
+ * 单卡固定高度：容得下「类别 + 标题 + 作者」三行（内边距 18/20、间距 3、标题行高 24），
+ * 内容按垂直居中排，所以行数少的卡只是上下留白多一点，不会被撑高。
+ */
+$card-height: 112px;
 
 /* 大类（一个大标题加一排卡）之间的空隙 */
 $section-gap: 30px;
@@ -38,13 +43,13 @@ $heading-gap: 64px;
 }
 
 /*
- * 右上角联系方式钮：固定在视口角上，不进文档流，不随内容居中而挪动。
- * 深底浅图标，和下面的资源卡同一套配色（入口也压得住）。
+ * 右下角联系方式钮：固定在视口角上，不进文档流，不随内容居中而挪动。
+ * 深底浅图标，和上面的资源卡同一套配色（入口也压得住）。
  */
 .contactButton {
   position: fixed;
-  top: 24px;
   right: 24px;
+  bottom: 24px;
   z-index: 2;
   display: flex;
   align-items: center;
@@ -276,7 +281,6 @@ $heading-ink: #222222;
 
 /*
  * 卡片：左边两到三行字（类别可缺省 + 标题 + 作者），右边一枚箭头，箭头与整块内容垂直居中。
- * 高度跟着内容走，不留多余的空白。
  * 深色底 + 浅色字，在浅灰纸面上压出对比。
  */
 .card {
@@ -284,6 +288,11 @@ $heading-ink: #222222;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  /*
+   * 高度固定：一行里卡再多、标题折几行都不改高度，同一行齐平，跨行也一致。
+   * 这个值刚好容下「类别 + 标题 + 作者」三行，标题折两行（无类别）也放得下。
+   */
+  height: $card-height;
   padding: 18px 18px 20px;
   border: 1px solid t.$line-dark;
   border-radius: 12px;
@@ -325,7 +334,8 @@ $heading-ink: #222222;
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 4px;
+  /* 行间距收得紧一点：卡片高度固定，三行字整体更贴、更像一块 */
+  gap: 3px;
 }
 
 .label {
@@ -344,7 +354,8 @@ $heading-ink: #222222;
   color: t.$ink-dark-1;
   font-size: 20px;
   font-weight: 700;
-  line-height: 27px;
+  /* 行高收紧一档：标题折两行时两行之间不那么散，固定高度里也放得下 */
+  line-height: 24px;
   letter-spacing: 0.01em;
 }
 
