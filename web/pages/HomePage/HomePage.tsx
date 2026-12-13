@@ -142,6 +142,20 @@ const sections: ResourceSection[] = [
       ],
     ],
   },
+  {
+    word: "uoxro",
+    title: "媒体",
+    /* 目前只有一条：站外 B站视频，点开新标签页 */
+    rows: [
+      [
+        {
+          title: "Invor Ux'uv Uxonı",
+          author: "Old_Ma_Studio",
+          href: "https://www.bilibili.com/video/BV1eeC2zmEkz",
+        },
+      ],
+    ],
+  },
 ];
 
 const HomePage = () => {
@@ -252,7 +266,7 @@ const HomePage = () => {
           </h2>
           <div className={styles.rows}>
             {section.rows.map((row, rowIndex) => (
-              /* 每一行单独成网格、单独居中，行数不限 */
+              /* 每一行单独成网格、单独居中，行数不限；单卡行也保持与其他卡同宽 */
               <div key={rowIndex} className={styles.cards}>
                 {row.map(renderCard)}
               </div>
