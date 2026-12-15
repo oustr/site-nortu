@@ -5328,6 +5328,8 @@
 {"id":5330,"entry":["nu-",1822],"type":"v","pronunciation":"na ~","definition":"不通过 deny","detail":"","rendered":"nu-vungr"}
 {"id":5331,"entry":["nu-",1982],"type":"o","pronunciation":"na ~","definition":"通过的 approved","detail":"","rendered":"nu-vuc"}
 {"id":5332,"entry":["nu-",4427],"type":"o","pronunciation":"na ~","definition":"不通过的 declined","detail":"","rendered":"nu-vung"}
-{"id":5333,"entry":"Canada","type":"n","pronunciation":"ka na da","definition":"加拿大 Canada","detail":"","rendered":"Canada"}
+{"id":5333,"entry":"Canada","type":"n","pronunciation":"ca na da","definition":"加拿大 Canada","detail":"","rendered":"Canada"}
 {"id":5334,"entry":"Brazıu","type":"n","pronunciation":"bu ra zıu","definition":"巴西 Brazil","detail":"","rendered":"Brazıu"}
 {"id":5335,"entry":"Mexıco","type":"n","pronunciation":"me xı go","definition":"墨西哥 Mexico","detail":"这里取舍上选择了保留x字形","rendered":"Mexıco"}
+{"id":5336,"entry":"ıucuxo","type":"n","pronunciation":"ya ca xo","definition":"押韵 对偶 对称 对仗 rhyme","detail":"","rendered":"ıucuxo"}
+{"id":5337,"entry":[5223,5336],"type":"n","pronunciation":"","definition":"读音押韵","detail":"","rendered":"nozgu ıucuxo"}
