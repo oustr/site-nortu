@@ -1,11 +1,5 @@
-import { useEffect } from "react";
-import { createPortal } from "react-dom";
-import {
-  RiArrowRightLine,
-  RiCloseLine,
-  RiDownloadLine,
-} from "@remixicon/react";
-import ScrollArea from "../ScrollArea/ScrollArea.tsx";
+import { RiArrowRightLine, RiDownloadLine } from "@remixicon/react";
+import Dialog from "../Dialog/Dialog.tsx";
 import styles from "./LinkDialog.module.scss";
 
 /** 弹窗里的一条跳转条：文案 + 地址 */
@@ -39,71 +33,43 @@ interface LinkDialogProps {
  * 关闭方式只有右上角的 ×：点遮罩、按 Esc 都不关。
  */
 const LinkDialog = ({ content, onClose }: LinkDialogProps) => {
-  useEffect(() => {
-    if (!content) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [content]);
-
   if (!content) return null;
 
-  return createPortal(
-    /* 遮罩不挂关闭事件：只有 ✕ 能关，点空白处不做任何事 */
-    <div className={styles.overlay}>
-      {/* 卡片自己就是滚动宿主：内容多时在卡里滚，滚动条贴卡的内缘浮出来 */}
-      <ScrollArea
-        className={styles.dialog}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="link-dialog-title"
+  return (
+    <Dialog
+      open
+      onClose={onClose}
+      title={content.title}
+      subtitle={content.note}
+      maxWidth={520}
+    >
+      <div
+        className={`${styles.list} ${content.note ? styles.listWithNote : ""}`.trim()}
       >
-        <header className={styles.header}>
-          <h2 id="link-dialog-title" className={styles.title}>
-            {content.title}
-          </h2>
-          <button
-            type="button"
-            className={styles.close}
-            onClick={onClose}
-            aria-label="关闭"
-          >
-            <RiCloseLine size={20} />
-          </button>
-        </header>
+        {content.items.map((item) => {
+          const isDownload = Boolean(item.download);
 
-        {content.note && <p className={styles.note}>{content.note}</p>}
-        <div className={styles.list}>
-          {content.items.map((item) => {
-            const isDownload = Boolean(item.download);
-
-            return (
-              <a
-                key={item.href}
-                className={styles.item}
-                href={item.href}
-                /* 下载条：就地存盘（文件名取 download 的值），不新开标签页 */
-                download={item.download}
-                target={isDownload ? undefined : "_blank"}
-                rel={isDownload ? undefined : "noreferrer"}
-              >
-                <span className={styles.itemTitle}>{item.title}</span>
-                {isDownload ? (
-                  <RiDownloadLine size={18} className={styles.itemIcon} />
-                ) : (
-                  <RiArrowRightLine size={18} className={styles.itemIcon} />
-                )}
-              </a>
-            );
-          })}
-        </div>
-      </ScrollArea>
-    </div>,
-    document.body
+          return (
+            <a
+              key={item.href}
+              className={styles.item}
+              href={item.href}
+              /* 下载条：就地存盘（文件名取 download 的值），不新开标签页 */
+              download={item.download}
+              target={isDownload ? undefined : "_blank"}
+              rel={isDownload ? undefined : "noreferrer"}
+            >
+              <span className={styles.itemTitle}>{item.title}</span>
+              {isDownload ? (
+                <RiDownloadLine size={18} className={styles.itemIcon} />
+              ) : (
+                <RiArrowRightLine size={18} className={styles.itemIcon} />
+              )}
+            </a>
+          );
+        })}
+      </div>
+    </Dialog>
   );
 };
 

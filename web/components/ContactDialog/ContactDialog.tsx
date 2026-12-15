@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { RiCheckLine, RiCloseLine, RiFileCopyLine } from "@remixicon/react";
-import ScrollArea from "../ScrollArea/ScrollArea.tsx";
+import { RiCheckLine, RiFileCopyLine } from "@remixicon/react";
+import Dialog from "../Dialog/Dialog.tsx";
 import styles from "./ContactDialog.module.scss";
 import qqGroupQrUrl from "../../assets/images/qq-group-free-language.svg?url";
 
@@ -81,17 +80,6 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const timerRef = useRef<number | undefined>(undefined);
 
-  useEffect(() => {
-    if (!open) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [open]);
-
   /* 关闭时把「已复制」的清掉，下次打开不会停在打勾状态 */
   useEffect(() => {
     if (open) return;
@@ -101,8 +89,6 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
   }, [open]);
 
   useEffect(() => () => window.clearTimeout(timerRef.current), []);
-
-  if (!open) return null;
 
   const handleCopy = async (value: string, key: string) => {
     try {
@@ -225,60 +211,34 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
     </div>
   );
 
-  return createPortal(
-    /* 遮罩不挂关闭事件：只有 ✕ 能关，点空白处不做任何事 */
-    <div className={styles.overlay}>
-      {/*
-       * 卡片分两层：卡头（标题 + ✕）定在卡上不跟着滚，
-       * 下面的内容区自己滚，滚动条贴卡的内缘浮出来。
-       */}
-      <div
-        className={styles.dialog}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="contact-dialog-title"
-      >
-        <header className={styles.header}>
-          <h2 id="contact-dialog-title" className={styles.title}>
-            联系方式
-          </h2>
-          <button
-            type="button"
-            className={styles.close}
-            onClick={onClose}
-            aria-label="关闭"
-          >
-            <RiCloseLine size={20} />
-          </button>
-        </header>
-
-        <ScrollArea className={styles.body}>
-          <div className={styles.bodyInner}>
-            <h3 className={styles.sectionTitle}>自由语及作者</h3>
-            <div className={styles.grid}>
-              {/* 自由语讨论群：二维码与群号合并在同一张卡里 */}
-              {renderGroupCard()}
-              {renderBlock(authorBlock)}
-            </div>
-
-            <hr className={styles.divider} />
-
-            <h3 className={styles.sectionTitle}>自由语贡献者</h3>
-            <div className={styles.grid}>
-              {contributorBlocks.map((block) => renderBlock(block))}
-            </div>
-
-            <hr className={styles.divider} />
-
-            <p className={styles.note}>
-              以下为社区自由语，即为社区对标准自由语进行改造后的衍生语言，和标准自由语有较大区别
-            </p>
-            <div className={styles.grid}>{renderCard(communityCard)}</div>
-          </div>
-        </ScrollArea>
+  return (
+    <Dialog
+      open={open}
+      onClose={onClose}
+      title="联系方式"
+      maxWidth={680}
+    >
+      <h3 className={styles.sectionTitle}>自由语及作者</h3>
+      <div className={styles.grid}>
+        {/* 自由语讨论群：二维码与群号合并在同一张卡里 */}
+        {renderGroupCard()}
+        {renderBlock(authorBlock)}
       </div>
-    </div>,
-    document.body
+
+      <hr className={styles.divider} />
+
+      <h3 className={styles.sectionTitle}>自由语贡献者</h3>
+      <div className={styles.grid}>
+        {contributorBlocks.map((block) => renderBlock(block))}
+      </div>
+
+      <hr className={styles.divider} />
+
+      <p className={styles.note}>
+        以下为社区自由语，即为社区对标准自由语进行改造后的衍生语言，和标准自由语有较大区别
+      </p>
+      <div className={styles.grid}>{renderCard(communityCard)}</div>
+    </Dialog>
   );
 };
 

@@ -8,9 +8,8 @@
  * 关闭方式只有右上角的 ×：点遮罩、按 Esc 都不关；
  * 打开时锁住页面滚动。
  */
-import { useEffect } from "react";
-import { createPortal } from "react-dom";
-import { RiCheckLine, RiCloseLine } from "@remixicon/react";
+import { RiCheckLine } from "@remixicon/react";
+import Dialog from "../../components/Dialog/Dialog.tsx";
 import {
   VOCABULARY_VERSIONS,
   vocabularyVersionTag,
@@ -33,72 +32,37 @@ const VocabularyVersionDialog = ({
   onSelect,
   onClose,
 }: VocabularyVersionDialogProps) => {
-  useEffect(() => {
-    if (!open) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [open]);
-
-  if (!open) return null;
-
-  return createPortal(
-    /* 遮罩不挂关闭事件：只有 ✕ 能关，点空白处不做任何事 */
-    <div className={styles.overlay}>
-      <div
-        className={styles.dialog}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="vocabulary-version-dialog-title"
-      >
-        <header className={styles.header}>
-          <h2
-            id="vocabulary-version-dialog-title"
-            className={styles.title}
-          >
-            词汇表版本
-          </h2>
-          <button
-            type="button"
-            className={styles.close}
-            onClick={onClose}
-            aria-label="关闭"
-          >
-            <RiCloseLine size={20} />
-          </button>
-        </header>
-
-        <p className={styles.subtitle}>注：网站全局使用的是beta版词汇表</p>
-
-        <div className={styles.list}>
+  return (
+    <Dialog
+      open={open}
+      onClose={onClose}
+      title="词汇表版本"
+      subtitle="注：网站全局使用的是beta版词汇表"
+      maxWidth={400}
+    >
+      <div className={styles.list}>
           {VOCABULARY_VERSIONS.map((version) => {
-            const selected = version.id === versionId;
+          const selected = version.id === versionId;
 
-            return (
-              <button
-                key={version.id}
-                type="button"
-                className={styles.option}
-                data-selected={selected}
-                aria-pressed={selected}
-                onClick={() => onSelect(version.id)}
-              >
-                <span className={styles.optionLabel}>{version.label}</span>
-                <span className={styles.tag} data-channel={version.channel}>
-                  {vocabularyVersionTag(version)}
-                </span>
-                {selected && <RiCheckLine size={16} className={styles.check} />}
-              </button>
-            );
-          })}
-        </div>
+          return (
+            <button
+              key={version.id}
+              type="button"
+              className={styles.option}
+              data-selected={selected}
+              aria-pressed={selected}
+              onClick={() => onSelect(version.id)}
+            >
+              <span className={styles.optionLabel}>{version.label}</span>
+              <span className={styles.tag} data-channel={version.channel}>
+                {vocabularyVersionTag(version)}
+              </span>
+              {selected && <RiCheckLine size={16} className={styles.check} />}
+            </button>
+          );
+        })}
       </div>
-    </div>,
-    document.body,
+    </Dialog>
   );
 };
 

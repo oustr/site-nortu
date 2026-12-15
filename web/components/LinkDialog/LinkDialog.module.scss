@@ -6,112 +6,6 @@
  * 外观与联系方式弹窗同一套壳。
  */
 
-@keyframes overlay-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes dialog-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background-color: rgba(19, 19, 19, 0.36);
-  animation: overlay-in 180ms ease-out;
-}
-
-/* 卡最宽 520px：跳转条一行放两条，各占一半，再宽就空了 */
-/*
- * 卡片：内容多时在卡里滚，滚动交给 `ScrollArea`（宿主就是这张卡）——
- * 不再写 `overflow-y`，让 OverlayScrollbars 画那条统一的条子。
- */
-.dialog {
-  width: 100%;
-  max-width: 520px;
-  max-height: calc(100vh - 48px);
-  padding: 26px 28px 28px;
-  border: 1px solid t.$line-strong;
-  border-radius: 16px;
-  background-color: t.$surface;
-  color: t.$ink-1;
-  box-shadow: 0 24px 56px rgba(19, 19, 19, 0.2);
-  animation: dialog-in 220ms cubic-bezier(0.2, 0.7, 0.3, 1);
-}
-
-.header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.title {
-  margin: 0;
-  font-size: 20px;
-  /* 字体只有 400 一个字重，写 500 只会触发合成加粗 */
-  font-weight: 400;
-  line-height: 28px;
-  letter-spacing: 0.02em;
-}
-
-/* 关闭钮：与联系方式弹窗同一枚方钮 */
-.close {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 1px solid t.$line;
-  border-radius: 8px;
-  background-color: t.$surface;
-  color: t.$ink-3;
-  cursor: pointer;
-  transition:
-    background-color 160ms,
-    border-color 160ms,
-    color 160ms;
-
-  &:hover {
-    border-color: t.$line-strong;
-    background-color: t.$paper;
-    color: t.$ink-1;
-  }
-
-  &:focus-visible {
-    outline: 2px solid t.$ink-3;
-    outline-offset: 2px;
-  }
-}
-
-/* 说明：浅灰小字，紧跟在标题下方 */
-.note {
-  margin: 4px 0 0;
-  color: t.$ink-4;
-  font-size: 13px;
-  line-height: 20px;
-  letter-spacing: 0.01em;
-}
-
 /* 跳转条一行两条：条数多时更紧凑，同一行两条等高 */
 .list {
   display: grid;
@@ -128,7 +22,7 @@
 }
 
 /* 有说明时说明已经隔开了距离，列表不用再顶一层 */
-.note + .list {
+.listWithNote {
   margin-top: 12px;
 }
 
@@ -178,11 +72,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .overlay,
-  .dialog {
-    animation: none;
-  }
-
   .itemIcon {
     transition: none;
   }
