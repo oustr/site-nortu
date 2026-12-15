@@ -1,0 +1,59 @@
+@use "../../styles/tokens" as t;
+
+/*
+ * 回到顶部：钉在视口右下角，滚过视口高度的八成（大约一屏）才浮出来。
+ * 白底 + 细描边 + 轻投影；收起时不但透明，也取消命中与 Tab 焦点（见 tsx 的 tabIndex）。
+ */
+.toTop {
+  position: fixed;
+  z-index: 90;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid t.$line-strong;
+  border-radius: 11px;
+  background-color: t.$surface;
+  box-shadow: 0 2px 8px rgba(19, 19, 19, 0.12);
+  color: t.$ink-3;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition:
+    opacity 160ms,
+    transform 160ms,
+    color 140ms,
+    border-color 140ms,
+    background-color 140ms;
+
+  &[data-on="true"] {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  &:hover {
+    border-color: t.$ink-5;
+    color: t.$ink-1;
+  }
+
+  &:active {
+    background-color: t.$paper;
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-3;
+    outline-offset: 2px;
+  }
+}
+
+/* RiContractLeftLine 原生指向左，顺时针转 90° 就成了「向上」 */
+.iconUp {
+  flex: none;
+  transform: rotate(90deg);
+}

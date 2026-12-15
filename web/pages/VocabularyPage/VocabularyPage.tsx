@@ -32,6 +32,7 @@ import {
   RiSkipLeftFill,
   RiSkipRightFill,
 } from "@remixicon/react";
+import BackToTop from "../../components/BackToTop/BackToTop.tsx";
 import DotBackground from "../../components/DotBackground/DotBackground.tsx";
 import {
   createNortuZogiKeyDown,
@@ -456,6 +457,9 @@ const VocabularyPage = () => {
           </div>
         </ScrollArea>
       </div>
+
+      {/* 列表滚过一屏后在右下角浮出回顶按钮 */}
+      <BackToTop scrollRef={listRef} />
 
       <VocabularyVersionDialog
         open={versionDialogOpen}

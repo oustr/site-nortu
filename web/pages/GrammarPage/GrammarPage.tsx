@@ -8,6 +8,7 @@
  * `GrammarDocView` / `GrammarRender` / `SyntaGraph` 里。
  */
 import { useCallback, useEffect, useRef, useState } from "react";
+import BackToTop from "../../components/BackToTop/BackToTop.tsx";
 import DotBackground from "../../components/DotBackground/DotBackground.tsx";
 import HoverFill from "../../components/HoverFill/HoverFill.tsx";
 import ScrollArea from "../../components/ScrollArea/ScrollArea.tsx";
@@ -145,6 +146,9 @@ const GrammarPage = () => {
           </div>
         </ScrollArea>
       </div>
+
+      {/* 右栏正文滚过一屏后在右下角浮出回顶按钮 */}
+      <BackToTop scrollRef={paperRef} />
     </div>
   );
 };
