@@ -3,12 +3,13 @@ import { Link, useLocation } from "react-router-dom";
 import { RiArrowRightLine, RiShareLine } from "@remixicon/react";
 import ContactDialog from "../ContactDialog/ContactDialog.tsx";
 import HoverFill from "../HoverFill/HoverFill.tsx";
+import LogoDialog from "../LogoDialog/LogoDialog.tsx";
 import NortuLogo from "../NortuLogo/NortuLogo.tsx";
 import { toggleNortuZogi, useNortuZogi } from "../NortuZogi/nortuZogi.ts";
 import styles from "./SiteHeader.module.scss";
 
 /**
- * 全站页头：左边品牌（点回首页），紧跟着站内导航，最右边是联系方式。
+ * 全站页头：左边品牌（点开自由语 logo 弹窗），紧跟着站内导航，最右边是联系方式。
  * 每个子页面都挂同一个组件，导航项与选中态由当前路径自己算，页面不用再传参。
  */
 const NAV_ITEMS = [
@@ -24,6 +25,9 @@ const SiteHeader = () => {
   /** 联系方式弹窗：页头里的按钮点开，弹窗本身挂在 body 上 */
   const [contactOpen, setContactOpen] = useState(false);
   const closeContact = useCallback(() => setContactOpen(false), []);
+  /** 自由语 logo 弹窗：点品牌（logo + Nortu）打开，复用首页那个弹窗 */
+  const [logoOpen, setLogoOpen] = useState(false);
+  const closeLogo = useCallback(() => setLogoOpen(false), []);
   /** 字符转换开关：状态是全局的，词汇表搜索框按它换字 */
   const nortuZogi = useNortuZogi();
 
@@ -35,12 +39,17 @@ const SiteHeader = () => {
   return (
     <>
       <header className={styles.header}>
-        {/* 品牌：点回首页，logo 与「Nortu」垂直居中 */}
+        {/* 品牌：点开自由语 logo 弹窗，logo 与「Nortu」垂直居中 */}
         <h1 className={styles.brandHeading}>
-          <Link to="/" className={styles.brand} aria-label="Nortu 自由语首页">
+          <button
+            type="button"
+            className={styles.brand}
+            onClick={() => setLogoOpen(true)}
+            aria-label="查看自由语 logo"
+          >
             <NortuLogo className={styles.brandLogo} />
             <span className={styles.brandName}>Nortu</span>
-          </Link>
+          </button>
         </h1>
 
         {/* 站内导航：底色由 HoverFill 的两块浮底画，换页时滑过去 */}
@@ -103,6 +112,7 @@ const SiteHeader = () => {
       </header>
 
       <ContactDialog open={contactOpen} onClose={closeContact} />
+      <LogoDialog open={logoOpen} onClose={closeLogo} />
     </>
   );
 };

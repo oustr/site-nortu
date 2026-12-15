@@ -32,14 +32,19 @@ $header-bg: #333333;
   line-height: inherit;
 }
 
-/* 品牌：标记与「Nortu」垂直居中对齐 */
+/* 品牌：标记与「Nortu」垂直居中对齐；按钮壳去掉默认外观，点开 logo 弹窗 */
 .brand {
   display: flex;
   flex: none;
   align-items: center;
   gap: 10px;
+  padding: 0;
+  border: none;
+  background-color: transparent;
   color: t.$ink-dark-1;
+  font: inherit;
   text-decoration: none;
+  cursor: pointer;
   transition: opacity 160ms;
 
   &:hover {
