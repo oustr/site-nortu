@@ -75,6 +75,15 @@
   letter-spacing: 0.01em;
 }
 
+/* 标题下的一句注解：浅灰小字，紧跟在标题下方 */
+.subtitle {
+  margin: 4px 0 0;
+  color: t.$ink-4;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+}
+
 /* 关闭钮：与站内其它弹窗同一枚方钮 */
 .close {
   flex: none;
@@ -116,6 +125,10 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   margin-top: 14px;
+}
+
+.subtitle + .grid {
+  margin-top: 12px;
 }
 
 .tile {

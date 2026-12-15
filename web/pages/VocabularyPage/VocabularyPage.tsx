@@ -349,7 +349,7 @@ const VocabularyPage = () => {
                 ref={inputRef}
                 type="text"
                 className={styles.searchInput}
-                placeholder={`不填就是随机抽取 ${RANDOM_SIZE} 个词条噢`}
+                placeholder={`不填即随机抽取 ${RANDOM_SIZE} 个词条`}
                 aria-label="检索词条"
                 value={query}
                 spellCheck={false}

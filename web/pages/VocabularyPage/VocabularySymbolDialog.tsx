@@ -63,6 +63,8 @@ const VocabularySymbolDialog = ({
           </button>
         </header>
 
+        <p className={styles.subtitle}>注：符号相邻时紧贴不留空</p>
+
         {/* 一块一个符号：四列摆开，上方虚线框含左右空隙格，下方是负数 id */}
         <div className={styles.grid}>
           {SEP_ID_LIST.map(({ id, text, space }) => (
