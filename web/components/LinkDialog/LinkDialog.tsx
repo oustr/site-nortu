@@ -36,7 +36,7 @@ interface LinkDialogProps {
 /*
  * 合并卡弹窗：首页上同一类资源合并成一张卡，点开后在弹窗里逐条跳转 / 下载。
  * 壳与联系方式弹窗一致：挂在 body 上（portal），打开时锁页面滚动。
- * 关闭方式只有右上角的 ×：点遮罩、按 Esc 都不关（项目规范，见 .codebuddy/rules/site-nortu）。
+ * 关闭方式只有右上角的 ×：点遮罩、按 Esc 都不关。
  */
 const LinkDialog = ({ content, onClose }: LinkDialogProps) => {
   useEffect(() => {

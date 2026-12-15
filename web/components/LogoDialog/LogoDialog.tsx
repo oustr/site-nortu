@@ -39,7 +39,7 @@ interface LogoDialogProps {
  * 自由语 logo 弹窗：正中一块白卡，卡里把标记按原始单位放大重绘一遍，
  * 旁边标出测量图上的比例（顶边 6 / 6 / 14，左边 21），全部是矢量线条与文字。
  * 壳与联系方式、合并卡两个弹窗一致：挂在 body 上，打开时锁页面滚动，
- * 关闭方式只有右上角的 ×（项目规范，见 .codebuddy/rules/site-nortu）。
+ * 关闭方式只有右上角的 ×。
  */
 const LogoDialog = ({ open, onClose }: LogoDialogProps) => {
   useEffect(() => {

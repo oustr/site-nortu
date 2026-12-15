@@ -2,18 +2,18 @@
  * 词汇表页：页头以下整块区域都是列表的滚动视口，筛选板 absolute 浮在它左边。
  * 筛选板与词条列作为一组，整体在页面里居中。
  *
- * 筛选板（圆角深底）之上还有一张同样深底的版本卡：左边「版本：…」+ 状态标签，
- * 右边一枚左右箭头，点一下弹出 `VocabularyVersionDialog` 在里面挑版本（beta ↔ 20261106）；
- * 切到哪一版，列表读哪一份词表、「下载 jsonl」也换哪一份。
+ * 筛选板（圆角深底）之下是一条同样深底的「符号表」细横条，点一下弹出
+ * `VocabularySymbolDialog` 看自由语标点及其负 id。
  *
- * 筛选板第一行是「检索词条」+ 右侧「重置 / 下载 jsonl」，
+ * 筛选板第一行是「检索词条」+ 右侧「重置 / 下载 jsonl」，紧挨着的第二行是版本条：
+ * 左边「版本：…」+ 状态标签，右边一枚左右箭头，点一下弹出 `VocabularyVersionDialog`
+ * 在里面挑版本（beta ↔ 20261106）；切到哪一版，列表读哪一份词表、「下载 jsonl」也换哪一份。
+ *
  * 下面依次是检索框（左右嵌前缀 / 后缀）、
  * 词 / 释义 / 注解（匹配文本）、全部 / C / N / V / O / U（语块类型），竖着排；
- * 板下一句随机抽样的说明，居中。
- *
  * 一列词条卡，滚动、分页都在列表自己身上：一次只渲染 50 条，
  * 滑到底再加一批（五千多条全进 DOM 太重）。
- * 没输入时不是空着，而是随机抽 100 条铺上去，板下点一句「暂无输入，随机匹配 N 个词条」；
+ * 没输入时不是空着，而是随机抽 100 条铺上去（输入框占位文案会说明这一点）；
  * 真的一条都没命中才走空态（「呜呼，找不到词条」）。
  *
  * 页头右边那枚 i → ı 按钮控制「字符转换」：打开后搜索框里敲 `i` 落成 `ı`，
@@ -26,6 +26,7 @@ import type {
 } from "react";
 import {
   RiArrowLeftRightFill,
+  RiArrowRightLine,
   RiCloseLine,
   RiDownloadLine,
   RiLoader2Line,
@@ -49,6 +50,7 @@ import {
   vocabularyVersionTag,
 } from "../../data/vocabulary.ts";
 import type { VocabularyVersionId } from "../../data/vocabulary.ts";
+import VocabularySymbolDialog from "./VocabularySymbolDialog.tsx";
 import VocabularyVersionDialog from "./VocabularyVersionDialog.tsx";
 import VocabularyWordCard from "./VocabularyWordCard.tsx";
 import {
@@ -91,6 +93,8 @@ const VocabularyPage = () => {
   const vocabulary = useVocabulary(versionId);
   /** 版本弹窗开着没有：版本卡只负责打开它，切换都在弹窗里做 */
   const [versionDialogOpen, setVersionDialogOpen] = useState(false);
+  /** 符号表弹窗开着没有 */
+  const [symbolDialogOpen, setSymbolDialogOpen] = useState(false);
   const nortuZogi = useNortuZogi();
 
   const [query, setQuery] = useState("");
@@ -218,6 +222,10 @@ const VocabularyPage = () => {
     [],
   );
 
+  /** 符号表卡只负责开弹窗 */
+  const openSymbolDialog = useCallback(() => setSymbolDialogOpen(true), []);
+  const closeSymbolDialog = useCallback(() => setSymbolDialogOpen(false), []);
+
   /** 弹窗里选中某一版：换数据并关窗；滚动位置与分页由跟着 `versionId` 的 effect 复位 */
   const selectVersion = useCallback((id: VocabularyVersionId) => {
     setVersionId(id);
@@ -266,31 +274,10 @@ const VocabularyPage = () => {
       <div className={styles.body}>
         {/*
          * 筛选板：absolute 浮在词条列左侧，列表怎么滚它都不动。
-         * 板子上面是一张版本卡，第一行是「检索词条」+ 重置，其余控件竖着排在下面；
-         * 板子底下再挂一句随机抽样的说明。
+         * 板内第一行「检索词条」+ 重置、第二行是版本条，其余控件竖着排在下面；
+         * 板子下面是一条「符号表」细横条。
          */}
         <div className={styles.filterDock} onWheel={forwardWheel}>
-          {/*
-           * 版本卡：深底一长条，左边「版本：…」+ 状态标签，右边一枚左右箭头。
-           * 整条就是一个按钮——点哪儿都开版本弹窗，切换在弹窗里做。
-           */}
-          <button
-            type="button"
-            className={styles.versionCard}
-            onClick={openVersionDialog}
-            aria-haspopup="dialog"
-            aria-expanded={versionDialogOpen}
-            aria-label={`词表版本 ${version.label}（${vocabularyVersionTag(
-              version,
-            )}），点击切换版本`}
-          >
-            <span className={styles.versionText}>版本：{version.label}</span>
-            <span className={styles.versionTag} data-channel={version.channel}>
-              {vocabularyVersionTag(version)}
-            </span>
-            <RiArrowLeftRightFill className={styles.versionSwap} size={18} />
-          </button>
-
           <div
             className={styles.filterPanel}
             role="group"
@@ -323,6 +310,27 @@ const VocabularyPage = () => {
             </div>
 
             {/*
+             * 版本条（板内第二行）：「版本：…」+ 状态标签 + 切换箭头。
+             * 整条就是一个按钮——点哪儿都开版本弹窗，切换在弹窗里做。
+             */}
+            <button
+              type="button"
+              className={styles.versionCard}
+              onClick={openVersionDialog}
+              aria-haspopup="dialog"
+              aria-expanded={versionDialogOpen}
+              aria-label={`词表版本 ${version.label}（${vocabularyVersionTag(
+                version,
+              )}），点击切换版本`}
+            >
+              <span className={styles.versionText}>版本：{version.label}</span>
+              <span className={styles.versionTag} data-channel={version.channel}>
+                {vocabularyVersionTag(version)}
+              </span>
+              <RiArrowLeftRightFill className={styles.versionSwap} size={18} />
+            </button>
+
+            {/*
              * 搜索框：浅底胶囊。
              * 左右各嵌一枚开关（前缀 / 后缀），贴边撑满高度，内侧那道分界把它们与输入区分开。
              */}
@@ -341,7 +349,7 @@ const VocabularyPage = () => {
                 ref={inputRef}
                 type="text"
                 className={styles.searchInput}
-                placeholder="在这里输入"
+                placeholder={`不填就是随机抽取 ${RANDOM_SIZE} 个词条噢`}
                 aria-label="检索词条"
                 value={query}
                 spellCheck={false}
@@ -418,12 +426,20 @@ const VocabularyPage = () => {
             </div>
           </div>
 
-          {/* 空检索：说明下面是随机抽样，不是全部；挂在板子下方、板子外面 */}
-          {needle === "" && total > 0 && (
-            <p className={styles.randomHint}>
-              暂无输入，随机匹配 {matches.length} 个词条
-            </p>
-          )}
+          {/*
+           * 符号表：与之前版本卡同款的一长条，整条就是按钮，点开符号弹窗。
+           */}
+          <button
+            type="button"
+            className={styles.symbolCard}
+            onClick={openSymbolDialog}
+            aria-haspopup="dialog"
+            aria-expanded={symbolDialogOpen}
+            aria-label="符号表"
+          >
+            <span className={styles.symbolTitle}>符号表</span>
+            <RiArrowRightLine className={styles.symbolIcon} size={18} />
+          </button>
         </div>
 
         {/* 列表：一摞词条卡，自己滚，滑到底自动续批 */}
@@ -466,6 +482,11 @@ const VocabularyPage = () => {
         versionId={versionId}
         onSelect={selectVersion}
         onClose={closeVersionDialog}
+      />
+
+      <VocabularySymbolDialog
+        open={symbolDialogOpen}
+        onClose={closeSymbolDialog}
       />
     </div>
   );

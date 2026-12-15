@@ -74,7 +74,7 @@ interface ContactDialogProps {
  * 联系方式弹窗：遮罩 + 正中白卡。
  * 弹窗挂在 body 上（portal），不受首页排版与点阵层的影响；
  * 打开时锁住页面滚动。
- * 关闭方式只有右上角的 ×：点遮罩、按 Esc 都不关（项目规范，见 .codebuddy/rules/site-nortu）。
+ * 关闭方式只有右上角的 ×：点遮罩、按 Esc 都不关。
  */
 const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
   /** 刚复制过的那张卡的 key，用来把图标换成对勾 */
