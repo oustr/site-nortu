@@ -43,34 +43,36 @@ $heading-gap: 64px;
 }
 
 /*
- * 右下角联系方式钮：固定在视口角上，不进文档流，不随内容居中而挪动。
- * 深底浅图标，和上面的资源卡同一套配色（入口也压得住）。
+ * 联系方式钮：挂在「Nortu」的右上角，绝对定位、不参与标题排版。
+ * 自身不画底色，悬停 / 按下的淡淡底色交给 HoverFill 的浮底。
  */
 .contactButton {
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
+  position: absolute;
+  top: 6px;
+  right: -36px;
   z-index: 2;
+  width: 40px;
+  height: 40px;
+}
+
+.contactButtonItem {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 100%;
+  height: 100%;
   padding: 0;
-  border: 1px solid t.$line-dark;
-  border-radius: 10px;
-  background-color: t.$surface-dark;
-  color: t.$ink-dark-2;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: t.$ink-3;
   cursor: pointer;
-  transition:
-    background-color 200ms,
-    border-color 200ms,
-    color 200ms;
+  transition: color 200ms;
 
   &:hover {
-    background-color: t.$surface-dark-hover;
-    border-color: t.$line-dark-strong;
-    color: t.$ink-dark-1;
+    color: t.$ink-1;
   }
 
   &:focus-visible {
@@ -192,6 +194,16 @@ $heading-ink: #222222;
   font-size: $heading-main-size;
   height: $heading-logo-height;
   width: $heading-logo-width;
+}
+
+/*
+ * 「Nortu」包一层定位容器，联系方式钮按它右上角对齐。
+ * 字号跟主字一致：不同字号的继承行高会把行内行盒撑高（Nortu 会连带把「自由语」压下去）。
+ */
+.headingMainWrap {
+  position: relative;
+  display: inline-block;
+  font-size: $heading-main-size;
 }
 
 .headingMain {

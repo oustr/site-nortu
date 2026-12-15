@@ -7,6 +7,7 @@ import {
 } from "@remixicon/react";
 import ContactDialog from "../../components/ContactDialog/ContactDialog.tsx";
 import DotBackground from "../../components/DotBackground/DotBackground.tsx";
+import HoverFill from "../../components/HoverFill/HoverFill.tsx";
 import LinkDialog, {
   type LinkDialogContent,
 } from "../../components/LinkDialog/LinkDialog.tsx";
@@ -232,15 +233,6 @@ const HomePage = () => {
     <div className={styles.page}>
       {/* 点阵底：固定铺在视口上，内容按 z-index 压在它上面 */}
       <DotBackground />
-      {/* 右上角联系方式：点开弹窗，与页面内容互不干扰 */}
-      <button
-        type="button"
-        className={styles.contactButton}
-        onClick={() => setContactOpen(true)}
-        aria-label="联系方式"
-      >
-        <RiShareLine size={20} />
-      </button>
       <h1 className={styles.heading}>
         {/* 读音标注：压在 Nortu 正上方，浅色、常规字重 */}
         <span className={styles.headingPhonetic}>/no ru ts/</span>
@@ -254,7 +246,25 @@ const HomePage = () => {
           >
             <NortuLogo className={styles.logoMark} />
           </button>
-          <span className={styles.headingMain}>Nortu</span>
+          <span className={styles.headingMainWrap}>
+            <span className={styles.headingMain}>Nortu</span>
+            {/* 右上角联系方式：挂在 Nortu 的右上角，悬停底色由 HoverFill 画 */}
+            <HoverFill
+              className={styles.contactButton}
+              hoverColor="rgba(19, 19, 19, 0.06)"
+              pressColor="rgba(19, 19, 19, 0.1)"
+            >
+              <button
+                type="button"
+                className={styles.contactButtonItem}
+                data-hover-fill-item=""
+                onClick={() => setContactOpen(true)}
+                aria-label="联系方式"
+              >
+                <RiShareLine size={30} />
+              </button>
+            </HoverFill>
+          </span>
         </span>
         <span className={styles.headingSub}>自由语</span>
       </h1>
