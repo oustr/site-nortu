@@ -196,7 +196,8 @@
   letter-spacing: 0.08em;
 
   &[data-channel="dev"] {
-    border-color: t.$line-strong;
+    /* 浅底上的虚线描边：$line-strong 跟纸底/选中底几乎同色会糊掉，压深到字色浅一档 */
+    border-color: t.$ink-4;
     border-style: dashed;
     background-color: transparent;
     color: t.$ink-3;
