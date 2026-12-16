@@ -7,15 +7,16 @@
  * 三段内容横向分三列，列间用竖着的虚线隔开；宽度不足时依次退成两列、单列。
  */
 
-/* 三列版式的固定列宽与列间距：列宽不随容器拉伸 */
-$col-width: 280px;
+/* 列宽与列间距固定不随容器拉伸；三列时第三列略窄一档 */
+$col-width: 300px;
+$third-col-width: 200px;
 $col-gap: 28px;
 $two-col-min: $col-width * 2 + $col-gap;
-$three-col-min: $col-width * 3 + $col-gap * 2;
+$three-col-min: $col-width * 2 + $third-col-width + $col-gap * 2;
 
 /* 分组小标题：作者 / 贡献者各一组，字号压低一档当分区标签用 */
 .sectionTitle {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   color: t.$ink-2;
   font-size: 13px;
   font-weight: 700;
@@ -88,7 +89,7 @@ $three-col-min: $col-width * 3 + $col-gap * 2;
 /* 三列：三段各占一列，列间两条竖向虚线 */
 @container (min-width: #{$three-col-min}) {
   .layout {
-    grid-template-columns: $col-width $col-width $col-width;
+    grid-template-columns: $col-width $col-width $third-col-width;
   }
 
   .colPair {
@@ -118,6 +119,13 @@ $three-col-min: $col-width * 3 + $col-gap * 2;
     border-left: 2px dashed t.$line-strong;
   }
 
+}
+
+/* 同一列里的下一段（如贡献者下方的自由语社区）：横向虚线隔开，标题贴近虚线 */
+.subSection {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 2px dashed t.$line-strong;
 }
 
 /* 单列内的卡片：一列固定宽度，不再按 auto-fill 拆分 */
@@ -269,6 +277,13 @@ $three-col-min: $col-width * 3 + $col-gap * 2;
   flex-direction: column;
   gap: 6px;
   min-width: 0;
+}
+
+/* 字段前缀（如「频道名：」「频道号：」）：小一档、浅一档灰 */
+.groupFieldLabel {
+  color: t.$ink-3;
+  font-size: 12px;
+  font-variant-numeric: normal;
 }
 
 /* 群名：浅一档灰，交代这张卡是什么群，不抢群号的视线 */

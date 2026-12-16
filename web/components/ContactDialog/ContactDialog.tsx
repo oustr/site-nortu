@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { RiCheckLine, RiFileCopyLine } from "@remixicon/react";
 import Dialog from "../Dialog/Dialog.tsx";
 import styles from "./ContactDialog.module.scss";
-import qqGroupQrUrl from "../../assets/images/qq-group-free-language.svg?url";
+import qqGroupQrUrl from "../../assets/images/qq-group-nortu.svg?url";
+import qqChannelQrUrl from "../../assets/images/qq-channel-nortu.svg?url";
 
 /** 一张联系方式卡：平台名 + 浅灰副标题 + 一条主内容（点卡片复制这条） */
 interface ContactCard {
@@ -24,11 +25,36 @@ interface ContactBlock {
   rows: ContactRowItem[];
 }
 
-/** 自由语讨论群：二维码 + 群名 + 群号收在同一张卡里，点卡复制群号 */
-const groupInfo = {
+/** 二维码联络卡：二维码 + 平台名 + 名称 + 号码收在同一张卡里，点卡复制号码 */
+interface GroupCardInfo {
+  label: string;
+  name: string;
+  value: string;
+  qrUrl: string;
+  caption: string;
+  /** 名称 / 号码前的字段名（如「频道名：」），缺省不显示 */
+  nameLabel?: string;
+  valueLabel?: string;
+}
+
+/** 自由语讨论群 */
+const groupInfo: GroupCardInfo = {
   label: "QQ群",
   name: "自由语（Nortu）讨论群",
   value: "1048896534",
+  qrUrl: qqGroupQrUrl,
+  caption: "扫码进群噢",
+};
+
+/** 自由语社区：腾讯频道 */
+const tencentChannelInfo: GroupCardInfo = {
+  label: "腾讯频道",
+  name: "自由语",
+  value: "pd37088142",
+  qrUrl: qqChannelQrUrl,
+  caption: "扫码加入频道",
+  nameLabel: "频道名：",
+  valueLabel: "频道号：",
 };
 
 const authorBlock: ContactBlock = {
@@ -66,14 +92,14 @@ const COPIED_HOLD_MS = 1400;
 
 /*
  * 弹窗最大宽度跟着列数走，刚好包住内部内容，不额外留白：
- *   三列 896 + bodyInner 左右 56 + 边框 2 = 954
- *   两列 588 + 56 + 2 = 646
- *   单列 280 + 56 + 2 = 338
+ *   三列 300 + 28 + 300 + 28 + 200 + 56 + 2 = 914
+ *   两列 628 + 56 + 2 = 686
+ *   单列 300 + 56 + 2 = 358
  * 数值与 ContactDialog.module.scss 的列宽 / 列间距对应。
  */
-const WIDE_MAX_WIDTH = 954;
-const MEDIUM_MAX_WIDTH = 646;
-const NARROW_MAX_WIDTH = 338;
+const WIDE_MAX_WIDTH = 914;
+const MEDIUM_MAX_WIDTH = 686;
+const NARROW_MAX_WIDTH = 358;
 
 /** 弹窗遮罩左右各 24px 的留白，可用宽度要扣掉 */
 const OVERLAY_PADDING_X = 48;
@@ -166,11 +192,11 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
   };
 
   /*
-   * 讨论群卡：卡头是平台名与复制图标，卡身左边二维码、右边群名与群号。
-   * 整张卡仍是一个复制按钮，点哪儿都复制群号。
+   * 二维码联络卡：卡头是平台名与复制图标，卡身左边二维码、右边名称与号码。
+   * 整张卡仍是一个复制按钮，点哪儿都复制号码。
    */
-  const renderGroupCard = () => {
-    const key = `${groupInfo.label}-${groupInfo.value}`;
+  const renderGroupCard = (info: GroupCardInfo) => {
+    const key = `${info.label}-${info.value}`;
     const copied = copiedKey === key;
 
     return (
@@ -178,11 +204,11 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
         key={key}
         type="button"
         className={styles.groupCard}
-        onClick={() => handleCopy(groupInfo.value, key)}
-        aria-label={`复制 ${groupInfo.label}：${groupInfo.value}`}
+        onClick={() => handleCopy(info.value, key)}
+        aria-label={`复制 ${info.label}：${info.value}`}
       >
         <span className={styles.groupHead}>
-          <span className={styles.groupLabel}>{groupInfo.label}</span>
+          <span className={styles.groupLabel}>{info.label}</span>
           {copied ? (
             <RiCheckLine size={16} className={styles.groupCopyActive} />
           ) : (
@@ -193,17 +219,31 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
           <span className={styles.qr}>
             <img
               className={styles.qrImage}
-              src={qqGroupQrUrl}
-              alt={`${groupInfo.name} ${groupInfo.value} 二维码`}
+              src={info.qrUrl}
+              alt={`${info.name} ${info.value} 二维码`}
               width={84}
               height={84}
               loading="lazy"
             />
-            <span className={styles.qrCaption}>扫码进群噢</span>
+            <span className={styles.qrCaption}>{info.caption}</span>
           </span>
           <span className={styles.groupInfo}>
-            <span className={styles.groupName}>{groupInfo.name}</span>
-            <span className={styles.groupValue}>{groupInfo.value}</span>
+            <span className={styles.groupName}>
+              {info.nameLabel && (
+                <span className={styles.groupFieldLabel}>
+                  {info.nameLabel}
+                </span>
+              )}
+              {info.name}
+            </span>
+            <span className={styles.groupValue}>
+              {info.valueLabel && (
+                <span className={styles.groupFieldLabel}>
+                  {info.valueLabel}
+                </span>
+              )}
+              {info.value}
+            </span>
           </span>
         </span>
       </button>
@@ -255,9 +295,10 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
         <div className={styles.layout}>
           <section className={styles.col}>
             <h3 className={styles.sectionTitle}>自由语及作者</h3>
+            <p className={styles.note}>Nosto直接维护的目前只有这些~</p>
             <div className={styles.grid}>
               {/* 自由语讨论群：二维码与群号合并在同一张卡里 */}
-              {renderGroupCard()}
+              {renderGroupCard(groupInfo)}
               {renderBlock(authorBlock)}
             </div>
           </section>
@@ -268,11 +309,20 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
               <div className={styles.grid}>
                 {contributorBlocks.map((block) => renderBlock(block))}
               </div>
+
+              <div className={styles.subSection}>
+                <h3 className={styles.sectionTitle}>自由语社区</h3>
+                <p className={styles.note}>社区自发维护，感谢大家支持~</p>
+                <div className={styles.grid}>
+                  {renderGroupCard(tencentChannelInfo)}
+                </div>
+              </div>
             </section>
 
             <section className={styles.col}>
+              <h3 className={styles.sectionTitle}>社区衍生</h3>
               <p className={styles.note}>
-                以下为社区自由语，即为社区对标准自由语进行改造后的衍生语言，和标准自由语有较大区别
+                社区自由语，即社区对标准自由语进行改造后的衍生语言
               </p>
               <div className={styles.grid}>{renderCard(communityCard)}</div>
             </section>
