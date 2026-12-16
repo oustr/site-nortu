@@ -8,7 +8,7 @@ import qqChannelQrUrl from "../../assets/images/qq-channel-nortu.svg?url";
 /** 一张联系方式卡：平台名 + 浅灰副标题 + 一条主内容（点卡片复制这条） */
 interface ContactCard {
   label: string;
-  desc: string;
+  desc?: string;
   value: string;
 }
 
@@ -65,6 +65,11 @@ const authorBlock: ContactBlock = {
     { label: "小红书", name: "nosto", value: "nosto_" },
     { label: "抖音", name: "nosto", value: "nosto" },
   ],
+};
+
+const websiteCard: ContactCard = {
+  label: "官网",
+  value: "oustr.github.io/nortu",
 };
 
 const communityCard: ContactCard = {
@@ -179,7 +184,7 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
       >
         <span className={styles.cardText}>
           <span className={styles.cardLabel}>{card.label}</span>
-          <span className={styles.cardDesc}>{card.desc}</span>
+          {card.desc && <span className={styles.cardDesc}>{card.desc}</span>}
           <span className={styles.cardValue}>{card.value}</span>
         </span>
         {copied ? (
@@ -297,6 +302,7 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
             <h3 className={styles.sectionTitle}>自由语及作者</h3>
             <p className={styles.note}>Nosto直接维护的目前只有这些~</p>
             <div className={styles.grid}>
+              {renderCard(websiteCard)}
               {/* 自由语讨论群：二维码与群号合并在同一张卡里 */}
               {renderGroupCard(groupInfo)}
               {renderBlock(authorBlock)}
