@@ -4,12 +4,18 @@
  * 联系方式弹窗：整页压暗一层，正中一块白卡。
  * 卡里是若干「联系方式卡」——平台名 + 浅灰副标题 + 一条主内容（点整张卡复制）；
  * 讨论群那一张合了二维码：卡头平台名 + 复制图标，卡身左二维码、右群名与群号。
- * 作者信息与社区自由语之间用一条虚线隔开。
+ * 三段内容横向分三列，列间用竖着的虚线隔开；宽度不足时依次退成两列、单列。
  */
+
+/* 三列版式的固定列宽与列间距：列宽不随容器拉伸 */
+$col-width: 280px;
+$col-gap: 28px;
+$two-col-min: $col-width * 2 + $col-gap;
+$three-col-min: $col-width * 3 + $col-gap * 2;
 
 /* 分组小标题：作者 / 贡献者各一组，字号压低一档当分区标签用 */
 .sectionTitle {
-  margin: 22px 0 10px;
+  margin: 0 0 10px;
   color: t.$ink-2;
   font-size: 13px;
   font-weight: 700;
@@ -18,12 +24,106 @@
 }
 
 /*
- * 两列：260px 是「半列仍能把一行联络方式排在一行」的下限，
- * 弹窗再窄就自动退回一列，单张卡整行撑满。
+ * 容器查询挂在整块内容上，按真实可用宽度切换列数。
+ * 列宽固定 $col-width；只有容器比一列还窄时，单列才收缩到容器宽度。
  */
+.contact {
+  container-type: inline-size;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, $col-width);
+}
+
+.col {
+  min-width: 0;
+}
+
+/*
+ * 「贡献者 + 社区自由语」两段：单列 / 两列时打包在第二列里上下排，
+ * 三列时 display: contents 拆开，让两段各自成为一列。
+ */
+.colPair {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 单列：三段从上到下，用横向虚线分隔 */
+.col + .colPair,
+.colPair > .col + .col {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 2px dashed t.$line-strong;
+}
+
+/* 两列：第一列「自由语及作者」，第二列「贡献者 + 社区自由语」 */
+@container (min-width: #{$two-col-min}) {
+  .layout {
+    grid-template-columns: $col-width $col-width;
+    column-gap: $col-gap;
+  }
+
+  .col + .colPair {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .colPair {
+    position: relative;
+  }
+
+  .colPair::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -$col-gap * 0.5 - 1px;
+    border-left: 2px dashed t.$line-strong;
+  }
+
+}
+
+/* 三列：三段各占一列，列间两条竖向虚线 */
+@container (min-width: #{$three-col-min}) {
+  .layout {
+    grid-template-columns: $col-width $col-width $col-width;
+  }
+
+  .colPair {
+    display: contents;
+  }
+
+  .colPair::before {
+    display: none;
+  }
+
+  .colPair > .col {
+    position: relative;
+  }
+
+  .colPair > .col + .col {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .colPair > .col::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -$col-gap * 0.5 - 1px;
+    border-left: 2px dashed t.$line-strong;
+  }
+
+}
+
+/* 单列内的卡片：一列固定宽度，不再按 auto-fill 拆分 */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 
@@ -236,18 +336,6 @@
 
 .copyActive {
   color: t.$ink-2;
-}
-
-/* 横贯卡片的一条虚线，隔开三段内容 */
-.divider {
-  margin: 20px 0;
-  border: none;
-  border-top: 2px dashed t.$line-strong;
-}
-
-/* 虚线已经给足了上间距，紧跟其后的分组标题不再额外往下压 */
-.divider + .sectionTitle {
-  margin-top: 0;
 }
 
 /*

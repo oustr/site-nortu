@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { RiCheckLine, RiFileCopyLine } from "@remixicon/react";
 import Dialog from "../Dialog/Dialog.tsx";
 import styles from "./ContactDialog.module.scss";
@@ -64,6 +64,34 @@ const contributorBlocks: ContactBlock[] = [
 
 const COPIED_HOLD_MS = 1400;
 
+/*
+ * 弹窗最大宽度跟着列数走，刚好包住内部内容，不额外留白：
+ *   三列 896 + bodyInner 左右 56 + 边框 2 = 954
+ *   两列 588 + 56 + 2 = 646
+ *   单列 280 + 56 + 2 = 338
+ * 数值与 ContactDialog.module.scss 的列宽 / 列间距对应。
+ */
+const WIDE_MAX_WIDTH = 954;
+const MEDIUM_MAX_WIDTH = 646;
+const NARROW_MAX_WIDTH = 338;
+
+/** 弹窗遮罩左右各 24px 的留白，可用宽度要扣掉 */
+const OVERLAY_PADDING_X = 48;
+
+const getDialogMaxWidth = () => {
+  if (typeof window === "undefined") return WIDE_MAX_WIDTH;
+
+  const available = window.innerWidth - OVERLAY_PADDING_X;
+  if (available >= WIDE_MAX_WIDTH) return WIDE_MAX_WIDTH;
+  if (available >= MEDIUM_MAX_WIDTH) return MEDIUM_MAX_WIDTH;
+  return NARROW_MAX_WIDTH;
+};
+
+const subscribeViewport = (onStoreChange: () => void) => {
+  window.addEventListener("resize", onStoreChange);
+  return () => window.removeEventListener("resize", onStoreChange);
+};
+
 interface ContactDialogProps {
   open: boolean;
   onClose: () => void;
@@ -79,6 +107,11 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
   /** 刚复制过的那张卡的 key，用来把图标换成对勾 */
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const timerRef = useRef<number | undefined>(undefined);
+  const dialogMaxWidth = useSyncExternalStore(
+    subscribeViewport,
+    getDialogMaxWidth,
+    () => WIDE_MAX_WIDTH
+  );
 
   /* 关闭时把「已复制」的清掉，下次打开不会停在打勾状态 */
   useEffect(() => {
@@ -216,28 +249,36 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
       open={open}
       onClose={onClose}
       title="联系方式"
-      maxWidth={680}
+      maxWidth={dialogMaxWidth}
     >
-      <h3 className={styles.sectionTitle}>自由语及作者</h3>
-      <div className={styles.grid}>
-        {/* 自由语讨论群：二维码与群号合并在同一张卡里 */}
-        {renderGroupCard()}
-        {renderBlock(authorBlock)}
+      <div className={styles.contact}>
+        <div className={styles.layout}>
+          <section className={styles.col}>
+            <h3 className={styles.sectionTitle}>自由语及作者</h3>
+            <div className={styles.grid}>
+              {/* 自由语讨论群：二维码与群号合并在同一张卡里 */}
+              {renderGroupCard()}
+              {renderBlock(authorBlock)}
+            </div>
+          </section>
+
+          <div className={styles.colPair}>
+            <section className={styles.col}>
+              <h3 className={styles.sectionTitle}>自由语贡献者</h3>
+              <div className={styles.grid}>
+                {contributorBlocks.map((block) => renderBlock(block))}
+              </div>
+            </section>
+
+            <section className={styles.col}>
+              <p className={styles.note}>
+                以下为社区自由语，即为社区对标准自由语进行改造后的衍生语言，和标准自由语有较大区别
+              </p>
+              <div className={styles.grid}>{renderCard(communityCard)}</div>
+            </section>
+          </div>
+        </div>
       </div>
-
-      <hr className={styles.divider} />
-
-      <h3 className={styles.sectionTitle}>自由语贡献者</h3>
-      <div className={styles.grid}>
-        {contributorBlocks.map((block) => renderBlock(block))}
-      </div>
-
-      <hr className={styles.divider} />
-
-      <p className={styles.note}>
-        以下为社区自由语，即为社区对标准自由语进行改造后的衍生语言，和标准自由语有较大区别
-      </p>
-      <div className={styles.grid}>{renderCard(communityCard)}</div>
     </Dialog>
   );
 };
