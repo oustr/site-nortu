@@ -103,6 +103,19 @@ const sections: ResourceSection[] = [
     ],
   },
   {
+    word: "vıuz",
+    title: "工具",
+    rows: [
+      [
+        {
+          title: "Nortu 词匠",
+          author: "Uriel",
+          href: "https://nortu-lexicon.github.io/cidian/",
+        },
+      ],
+    ],
+  },
+  {
     word: "uzgo",
     title: "游戏",
     rows: [
