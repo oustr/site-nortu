@@ -15,7 +15,8 @@ interface ContactCard {
 /** 合并块里的一行：平台名 + 用户名 + 账号（点这一行只复制账号） */
 interface ContactRowItem {
   label: string;
-  name: string;
+  /** 用户名；邮箱这类没有用户名的平台可缺省 */
+  name?: string;
   value: string;
 }
 
@@ -90,6 +91,10 @@ const contributorBlocks: ContactBlock[] = [
   {
     heading: "Old_Ma_Studio",
     rows: [{ label: "B站", name: "Old_Ma_Studio", value: "3546891694377150" }],
+  },
+  {
+    heading: "Uriel",
+    rows: [{ label: "邮箱", value: "vjinit@163.com" }],
   },
 ];
 
@@ -263,6 +268,7 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
         {block.rows.map((row) => {
           const key = `${block.heading}-${row.label}-${row.value}`;
           const copied = copiedKey === key;
+          const namePart = row.name ? `${row.name} ` : "";
 
           return (
             <button
@@ -270,11 +276,11 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
               type="button"
               className={styles.row}
               onClick={() => handleCopy(row.value, key)}
-              aria-label={`复制 ${block.heading} 的 ${row.label}：${row.name} ${row.value}`}
+              aria-label={`复制 ${block.heading} 的 ${row.label}：${namePart}${row.value}`}
             >
               <span className={styles.rowText}>
                 <span className={styles.rowLabel}>{row.label}</span>
-                <span className={styles.rowName}>{row.name}</span>
+                {row.name && <span className={styles.rowName}>{row.name}</span>}
                 <span className={styles.rowValue}>{row.value}</span>
               </span>
               {copied ? (
