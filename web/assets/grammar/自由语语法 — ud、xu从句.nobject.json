@@ -604,7 +604,7 @@
 "data": {
 "node": {
 "nodeType": "v",
-"meaning": "The person you loves love you too",
+"meaning": "the person you love loves you too",
 "subNodes": [
 {
 "nodeType": "n",
@@ -749,7 +749,7 @@
 "data": {
 "node": {
 "nodeType": "v",
-"meaning": "ta是否知道，这一点这是未知的",
+"meaning": "“ta是否知道”，这一点这是未知的",
 "subNodes": [
 {
 "nodeType": "n",
@@ -844,7 +844,7 @@
 "data": {
 "node": {
 "nodeType": "v",
-"meaning": "ta是否知道，这一点这是未知的",
+"meaning": "“ta是否知道”，这一点这是未知的",
 "subNodes": [
 {
 "nodeType": "o",

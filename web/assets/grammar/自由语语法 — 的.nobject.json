@@ -614,6 +614,58 @@
 {
 "type": "plaintext",
 "data": {
+"value": "注意，不需要到处都用"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3015
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "，用得太多并不够“自然”，一般是必须要强调拥有/属于关系的时候才加上，比如"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3574,
+1032
+]
+}
+},
+{
+"type": "plaintext",
+"data": {
+"value": "就不需要说成"
+}
+},
+{
+"type": "nortu",
+"data": {
+"tokens": [
+3574,
+3759,
+1032
+]
+}
+}
+]
+}
+},
+{
+"type": "text",
+"data": {
+"segments": [
+{
+"type": "plaintext",
+"data": {
 "value": ""
 }
 }
