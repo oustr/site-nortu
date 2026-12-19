@@ -501,7 +501,7 @@
 {"id":501,"entry":"uosgog","type":"n","pronunciation":"wo s go ge","definition":"效应 effect","detail":"","rendered":"uosgog"}
 {"id":502,"entry":"noıng","type":"n","pronunciation":"no ın ge","definition":"大臂","detail":"","rendered":"noıng"}
 {"id":503,"entry":"onsıo","type":"n","pronunciation":"ong sho","definition":"之后的事物","detail":"","rendered":"onsıo"}
-{"id":504,"entry":"uoct","type":"n","pronunciation":"uo ce","definition":"一顿饭 餐","detail":"","rendered":"uoct"}
+{"id":504,"entry":"uoct","type":"n","pronunciation":"wo ce","definition":"一顿饭 餐","detail":"","rendered":"uoct"}
 {"id":505,"entry":"ouvot","type":"n","pronunciation":"u vo te","definition":"油橄榄 olive","detail":"","rendered":"ouvot"}
 {"id":506,"entry":[3567,3767],"type":"n","pronunciation":"","definition":"之前 前不久 not long ago","detail":"","rendered":"uıgz ıuno"}
 {"id":507,"entry":"zıusg","type":"n","pronunciation":"zıa s ge","definition":"真实画风","detail":"","rendered":"zıusg"}
@@ -2045,7 +2045,7 @@
 {"id":2046,"entry":[2606,5191],"type":"v","pronunciation":"","definition":"使得增加","detail":"","rendered":"onzrur"}
 {"id":2047,"entry":"zıosn","type":"n","pronunciation":"zıo sen","definition":"油炸 deep fry","detail":"","rendered":"zıosn"}
 {"id":2048,"entry":"R","type":"c","pronunciation":"a ru","definition":"~","detail":"","rendered":"R"}
-{"id":2049,"entry":"uoctr","type":"v","pronunciation":"uo ce","definition":"用餐 have a meal 吃一顿 就餐","detail":"","rendered":"uoctr"}
+{"id":2049,"entry":"uoctr","type":"v","pronunciation":"wo ce ru","definition":"用餐 have a meal 吃一顿 就餐","detail":"","rendered":"uoctr"}
 {"id":2050,"entry":"unzur","type":"v","pronunciation":"ang za ru","definition":"告诉 tell inform confide","detail":"","rendered":"unzur"}
 {"id":2051,"entry":[1828,2479],"type":"o","pronunciation":"","definition":"前景好的 充满前途的 很有前景的","detail":"","rendered":"vost ıoz"}
 {"id":2052,"entry":[485,1383],"type":"n","pronunciation":"","definition":"国内 domestic","detail":"","rendered":"uzron ınv"}
@@ -3815,7 +3815,7 @@
 {"id":3817,"entry":[2215,4008],"type":"n","pronunciation":"","definition":"歌剧 音乐剧","detail":"","rendered":"noıro-oux"}
 {"id":3818,"entry":"uogz","type":"n","pronunciation":"wo ge z","definition":"矿","detail":"","rendered":"uogz"}
 {"id":3819,"entry":"uıgon","type":"n","pronunciation":"aı gen","definition":"安全 safety","detail":"","rendered":"uıgon"}
-{"id":3820,"entry":"uovu","type":"n","pronunciation":"uo va","definition":"剩下/残余的东西 remainder the rest ks: 残留","detail":"","rendered":"uovu"}
+{"id":3820,"entry":"uovu","type":"n","pronunciation":"wo va","definition":"剩下/残余的东西 remainder the rest ks: 残留","detail":"","rendered":"uovu"}
 {"id":3821,"entry":"uısh","type":"o","pronunciation":"aı shı","definition":"臭的 smelly","detail":"中性词","rendered":"uısh"}
 {"id":3822,"entry":"roc","type":"n","pronunciation":"ro ts","definition":"铑 Rh","detail":"","rendered":"roc"}
 {"id":3823,"entry":"4gn","type":"n","pronunciation":"xo gen","definition":"四边形","detail":"","rendered":"4gn"}
