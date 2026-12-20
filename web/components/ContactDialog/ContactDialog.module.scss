@@ -4,15 +4,16 @@
  * 联系方式弹窗：整页压暗一层，正中一块白卡。
  * 卡里是若干「联系方式卡」——平台名 + 浅灰副标题 + 一条主内容（点整张卡复制）；
  * 讨论群那一张合了二维码：卡头平台名 + 复制图标，卡身左二维码、右群名与群号。
- * 三段内容横向分三列，列间用竖着的虚线隔开；宽度不足时依次退成两列、单列。
+ * 内容最多横向分四列，列间用竖着的虚线隔开；宽度不足时依次退回三列、两列、单列。
  */
 
-/* 列宽与列间距固定不随容器拉伸；三列时第三列略窄一档 */
+/* 列宽与列间距固定不随容器拉伸；末列略窄一档 */
 $col-width: 300px;
-$third-col-width: 200px;
+$last-col-width: 200px;
 $col-gap: 28px;
 $two-col-min: $col-width * 2 + $col-gap;
-$three-col-min: $col-width * 2 + $third-col-width + $col-gap * 2;
+$three-col-min: $col-width * 2 + $last-col-width + $col-gap * 2;
+$four-col-min: $col-width * 3 + $last-col-width + $col-gap * 3;
 
 /* 分组小标题：作者 / 贡献者各一组，字号压低一档当分区标签用 */
 .sectionTitle {
@@ -42,40 +43,54 @@ $three-col-min: $col-width * 2 + $third-col-width + $col-gap * 2;
 }
 
 /*
- * 「贡献者 + 社区自由语」两段：单列 / 两列时打包在第二列里上下排，
- * 三列时 display: contents 拆开，让两段各自成为一列。
+ * 「贡献者 + 社区 + 社区衍生」三段：
+ * 单列 / 两列时整体打包在第二列里上下排；
+ * 三列时 colRest 拆开，贡献者与社区仍合在第二列、社区衍生独占第三列；
+ * 四列时 colCommunity 也拆开，贡献者、社区、社区衍生各占一列。
  */
-.colPair {
+.colRest {
   display: flex;
   flex-direction: column;
 }
 
-/* 单列：三段从上到下，用横向虚线分隔 */
-.col + .colPair,
-.colPair > .col + .col {
+.colCommunity {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 同一列里的下一段（三列及以下时贡献者下方的自由语社区）：横向虚线隔开，标题贴近虚线 */
+.subSection {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 2px dashed t.$line-strong;
+}
+
+/* 单列：四段从上到下，用横向虚线分隔 */
+.col + .colRest,
+.colRest > .colDerived {
   margin-top: 20px;
   padding-top: 20px;
   border-top: 2px dashed t.$line-strong;
 }
 
-/* 两列：第一列「自由语及作者」，第二列「贡献者 + 社区自由语」 */
+/* 两列：第一列「自由语及作者」，第二列「贡献者 + 社区 + 社区衍生」 */
 @container (min-width: #{$two-col-min}) {
   .layout {
     grid-template-columns: $col-width $col-width;
     column-gap: $col-gap;
   }
 
-  .col + .colPair {
+  .col + .colRest {
     margin-top: 0;
     padding-top: 0;
     border-top: none;
   }
 
-  .colPair {
+  .colRest {
     position: relative;
   }
 
-  .colPair::before {
+  .colRest::before {
     content: "";
     position: absolute;
     top: 0;
@@ -83,34 +98,63 @@ $three-col-min: $col-width * 2 + $third-col-width + $col-gap * 2;
     left: -$col-gap * 0.5 - 1px;
     border-left: 2px dashed t.$line-strong;
   }
-
 }
 
-/* 三列：三段各占一列，列间两条竖向虚线 */
+/* 三列：贡献者 + 社区合占第二列，社区衍生独占第三列 */
 @container (min-width: #{$three-col-min}) {
   .layout {
-    grid-template-columns: $col-width $col-width $third-col-width;
+    grid-template-columns: $col-width $col-width $last-col-width;
   }
 
-  .colPair {
+  .colRest {
     display: contents;
   }
 
-  .colPair::before {
+  .colRest::before {
     display: none;
   }
 
-  .colPair > .col {
+  .colRest > .colCommunity,
+  .colRest > .colDerived {
     position: relative;
   }
 
-  .colPair > .col + .col {
+  .colRest > .colDerived {
     margin-top: 0;
     padding-top: 0;
     border-top: none;
   }
 
-  .colPair > .col::before {
+  .colRest > .colCommunity::before,
+  .colRest > .colDerived::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -$col-gap * 0.5 - 1px;
+    border-left: 2px dashed t.$line-strong;
+  }
+}
+
+/* 四列：贡献者、社区、社区衍生各占一列，列间三条竖向虚线 */
+@container (min-width: #{$four-col-min}) {
+  .layout {
+    grid-template-columns: $col-width $col-width $col-width $last-col-width;
+  }
+
+  .colCommunity {
+    display: contents;
+  }
+
+  .colRest > .colCommunity::before {
+    content: none;
+  }
+
+  .colRest > .colCommunity > .col {
+    position: relative;
+  }
+
+  .colRest > .colCommunity > .col::before {
     content: "";
     position: absolute;
     top: 0;
@@ -119,13 +163,11 @@ $three-col-min: $col-width * 2 + $third-col-width + $col-gap * 2;
     border-left: 2px dashed t.$line-strong;
   }
 
-}
-
-/* 同一列里的下一段（如贡献者下方的自由语社区）：横向虚线隔开，标题贴近虚线 */
-.subSection {
-  margin-top: 20px;
-  padding-top: 12px;
-  border-top: 2px dashed t.$line-strong;
+  .colRest > .colCommunity > .subSection {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
 }
 
 /* 单列内的卡片：一列固定宽度，不再按 auto-fill 拆分 */

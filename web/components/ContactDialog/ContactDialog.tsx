@@ -4,6 +4,7 @@ import Dialog from "../Dialog/Dialog.tsx";
 import styles from "./ContactDialog.module.scss";
 import qqGroupQrUrl from "../../assets/images/qq-group-nortu.svg?url";
 import qqChannelQrUrl from "../../assets/images/qq-channel-nortu.svg?url";
+import qqGroupTextbookQrUrl from "../../assets/images/qq-group-textbook-nortu.svg?url";
 
 /** 一张联系方式卡：平台名 + 浅灰副标题 + 一条主内容（点卡片复制这条） */
 interface ContactCard {
@@ -58,6 +59,15 @@ const tencentChannelInfo: GroupCardInfo = {
   valueLabel: "频道号：",
 };
 
+/** 自由语社区：教材编写群 */
+const textbookGroupInfo: GroupCardInfo = {
+  label: "QQ群",
+  name: "自由语教材编写群",
+  value: "1138615663",
+  qrUrl: qqGroupTextbookQrUrl,
+  caption: "扫码进群噢",
+};
+
 const authorBlock: ContactBlock = {
   heading: "Nosto",
   rows: [
@@ -102,11 +112,13 @@ const COPIED_HOLD_MS = 1400;
 
 /*
  * 弹窗最大宽度跟着列数走，刚好包住内部内容，不额外留白：
+ *   四列 300 + 28 + 300 + 28 + 300 + 28 + 200 + 56 + 2 = 1242
  *   三列 300 + 28 + 300 + 28 + 200 + 56 + 2 = 914
  *   两列 628 + 56 + 2 = 686
  *   单列 300 + 56 + 2 = 358
  * 数值与 ContactDialog.module.scss 的列宽 / 列间距对应。
  */
+const EXTRA_WIDE_MAX_WIDTH = 1242;
 const WIDE_MAX_WIDTH = 914;
 const MEDIUM_MAX_WIDTH = 686;
 const NARROW_MAX_WIDTH = 358;
@@ -115,9 +127,10 @@ const NARROW_MAX_WIDTH = 358;
 const OVERLAY_PADDING_X = 48;
 
 const getDialogMaxWidth = () => {
-  if (typeof window === "undefined") return WIDE_MAX_WIDTH;
+  if (typeof window === "undefined") return EXTRA_WIDE_MAX_WIDTH;
 
   const available = window.innerWidth - OVERLAY_PADDING_X;
+  if (available >= EXTRA_WIDE_MAX_WIDTH) return EXTRA_WIDE_MAX_WIDTH;
   if (available >= WIDE_MAX_WIDTH) return WIDE_MAX_WIDTH;
   if (available >= MEDIUM_MAX_WIDTH) return MEDIUM_MAX_WIDTH;
   return NARROW_MAX_WIDTH;
@@ -146,7 +159,7 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
   const dialogMaxWidth = useSyncExternalStore(
     subscribeViewport,
     getDialogMaxWidth,
-    () => WIDE_MAX_WIDTH
+    () => EXTRA_WIDE_MAX_WIDTH
   );
 
   /* 关闭时把「已复制」的清掉，下次打开不会停在打勾状态 */
@@ -315,23 +328,26 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
             </div>
           </section>
 
-          <div className={styles.colPair}>
-            <section className={styles.col}>
-              <h3 className={styles.sectionTitle}>自由语贡献者</h3>
-              <div className={styles.grid}>
-                {contributorBlocks.map((block) => renderBlock(block))}
-              </div>
+          <div className={styles.colRest}>
+            <div className={styles.colCommunity}>
+              <section className={styles.col}>
+                <h3 className={styles.sectionTitle}>自由语贡献者</h3>
+                <div className={styles.grid}>
+                  {contributorBlocks.map((block) => renderBlock(block))}
+                </div>
+              </section>
 
-              <div className={styles.subSection}>
+              <section className={`${styles.col} ${styles.subSection}`}>
                 <h3 className={styles.sectionTitle}>自由语社区</h3>
                 <p className={styles.note}>社区自发维护，感谢大家支持~</p>
                 <div className={styles.grid}>
                   {renderGroupCard(tencentChannelInfo)}
+                  {renderGroupCard(textbookGroupInfo)}
                 </div>
-              </div>
-            </section>
+              </section>
+            </div>
 
-            <section className={styles.col}>
+            <section className={`${styles.col} ${styles.colDerived}`}>
               <h3 className={styles.sectionTitle}>社区衍生</h3>
               <p className={styles.note}>
                 社区自由语，即社区对标准自由语进行改造后的衍生语言
