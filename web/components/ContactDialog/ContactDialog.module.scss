@@ -220,52 +220,6 @@ $four-col-min: $col-width * 3 + $last-col-width + $col-gap * 3;
   padding-right: 18px;
 }
 
-/*
- * 讨论群卡：二维码与群号合并在同一张浅灰卡里。
- * 卡头一行（平台名 + 复制图标），卡身左二维码、右群名与群号。
- */
-.groupCard {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 12px 14px 14px;
-  border: none;
-  border-radius: 12px;
-  background-color: t.$paper;
-  color: t.$ink-1;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 180ms;
-
-  &:hover {
-    background-color: t.$line;
-
-    .groupCopy {
-      color: t.$ink-2;
-    }
-  }
-
-  &:focus-visible {
-    outline: 2px solid t.$ink-3;
-    outline-offset: 2px;
-  }
-}
-
-/* 卡头：平台名贴左，复制图标贴右，各占一端 */
-.groupHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.groupLabel {
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 20px;
-  letter-spacing: 0.02em;
-}
-
 .groupCopy,
 .groupCopyActive {
   flex: none;
@@ -297,7 +251,7 @@ $four-col-min: $col-width * 3 + $last-col-width + $col-gap * 3;
   gap: 6px;
   padding: 8px 8px 6px;
   border-radius: 10px;
-  background-color: t.$surface;
+  background-color: t.$paper;
 }
 
 .qrImage {
@@ -351,6 +305,109 @@ $four-col-min: $col-width * 3 + $last-col-width + $col-gap * 3;
   word-break: break-word;
 }
 
+/*
+ * QQ群大块：一个「QQ群」标题下挂若干群小块。
+ * 大块沿用浅灰底，小块是白底圆角按钮，一个群一块、各自独立复制。
+ */
+.groupBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px 14px;
+  border-radius: 12px;
+  background-color: t.$paper;
+  color: t.$ink-1;
+}
+
+.groupBlockLabel {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0.02em;
+}
+
+.groupItems {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 群小块：独立复制按钮；有二维码时左二维码右文字，无二维码时只排文字 */
+.groupItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border: none;
+  border-radius: 10px;
+  background-color: t.$line;
+  color: t.$ink-1;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 180ms;
+
+  &:hover {
+    background-color: t.$line-strong;
+
+    .groupCopy {
+      color: t.$ink-2;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-3;
+    outline-offset: 2px;
+  }
+}
+
+/* 群小块右上角的复制图标：不占流，群名给它让出右侧位置 */
+.groupItem > .groupCopy,
+.groupItem > .groupCopyActive {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.groupItem .groupBody {
+  gap: 8px;
+}
+
+/* 小块里的二维码略收一档，给右侧群名留出整行宽度 */
+.groupItem .qr {
+  padding: 6px 6px 5px;
+}
+
+.groupItem .qrImage {
+  width: 76px;
+  height: 76px;
+}
+
+.groupItem .groupName {
+  padding-right: 20px;
+}
+
+.groupItem .groupInfo {
+  gap: 2px;
+}
+
+/* 无二维码群小块的文字列：群名、补充语名、群号、注释依次往下排 */
+.groupText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* 紧贴群名下方的注释（如使用语言限制）：浅色小字 */
+.groupNote {
+  color: t.$ink-4;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.01em;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
 /* 标题整行统一加粗：拉丁字母与中文用同一档字重，不靠中文字形本身显得更重 */
 .cardLabel {
   font-size: 15px;
@@ -379,6 +436,11 @@ $four-col-min: $col-width * 3 + $last-col-width + $col-gap * 3;
   font-variant-numeric: tabular-nums;
   overflow-wrap: break-word;
   word-break: break-word;
+}
+
+/* 值开头的浅色前缀（如 https://）：复制时仍带走完整值 */
+.cardValuePrefix {
+  color: t.$ink-4;
 }
 
 .copy,

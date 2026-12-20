@@ -3,17 +3,17 @@ import { RiCheckLine, RiCloseLine, RiFileCopyLine } from "@remixicon/react";
 import ScrollArea from "../../components/ScrollArea/ScrollArea.tsx";
 import {
   authorBlock,
-  communityCard,
+  authorQQGroupBlock,
+  communityQQGroupBlock,
   contributorBlocks,
-  groupInfo,
-  tencentChannelInfo,
-  textbookGroupInfo,
+  derivedQQGroupBlock,
+  tencentChannelBlock,
   websiteCard,
 } from "../../components/ContactDialog/contactData.ts";
 import type {
   ContactBlock,
   ContactCard,
-  GroupCardInfo,
+  QQGroupBlockInfo,
 } from "../../components/ContactDialog/contactData.ts";
 import styles from "./MobileContactDialog.module.scss";
 
@@ -84,55 +84,101 @@ const MobileContactDialog = ({ onClose }: MobileContactDialogProps) => {
           {renderCopyIcon(copied)}
         </span>
         {card.desc && <span className={styles.itemDesc}>{card.desc}</span>}
-        <span className={styles.itemValue}>{card.value}</span>
-      </button>
-    );
-  };
-
-  const renderGroupCard = (info: GroupCardInfo) => {
-    const key = `${info.label}-${info.value}`;
-    const copied = copiedKey === key;
-
-    return (
-      <button
-        key={key}
-        type="button"
-        className={styles.groupCard}
-        onClick={() => handleCopy(info.value, key)}
-        aria-label={`复制 ${info.label}：${info.value}`}
-      >
-        <span className={styles.cardHead}>
-          <span className={styles.itemLabel}>{info.label}</span>
-          {renderCopyIcon(copied)}
-        </span>
-        <span className={styles.groupBody}>
-          <span className={styles.qr}>
-            <img
-              className={styles.qrImage}
-              src={info.qrUrl}
-              alt={`${info.name} ${info.value} 二维码`}
-              loading="lazy"
-            />
-            <span className={styles.qrCaption}>{info.caption}</span>
-          </span>
-          <span className={styles.groupInfo}>
-            <span className={styles.groupName}>
-              {info.nameLabel && (
-                <span className={styles.fieldLabel}>{info.nameLabel}</span>
-              )}
-              {info.name}
-            </span>
-            <span className={styles.groupValue}>
-              {info.valueLabel && (
-                <span className={styles.fieldLabel}>{info.valueLabel}</span>
-              )}
-              {info.value}
-            </span>
-          </span>
+        <span className={styles.itemValue}>
+          {card.prefix && card.value.startsWith(card.prefix) ? (
+            <>
+              <span className={styles.cardValuePrefix}>{card.prefix}</span>
+              {card.value.slice(card.prefix.length)}
+            </>
+          ) : (
+            card.value
+          )}
         </span>
       </button>
     );
   };
+
+  const renderGroupBlock = (block: QQGroupBlockInfo) => (
+    <div key={block.label} className={styles.groupBlock}>
+      <span className={styles.blockHeading}>{block.label}</span>
+      <div className={styles.groupItems}>
+        {block.groups.map((group) => {
+          const key = `${block.label}-${group.name}-${group.value}`;
+          const copied = copiedKey === key;
+
+          return (
+            <button
+              key={group.name}
+              type="button"
+              className={styles.groupItem}
+              onClick={() => handleCopy(group.value, key)}
+              aria-label={`复制 ${block.label} ${group.name}：${group.value}`}
+            >
+              {renderCopyIcon(copied)}
+              {group.qrUrl ? (
+                <span className={styles.groupBody}>
+                  <span className={styles.qr}>
+                    <img
+                      className={styles.qrImage}
+                      src={group.qrUrl}
+                      alt={`${group.name} ${group.value} 二维码`}
+                      loading="lazy"
+                    />
+                    {group.caption && (
+                      <span className={styles.qrCaption}>{group.caption}</span>
+                    )}
+                  </span>
+                  <span className={styles.groupInfo}>
+                    <span className={styles.groupName}>
+                      {group.nameLabel && (
+                        <span className={styles.fieldLabel}>
+                          {group.nameLabel}
+                        </span>
+                      )}
+                      {group.name}
+                    </span>
+                    {group.note && (
+                      <span className={styles.groupNote}>{group.note}</span>
+                    )}
+                    <span className={styles.groupValue}>
+                      {group.valueLabel && (
+                        <span className={styles.fieldLabel}>
+                          {group.valueLabel}
+                        </span>
+                      )}
+                      {group.value}
+                    </span>
+                  </span>
+                </span>
+              ) : (
+                <span className={styles.groupText}>
+                  <span className={styles.groupName}>
+                    {group.nameLabel && (
+                      <span className={styles.fieldLabel}>
+                        {group.nameLabel}
+                      </span>
+                    )}
+                    {group.name}
+                  </span>
+                  {group.note && (
+                    <span className={styles.groupNote}>{group.note}</span>
+                  )}
+                  <span className={styles.groupValue}>
+                    {group.valueLabel && (
+                      <span className={styles.fieldLabel}>
+                        {group.valueLabel}
+                      </span>
+                    )}
+                    {group.value}
+                  </span>
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
 
   const renderBlock = (block: ContactBlock) => (
     <div key={block.heading} className={styles.block}>
@@ -195,7 +241,7 @@ const MobileContactDialog = ({ onClose }: MobileContactDialogProps) => {
             <p className={styles.note}>Nosto直接维护的目前只有这些~</p>
             <div className={styles.stack}>
               {renderCard(websiteCard)}
-              {renderGroupCard(groupInfo)}
+              {renderGroupBlock(authorQQGroupBlock)}
               {renderBlock(authorBlock)}
             </div>
           </section>
@@ -211,8 +257,8 @@ const MobileContactDialog = ({ onClose }: MobileContactDialogProps) => {
             <h3 className={styles.sectionTitle}>自由语社区</h3>
             <p className={styles.note}>社区自发维护，感谢大家支持~</p>
             <div className={styles.stack}>
-              {renderGroupCard(tencentChannelInfo)}
-              {renderGroupCard(textbookGroupInfo)}
+              {renderGroupBlock(tencentChannelBlock)}
+              {renderGroupBlock(communityQQGroupBlock)}
             </div>
           </section>
 
@@ -221,7 +267,9 @@ const MobileContactDialog = ({ onClose }: MobileContactDialogProps) => {
             <p className={styles.note}>
               社区自由语，即社区对标准自由语进行改造后的衍生语言
             </p>
-            <div className={styles.stack}>{renderCard(communityCard)}</div>
+            <div className={styles.stack}>
+              {renderGroupBlock(derivedQQGroupBlock)}
+            </div>
           </section>
           </div>
         </ScrollArea>

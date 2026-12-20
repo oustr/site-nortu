@@ -1,12 +1,16 @@
 import qqGroupQrUrl from "../../assets/images/qq-group-nortu.svg?url";
 import qqChannelQrUrl from "../../assets/images/qq-channel-nortu.svg?url";
 import qqGroupTextbookQrUrl from "../../assets/images/qq-group-textbook-nortu.svg?url";
+/** 二维码原文：https://qm.qq.com/q/2ELrx5kbTy */
+import qqGroupInguQrUrl from "../../assets/images/qq-group-ingu-nortu.svg?url";
 
 /** 一张联系方式卡：平台名 + 浅灰副标题 + 一条主内容（点卡片复制这条） */
 export interface ContactCard {
   label: string;
   desc?: string;
   value: string;
+  /** 值开头的浅色前缀（如 https://）；复制时仍复制完整的 value */
+  prefix?: string;
 }
 
 /** 合并块里的一行：平台名 + 用户名 + 账号（点这一行只复制账号） */
@@ -23,45 +27,71 @@ export interface ContactBlock {
   rows: ContactRowItem[];
 }
 
-/** 二维码联络卡：二维码 + 平台名 + 名称 + 号码收在同一张卡里，点卡复制号码 */
-export interface GroupCardInfo {
-  label: string;
+/** 联络大块里的单个条目：有二维码的左二维码右文字，没二维码的只排文字 */
+export interface QQGroupInfo {
   name: string;
   value: string;
-  qrUrl: string;
-  caption: string;
+  qrUrl?: string;
+  caption?: string;
   /** 名称 / 号码前的字段名（如「频道名：」），缺省不显示 */
   nameLabel?: string;
   valueLabel?: string;
+  /** 紧贴名称下方的浅色注释（如使用语言限制） */
+  note?: string;
 }
 
-/** 自由语讨论群 */
-export const groupInfo: GroupCardInfo = {
+/** 联络大块：一个平台标题下拆成若干小块，每块独立复制自己的号码 */
+export interface QQGroupBlockInfo {
+  label: string;
+  groups: QQGroupInfo[];
+}
+
+/** 自由语及作者：QQ群 */
+export const authorQQGroupBlock: QQGroupBlockInfo = {
   label: "QQ群",
-  name: "自由语（Nortu）讨论群",
-  value: "1048896534",
-  qrUrl: qqGroupQrUrl,
-  caption: "扫码进群噢",
+  groups: [
+    {
+      name: "自由语（Nortu）讨论群",
+      value: "1048896534",
+      qrUrl: qqGroupQrUrl,
+      caption: "扫码进群噢",
+    },
+    {
+      name: "Nortu ıngu",
+      value: "1102437537",
+      qrUrl: qqGroupInguQrUrl,
+      caption: "扫码进群噢",
+      note: "此群只使用自由语交流~",
+    },
+  ],
 };
 
 /** 自由语社区：腾讯频道 */
-export const tencentChannelInfo: GroupCardInfo = {
+export const tencentChannelBlock: QQGroupBlockInfo = {
   label: "腾讯频道",
-  name: "自由语",
-  value: "pd37088142",
-  qrUrl: qqChannelQrUrl,
-  caption: "扫码加入频道",
-  nameLabel: "频道名：",
-  valueLabel: "频道号：",
+  groups: [
+    {
+      name: "自由语",
+      value: "pd37088142",
+      qrUrl: qqChannelQrUrl,
+      caption: "扫码加入频道",
+      nameLabel: "频道名：",
+      valueLabel: "频道号：",
+    },
+  ],
 };
 
-/** 自由语社区：教材编写群 */
-export const textbookGroupInfo: GroupCardInfo = {
+/** 自由语社区：QQ群 */
+export const communityQQGroupBlock: QQGroupBlockInfo = {
   label: "QQ群",
-  name: "自由语教材编写群",
-  value: "1138615663",
-  qrUrl: qqGroupTextbookQrUrl,
-  caption: "扫码进群噢",
+  groups: [
+    {
+      name: "自由语教材编写群",
+      value: "1138615663",
+      qrUrl: qqGroupTextbookQrUrl,
+      caption: "扫码进群噢",
+    },
+  ],
 };
 
 export const authorBlock: ContactBlock = {
@@ -76,13 +106,23 @@ export const authorBlock: ContactBlock = {
 
 export const websiteCard: ContactCard = {
   label: "官网",
-  value: "oustr.github.io/nortu",
+  prefix: "https://",
+  value: "https://oustr.github.io/nortu",
 };
 
-export const communityCard: ContactCard = {
+/** 社区衍生：QQ群 */
+export const derivedQQGroupBlock: QQGroupBlockInfo = {
   label: "QQ群",
-  desc: "社区自由语讨论群 Onarige-soro ote Anoz'i Noruts",
-  value: "1134401051",
+  groups: [
+    {
+      name: "社区自由语讨论群 Onarige-soro ote Anoz'i Noruts",
+      value: "1134401051",
+    },
+    {
+      name: "奶蛙自由语",
+      value: "1138682380",
+    },
+  ],
 };
 
 export const contributorBlocks: ContactBlock[] = [

@@ -4,17 +4,17 @@ import Dialog from "../Dialog/Dialog.tsx";
 import styles from "./ContactDialog.module.scss";
 import {
   authorBlock,
-  communityCard,
+  authorQQGroupBlock,
+  communityQQGroupBlock,
   contributorBlocks,
-  groupInfo,
-  tencentChannelInfo,
-  textbookGroupInfo,
+  derivedQQGroupBlock,
+  tencentChannelBlock,
   websiteCard,
 } from "./contactData.ts";
 import type {
   ContactBlock,
   ContactCard,
-  GroupCardInfo,
+  QQGroupBlockInfo,
 } from "./contactData.ts";
 
 const COPIED_HOLD_MS = 1400;
@@ -112,7 +112,16 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
         <span className={styles.cardText}>
           <span className={styles.cardLabel}>{card.label}</span>
           {card.desc && <span className={styles.cardDesc}>{card.desc}</span>}
-          <span className={styles.cardValue}>{card.value}</span>
+          <span className={styles.cardValue}>
+            {card.prefix && card.value.startsWith(card.prefix) ? (
+              <>
+                <span className={styles.cardValuePrefix}>{card.prefix}</span>
+                {card.value.slice(card.prefix.length)}
+              </>
+            ) : (
+              card.value
+            )}
+          </span>
         </span>
         {copied ? (
           <RiCheckLine size={16} className={styles.copyActive} />
@@ -124,63 +133,96 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
   };
 
   /*
-   * 二维码联络卡：卡头是平台名与复制图标，卡身左边二维码、右边名称与号码。
-   * 整张卡仍是一个复制按钮，点哪儿都复制号码。
+   * 联络大块：标题下拆成若干小块，每块独立复制自己的号码。
+   * 有二维码的左二维码右文字，没有二维码的只排文字。
    */
-  const renderGroupCard = (info: GroupCardInfo) => {
-    const key = `${info.label}-${info.value}`;
-    const copied = copiedKey === key;
+  const renderGroupBlock = (block: QQGroupBlockInfo) => (
+    <div key={block.label} className={styles.groupBlock}>
+      <span className={styles.groupBlockLabel}>{block.label}</span>
+      <div className={styles.groupItems}>
+        {block.groups.map((group) => {
+          const key = `${block.label}-${group.name}-${group.value}`;
+          const copied = copiedKey === key;
 
-    return (
-      <button
-        key={key}
-        type="button"
-        className={styles.groupCard}
-        onClick={() => handleCopy(info.value, key)}
-        aria-label={`复制 ${info.label}：${info.value}`}
-      >
-        <span className={styles.groupHead}>
-          <span className={styles.groupLabel}>{info.label}</span>
-          {copied ? (
-            <RiCheckLine size={16} className={styles.groupCopyActive} />
-          ) : (
-            <RiFileCopyLine size={16} className={styles.groupCopy} />
-          )}
-        </span>
-        <span className={styles.groupBody}>
-          <span className={styles.qr}>
-            <img
-              className={styles.qrImage}
-              src={info.qrUrl}
-              alt={`${info.name} ${info.value} 二维码`}
-              width={84}
-              height={84}
-              loading="lazy"
-            />
-            <span className={styles.qrCaption}>{info.caption}</span>
-          </span>
-          <span className={styles.groupInfo}>
-            <span className={styles.groupName}>
-              {info.nameLabel && (
-                <span className={styles.groupFieldLabel}>
-                  {info.nameLabel}
+          return (
+            <button
+              key={group.name}
+              type="button"
+              className={styles.groupItem}
+              onClick={() => handleCopy(group.value, key)}
+              aria-label={`复制 ${block.label} ${group.name}：${group.value}`}
+            >
+              {copied ? (
+                <RiCheckLine size={16} className={styles.groupCopyActive} />
+              ) : (
+                <RiFileCopyLine size={16} className={styles.groupCopy} />
+              )}
+              {group.qrUrl ? (
+                <span className={styles.groupBody}>
+                  <span className={styles.qr}>
+                    <img
+                      className={styles.qrImage}
+                      src={group.qrUrl}
+                      alt={`${group.name} ${group.value} 二维码`}
+                      width={84}
+                      height={84}
+                      loading="lazy"
+                    />
+                    {group.caption && (
+                      <span className={styles.qrCaption}>{group.caption}</span>
+                    )}
+                  </span>
+                  <span className={styles.groupInfo}>
+                    <span className={styles.groupName}>
+                      {group.nameLabel && (
+                        <span className={styles.groupFieldLabel}>
+                          {group.nameLabel}
+                        </span>
+                      )}
+                      {group.name}
+                    </span>
+                    {group.note && (
+                      <span className={styles.groupNote}>{group.note}</span>
+                    )}
+                    <span className={styles.groupValue}>
+                      {group.valueLabel && (
+                        <span className={styles.groupFieldLabel}>
+                          {group.valueLabel}
+                        </span>
+                      )}
+                      {group.value}
+                    </span>
+                  </span>
+                </span>
+              ) : (
+                <span className={styles.groupText}>
+                  <span className={styles.groupName}>
+                    {group.nameLabel && (
+                      <span className={styles.groupFieldLabel}>
+                        {group.nameLabel}
+                      </span>
+                    )}
+                    {group.name}
+                  </span>
+                  {group.note && (
+                    <span className={styles.groupNote}>{group.note}</span>
+                  )}
+                  <span className={styles.groupValue}>
+                    {group.valueLabel && (
+                      <span className={styles.groupFieldLabel}>
+                        {group.valueLabel}
+                      </span>
+                    )}
+                    {group.value}
+                  </span>
                 </span>
               )}
-              {info.name}
-            </span>
-            <span className={styles.groupValue}>
-              {info.valueLabel && (
-                <span className={styles.groupFieldLabel}>
-                  {info.valueLabel}
-                </span>
-              )}
-              {info.value}
-            </span>
-          </span>
-        </span>
-      </button>
-    );
-  };
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
 
   /* 合并块：一个名字带若干行平台号，点哪行复制哪行 */
   const renderBlock = (block: ContactBlock) => (
@@ -231,8 +273,8 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
             <p className={styles.note}>Nosto直接维护的目前只有这些~</p>
             <div className={styles.grid}>
               {renderCard(websiteCard)}
-              {/* 自由语讨论群：二维码与群号合并在同一张卡里 */}
-              {renderGroupCard(groupInfo)}
+              {/* 自由语讨论群：QQ群大块里放两个群小块 */}
+              {renderGroupBlock(authorQQGroupBlock)}
               {renderBlock(authorBlock)}
             </div>
           </section>
@@ -250,8 +292,8 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
                 <h3 className={styles.sectionTitle}>自由语社区</h3>
                 <p className={styles.note}>社区自发维护，感谢大家支持~</p>
                 <div className={styles.grid}>
-                  {renderGroupCard(tencentChannelInfo)}
-                  {renderGroupCard(textbookGroupInfo)}
+                  {renderGroupBlock(tencentChannelBlock)}
+                  {renderGroupBlock(communityQQGroupBlock)}
                 </div>
               </section>
             </div>
@@ -261,7 +303,9 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
               <p className={styles.note}>
                 社区自由语，即社区对标准自由语进行改造后的衍生语言
               </p>
-              <div className={styles.grid}>{renderCard(communityCard)}</div>
+              <div className={styles.grid}>
+                {renderGroupBlock(derivedQQGroupBlock)}
+              </div>
             </section>
           </div>
         </div>

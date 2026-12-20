@@ -151,8 +151,7 @@
 
 /* ── 联系方式卡 / 二维码卡 / 合并块 ─────────────────────────────────────── */
 
-.cardButton,
-.groupCard {
+.cardButton {
   display: flex;
   flex-direction: column;
   gap: u(4);
@@ -177,10 +176,6 @@
   &:active {
     background: #e8e8e8;
   }
-}
-
-.groupCard {
-  gap: u(8);
 }
 
 .cardHead {
@@ -217,6 +212,11 @@
   word-break: break-word;
 }
 
+/* 值开头的浅色前缀（如 https://）：复制时仍带走完整值 */
+.cardValuePrefix {
+  color: t.$ink-4;
+}
+
 .copyIcon {
   flex: none;
   width: u(14);
@@ -244,7 +244,7 @@
   gap: u(4);
   padding: u(6) u(6) u(5);
   border-radius: u(8);
-  background: t.$surface;
+  background: t.$paper;
 }
 
 .qrImage {
@@ -289,6 +289,85 @@
 .fieldLabel {
   color: t.$ink-3;
   font-size: u(10.5);
+}
+
+/* QQ群大块：一个「QQ群」标题下挂若干群小块，每块独立复制 */
+.groupBlock {
+  display: flex;
+  flex-direction: column;
+  gap: u(8);
+  box-sizing: border-box;
+  padding: u(10) u(12) u(12);
+  border-radius: u(10);
+  background: t.$paper;
+  color: t.$ink-1;
+}
+
+.groupItems {
+  display: flex;
+  flex-direction: column;
+  gap: u(6);
+}
+
+.groupItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  padding: u(9);
+  border: 0;
+  border-radius: u(8);
+  background: t.$line;
+  color: t.$ink-1;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: t.$line-strong;
+
+      .copyIcon {
+        color: t.$ink-2;
+      }
+    }
+  }
+
+  &:active {
+    background: #d9d9d9;
+  }
+}
+
+.groupItem > .copyIcon {
+  position: absolute;
+  top: u(7);
+  right: u(7);
+}
+
+.groupItem .groupName {
+  padding-right: u(20);
+}
+
+.groupItem .groupInfo {
+  gap: u(2);
+}
+
+.groupText {
+  display: flex;
+  flex-direction: column;
+  gap: u(2);
+  min-width: 0;
+}
+
+.groupNote {
+  color: t.$ink-4;
+  font-size: u(10.5);
+  line-height: u(15);
+  letter-spacing: 0.01em;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 /* 合并块：同一个人的各平台联络方式收在一张浅灰卡里，一行一个平台 */
