@@ -11,6 +11,8 @@ export default defineConfig(({ command }) => ({
   // package.json 的 preview 脚本显式传 --base=/nortu/，让 dist 挂在同一子路径下。
   base: command === "build" ? "/nortu/" : "/",
   server: {
+    // 监听所有网卡，方便同一局域网下的手机直接访问 http://<本机IP>:220 预览
+    host: true,
     port: 220,
     // 端口被占时直接报错，而不是悄悄 +1 攒出一堆僵尸 dev
     strictPort: true,
