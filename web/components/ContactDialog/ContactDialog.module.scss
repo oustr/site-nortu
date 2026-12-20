@@ -30,6 +30,8 @@ $four-col-min: $col-width * 3 + $last-col-width + $col-gap * 3;
  * 列宽固定 $col-width；只有容器比一列还窄时，单列才收缩到容器宽度。
  */
 .contact {
+  /* 标题由公共 Dialog 渲染，这里只给联系方式内容补一段上边距，避免贴着标题 */
+  margin-top: 14px;
   container-type: inline-size;
 }
 

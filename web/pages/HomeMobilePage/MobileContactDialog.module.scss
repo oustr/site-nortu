@@ -1,0 +1,398 @@
+@use "../../styles/tokens" as t;
+
+/*
+ * 移动版联系方式弹窗：内容与桌面版一致，版式改成手机屏内的一列卡片，
+ * 所有长度走单位长度（由祖先 `.page` 提供 --unit-length）。
+ */
+
+@function u($n) {
+  @return calc(var(--unit-length) * #{$n});
+}
+
+.scrim {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: u(20);
+  background: rgba(19, 19, 19, 0.42);
+  -webkit-backdrop-filter: blur(u(2));
+  backdrop-filter: blur(u(2));
+  animation: scrimIn 160ms ease-out;
+}
+
+.panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: u(342);
+  max-height: 100%;
+  overflow: hidden;
+  border-radius: u(14);
+  background: t.$surface;
+  color: t.$ink-1;
+  box-shadow: 0 u(10) u(32) rgba(19, 19, 19, 0.24);
+  animation: panelIn 180ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: u(8);
+  padding: u(14) u(16) u(10);
+}
+
+.title {
+  margin: 0;
+  font-size: u(15);
+  font-weight: 600;
+  line-height: u(22);
+  letter-spacing: 0.02em;
+}
+
+.close {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: u(26);
+  height: u(26);
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: u(7);
+  background: none;
+  color: t.$ink-4;
+  cursor: pointer;
+  transition:
+    color 140ms,
+    background-color 140ms;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: #f4f4f4;
+      color: t.$ink-1;
+    }
+  }
+}
+
+.iconClose {
+  width: u(18);
+  height: u(18);
+}
+
+.bodyScroll {
+  flex: 1;
+  min-height: 0;
+}
+
+.page .bodyScroll {
+  :global {
+    .os-scrollbar {
+      --os-size: u(20);
+      --os-padding-perpendicular: u(4);
+      --os-padding-axis: u(3);
+      --os-handle-border-radius: u(3);
+      --os-track-border-radius: u(3);
+      --os-handle-min-size: u(40);
+
+      &:hover {
+        --os-padding-perpendicular: u(3);
+      }
+    }
+  }
+}
+
+.body {
+  padding: 0 u(16) u(16);
+}
+
+.lead {
+  margin: 0 0 u(12);
+  color: t.$ink-4;
+  font-size: u(11.5);
+  line-height: u(16);
+}
+
+.section + .section {
+  margin-top: u(16);
+  padding-top: u(14);
+  border-top: 1px dashed t.$line-strong;
+}
+
+.sectionTitle {
+  margin: 0 0 u(6);
+  color: t.$ink-2;
+  font-size: u(12);
+  font-weight: 700;
+  line-height: u(18);
+  letter-spacing: 0.06em;
+}
+
+.note {
+  margin: 0 0 u(8);
+  color: t.$ink-3;
+  font-size: u(11.5);
+  line-height: u(17);
+  letter-spacing: 0.01em;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: u(8);
+}
+
+/* ── 联系方式卡 / 二维码卡 / 合并块 ─────────────────────────────────────── */
+
+.cardButton,
+.groupCard {
+  display: flex;
+  flex-direction: column;
+  gap: u(4);
+  box-sizing: border-box;
+  width: 100%;
+  padding: u(10) u(12) u(11);
+  border: 0;
+  border-radius: u(10);
+  background: t.$paper;
+  color: t.$ink-1;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: t.$line;
+    }
+  }
+
+  &:active {
+    background: #e8e8e8;
+  }
+}
+
+.groupCard {
+  gap: u(8);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: u(8);
+  width: 100%;
+}
+
+.itemLabel {
+  color: t.$ink-1;
+  font-size: u(13.5);
+  font-weight: 700;
+  line-height: u(19);
+  letter-spacing: 0.02em;
+}
+
+.itemDesc {
+  color: t.$ink-4;
+  font-size: u(11);
+  line-height: u(16);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.itemValue {
+  margin-top: u(5);
+  font-size: u(14.5);
+  line-height: u(20);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.copyIcon {
+  flex: none;
+  width: u(14);
+  height: u(14);
+  color: t.$ink-5;
+  transition: color 140ms;
+}
+
+.copiedIcon {
+  color: t.$ink-2;
+}
+
+.groupBody {
+  display: flex;
+  align-items: center;
+  gap: u(10);
+  min-width: 0;
+}
+
+.qr {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: u(4);
+  padding: u(6) u(6) u(5);
+  border-radius: u(8);
+  background: t.$surface;
+}
+
+.qrImage {
+  display: block;
+  width: u(64);
+  height: u(64);
+  border-radius: u(3);
+}
+
+.qrCaption {
+  color: t.$ink-4;
+  font-size: u(9.5);
+  line-height: u(12);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.groupInfo {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: u(5);
+}
+
+.groupName {
+  color: t.$ink-2;
+  font-size: u(11.5);
+  line-height: u(17);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.groupValue {
+  font-size: u(14.5);
+  line-height: u(20);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.fieldLabel {
+  color: t.$ink-3;
+  font-size: u(10.5);
+}
+
+/* 合并块：同一个人的各平台联络方式收在一张浅灰卡里，一行一个平台 */
+.block {
+  display: flex;
+  flex-direction: column;
+  padding: u(10) u(12) u(4);
+  border-radius: u(10);
+  background: t.$paper;
+  color: t.$ink-1;
+}
+
+.blockHeading {
+  font-size: u(13.5);
+  font-weight: 700;
+  line-height: u(19);
+  letter-spacing: 0.02em;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  margin-top: u(3);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: u(8);
+  padding: u(8) 0;
+  border: none;
+  background: none;
+  color: t.$ink-1;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  & + & {
+    border-top: 1px solid t.$line-strong;
+  }
+
+  &:active .rowLabel {
+    color: t.$ink-3;
+  }
+}
+
+.rowText {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: u(2) u(6);
+}
+
+.rowLabel {
+  flex: none;
+  color: t.$ink-4;
+  font-size: u(10.5);
+  line-height: u(15);
+  transition: color 140ms;
+}
+
+.rowName {
+  flex: none;
+  color: t.$ink-3;
+  font-size: u(11.5);
+  line-height: u(17);
+}
+
+.rowValue {
+  flex: none;
+  font-size: u(12.5);
+  line-height: u(18);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+@keyframes scrimIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(u(10)) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrim,
+  .panel {
+    animation: none;
+  }
+}

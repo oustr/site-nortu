@@ -1,8 +1,15 @@
 import { lazy, Suspense, useEffect } from "react";
-import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
+import {
+  BrowserRouter,
+  Link,
+  Route,
+  Routes,
+  useLocation,
+} from "react-router-dom";
 import { installNortuZogiHotkey } from "./components/NortuZogi/nortuZogi.ts";
 import ScrollArea from "./components/ScrollArea/ScrollArea.tsx";
-import HomePage from "./pages/HomePage/HomePage.tsx";
+import HomeDesktopPage from "./pages/HomeDesktopPage/HomeDesktopPage.tsx";
+import HomeMobilePage from "./pages/HomeMobilePage/HomeMobilePage.tsx";
 import styles from "./App.module.scss";
 
 /**
@@ -32,6 +39,50 @@ const NotFound = () => (
   </div>
 );
 
+/** 首页当前是否处于移动版：`/?view=mobile` */
+const useIsMobileHome = () => {
+  const { pathname, search } = useLocation();
+  return (
+    pathname === "/" && new URLSearchParams(search).get("view") === "mobile"
+  );
+};
+
+/** 放在 BrowserRouter 里：滚动框与路由共用同一层，才能按当前路由切换内容层宽度 */
+const AppViewport = () => {
+  const isMobileHome = useIsMobileHome();
+
+  return (
+    /*
+     * 整页滚动框：高度钉在视口上，页面在里面滚——这样文档自己不滚，
+     * 整页那条滚动条（横竖两条都是）也是站里统一的那一条
+     * （见 App.module.scss 的 `.viewport` / `.viewportContent`）。
+     */
+    <ScrollArea className={styles.viewport}>
+      {/* 整页内容至少 1000px 宽：窄窗时由这层横向滚，而不是让文档出原生横条；
+          移动版首页自己就是一块手机屏，不能再被 1000px 下限撑出横条，故去掉该下限 */}
+      <div
+        className={`${styles.viewportContent} ${
+          isMobileHome ? styles.viewportContentMobile : ""
+        }`.trim()}
+      >
+        {/* 懒加载子页面时先铺一块纸色底，避免白屏闪烁 */}
+        <Suspense fallback={<div className={styles.fallback} />}>
+          <Routes>
+            <Route
+              path="/"
+              element={isMobileHome ? <HomeMobilePage /> : <HomeDesktopPage />}
+            />
+            <Route path="/grammar" element={<GrammarPage />} />
+            <Route path="/vocabulary" element={<VocabularyPage />} />
+            <Route path="/test" element={<TestPage />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </div>
+    </ScrollArea>
+  );
+};
+
 const App = () => {
   /* 全站 Tab 切换字符转换：挂在这一层，首页（没有页头）也照样生效 */
   useEffect(() => installNortuZogiHotkey(), []);
@@ -42,26 +93,7 @@ const App = () => {
      * 切页时只换 element，Provider 不会重新挂载，状态自然保持。
      */
     <BrowserRouter basename={basename}>
-      {/*
-       * 整页滚动框：高度钉在视口上，页面在里面滚——这样文档自己不滚，
-       * 整页那条滚动条（横竖两条都是）也是站里统一的那一条
-       * （见 App.module.scss 的 `.viewport` / `.viewportContent`）。
-       */}
-      <ScrollArea className={styles.viewport}>
-        {/* 整页内容至少 1000px 宽：窄窗时由这层横向滚，而不是让文档出原生横条 */}
-        <div className={styles.viewportContent}>
-          {/* 懒加载子页面时先铺一块纸色底，避免白屏闪烁 */}
-          <Suspense fallback={<div className={styles.fallback} />}>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/grammar" element={<GrammarPage />} />
-              <Route path="/vocabulary" element={<VocabularyPage />} />
-              <Route path="/test" element={<TestPage />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </Suspense>
-        </div>
-      </ScrollArea>
+      <AppViewport />
     </BrowserRouter>
   );
 };

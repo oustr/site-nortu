@@ -1,0 +1,174 @@
+@use "../../styles/tokens" as t;
+
+/*
+ * 移动版 logo 弹窗：与桌面版同一张比例图，但全部长度走单位长度。
+ * 遮罩挂在手机屏 `.shell` 里，宽屏时只压手机屏、不铺到两侧页面底。
+ */
+
+@function u($n) {
+  @return calc(var(--unit-length) * #{$n});
+}
+
+.scrim {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: u(20);
+  background: rgba(19, 19, 19, 0.42);
+  -webkit-backdrop-filter: blur(u(2));
+  backdrop-filter: blur(u(2));
+  animation: scrimIn 160ms ease-out;
+}
+
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: u(330);
+  max-height: 100%;
+  overflow: hidden;
+  padding: u(16);
+  border-radius: u(14);
+  background: t.$surface;
+  color: t.$ink-1;
+  box-shadow: 0 u(10) u(32) rgba(19, 19, 19, 0.24);
+  animation: cardIn 180ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: u(8);
+}
+
+/* 卡片内容区：与联系方式弹窗同一套滚动条，尺寸也走单位长度 */
+.body {
+  flex: 0 1 auto;
+  min-height: 0;
+  margin-top: u(12);
+}
+
+.page .body {
+  :global {
+    .os-scrollbar {
+      --os-size: u(20);
+      --os-padding-perpendicular: u(4);
+      --os-padding-axis: u(3);
+      --os-handle-border-radius: u(3);
+      --os-track-border-radius: u(3);
+      --os-handle-min-size: u(40);
+
+      &:hover {
+        --os-padding-perpendicular: u(3);
+      }
+    }
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: u(15);
+  font-weight: 600;
+  line-height: u(22);
+  letter-spacing: 0.02em;
+}
+
+.close {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: u(26);
+  height: u(26);
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: u(7);
+  background: none;
+  color: t.$ink-4;
+  cursor: pointer;
+  transition:
+    color 140ms,
+    background-color 140ms;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: #f4f4f4;
+      color: t.$ink-1;
+    }
+  }
+}
+
+.iconClose {
+  width: u(18);
+  height: u(18);
+}
+
+.figure {
+  display: flex;
+  justify-content: center;
+  padding: u(12) u(8);
+  border-radius: u(10);
+  background: t.$paper;
+  color: t.$ink-2;
+  user-select: none;
+}
+
+.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dims {
+  line {
+    fill: none;
+    stroke: t.$ink-4;
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+.dimText {
+  fill: t.$ink-3;
+  stroke: none;
+  font-size: 2.9px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+@keyframes scrimIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(u(10)) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrim,
+  .card {
+    animation: none;
+  }
+}

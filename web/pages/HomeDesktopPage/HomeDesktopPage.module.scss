@@ -43,6 +43,61 @@ $heading-gap: 64px;
 }
 
 /*
+ * 右上角版本切换钮：绝对定位在页面右上角（跟着页面一起滚，不做 fixed），
+ * 默认无底无边，只在悬停 / 按下时压一层淡底，与联系方式钮同一套手感。
+ */
+.modeSwitch {
+  position: absolute;
+  z-index: 2;
+  top: 24px;
+  right: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: t.$ink-2;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 160ms,
+    color 200ms;
+
+  &:hover {
+    background-color: rgba(19, 19, 19, 0.06);
+    color: t.$ink-1;
+
+    .modeSwitchIcon {
+      color: t.$ink-1;
+    }
+  }
+
+  &:active {
+    background-color: rgba(19, 19, 19, 0.1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-3;
+    outline-offset: 2px;
+  }
+}
+
+.modeSwitchIcon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: t.$ink-3;
+  transition: color 200ms;
+}
+
+/*
  * 联系方式钮：挂在「Nortu」的右上角，绝对定位、不参与标题排版。
  * 自身不画底色，悬停 / 按下的淡淡底色交给 HoverFill 的浮底。
  */
