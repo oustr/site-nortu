@@ -16,16 +16,28 @@
 $design: 390;
 $cap: 480;
 
+/* 页面左右边距与卡片间距共用同一个值，黑块之间、黑块到屏幕边缘都是这道留白 */
+$page-gutter: 10;
+
 @function u($n) {
   @return calc(var(--unit-length) * #{$n});
 }
 
 /*
- * 卡片按桌面版卡片（212 × 112）的 0.75 倍等比缩小：
- * 卡片宽高、内边距、字号、行高、间距、箭头、圆角与投影都乘同一个 $card-scale，
- * 于是移动版每张黑块内部各元素比例与桌面版一致。
+ * 卡片网格：每个模块是一张浅灰磨玻璃卡片，卡片内再排两列黑卡。
+ * 屏宽 390 = 左右页边距 + 白卡内距 + 黑卡 + 卡间距 + 黑卡 + 内距 + 页边距，
+ * 这些留白都取 $page-gutter，所以单张黑卡宽 = (390 - 5 × 10) / 2 = 170，
+ * 卡高按桌面版卡片 212 : 112 的宽高比推得 89.81，比例与原来一致。
+ * 卡内元素（内外距、字号、行高、图标、圆角与投影）统一按 170 / 212 等比缩放。
  */
-$card-scale: 0.75;
+$card-columns: 2;
+$module-padding: $page-gutter;
+$card-width: math.div(
+  $design - 2 * $page-gutter - 2 * $module-padding - ($card-columns - 1) *
+    $page-gutter,
+  $card-columns
+);
+$card-scale: math.div($card-width, 212);
 @function c($n) {
   @return u($n * $card-scale);
 }
@@ -78,8 +90,8 @@ $dot-pitch: 16;
   pointer-events: none;
 
   background-image: radial-gradient(
-    rgba(19, 19, 19, 0.3) u(0.9),
-    transparent u(0.9)
+    rgba(19, 19, 19, 0.42) u(1.2),
+    transparent u(1.2)
   );
   background-size: u($dot-pitch) u($dot-pitch);
   background-position: center;
@@ -153,7 +165,7 @@ $dot-pitch: 16;
   position: absolute;
   z-index: 3;
   top: calc(env(safe-area-inset-top, 0px) + #{u(14)});
-  right: u(16);
+  right: u($page-gutter);
   display: flex;
   align-items: center;
   gap: u(8);
@@ -164,15 +176,15 @@ $dot-pitch: 16;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: u(4);
-  height: u(30);
-  padding: 0 u(6);
+  gap: u(5);
+  height: u(36);
+  padding: 0 u(10);
   border: none;
-  border-radius: u(8);
+  border-radius: u(10);
   background: none;
   color: t.$ink-2;
   font-family: inherit;
-  font-size: u(12.5);
+  font-size: u(14.5);
   line-height: 1;
   letter-spacing: 0.04em;
   text-decoration: none;
@@ -204,8 +216,8 @@ $dot-pitch: 16;
 
 .actionIcon {
   flex: none;
-  width: u(14);
-  height: u(14);
+  width: u(16);
+  height: u(16);
   color: t.$ink-3;
   transition: color 160ms;
 }
@@ -218,18 +230,17 @@ $dot-pitch: 16;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: u(20);
+  gap: u($page-gutter);
   width: 100%;
-  padding: calc(env(safe-area-inset-top, 0px) + #{u(66)})
-    u(24)
-    calc(env(safe-area-inset-bottom, 0px) + #{u(44)});
+  padding: 0 u($page-gutter)
+    calc(env(safe-area-inset-bottom, 0px) + #{u($page-gutter)});
 }
 
 /*
  * 标题这一组（logo + Nortu + 读音标注 + 自由语 + 联系方式）按桌面版比例等比缩放：
- * 桌面主字 96、移动主字 68，其余尺寸都乘 68 / 96，位置关系与桌面版保持一致。
+ * 桌面主字 96、移动主字 80，其余尺寸都乘 80 / 96，位置关系与桌面版保持一致。
  */
-$heading-main-size: 68;
+$heading-main-size: 80;
 $desktop-ratio: math.div($heading-main-size, 96);
 $heading-logo-gap: 12 * $desktop-ratio;
 $heading-logo-height: 0.75 * $heading-main-size;
@@ -237,13 +248,19 @@ $heading-logo-width: math.div($heading-logo-height * 26, 21);
 $heading-line-height: 104 * $desktop-ratio;
 $heading-ink: #222222;
 
+/*
+ * 标题组与下方模块、黑卡在同一个滚动区域里，一起随内容滚走。
+ * 上内距 44u 把整组略往上提，下内距 16u + 下外边距 8u 收紧块高，
+ * 让标题组到首个模块标题条的间距只保留一档留白。
+ */
 .heading {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* 标题组本身尺寸不动，只上下各留一段空白，让这块占据的区域更高一些 */
-  margin: 0 0 u(6);
-  padding: u(32) 0;
+  width: 100%;
+  margin: 0 0 u(8);
+  padding: calc(env(safe-area-inset-top, 0px) + #{u(44)}) 0 u(16);
   color: $heading-ink;
   font-weight: 700;
   line-height: u($heading-line-height);
@@ -371,24 +388,42 @@ $heading-ink: #222222;
 
 /* ── 大类与卡片 ─────────────────────────────────────────────────────────── */
 
+/*
+ * 每个模块一张浅灰磨玻璃卡片：半透明灰底 + 极轻背景模糊，透出并略微虚化下面的点阵底；
+ * 再叠一圈很淡的白色内高光和轻微外阴影勾出玻璃边缘。
+ * 圆角沿用词条卡的 12u，内距与卡片间距仍取 $page-gutter。
+ */
 .section {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: u(9);
+  align-items: stretch;
+  gap: u($page-gutter);
   width: 100%;
+  padding: u($module-padding);
+  border-radius: u(12);
+  /* 浅灰磨玻璃底：尽可能浅，仍能从纸面里分出层次，同时透出轻微虚化的点阵 */
+  background-color: rgba(130, 130, 130, 0.24);
+  -webkit-backdrop-filter: blur(u(0.6)) saturate(1.04);
+  backdrop-filter: blur(u(0.6)) saturate(1.04);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4),
+    0 0 0 1px rgba(19, 19, 19, 0.06),
+    0 u(2) u(10) rgba(19, 19, 19, 0.06);
 }
 
+/* 模块标题直接是文字，左对齐，起点与下方卡片左边缘共用同一条网格线 */
 .sectionTitle {
   display: flex;
   align-items: baseline;
+  justify-content: flex-start;
   gap: u(6);
   margin: 0;
-  color: t.$ink-3;
+  color: t.$ink-2;
   font-size: u(13.5);
   font-weight: 400;
   line-height: u(22);
-  text-align: center;
+  text-align: left;
 }
 
 .sectionWord {
@@ -400,37 +435,38 @@ $heading-ink: #222222;
 }
 
 /*
- * 两列卡片：按桌面版的行分组排，一行放得下两张时并排；
- * 行里只有一张（或三张折到第二行只剩一张）时由 justify-content 居中，
- * 卡片始终是半行宽，与两列时的单卡同宽。
+ * 两列卡片网格：按桌面版的行分组排，每行最多两张，第三张起折到下一行；
+ * 行里只有一张（工具、媒体，或三张折行后剩下的那张）时贴左列摆放，
+ * 不居中，保证左边缘、列间距与行间距始终对齐同一套网格。
  */
 .rows {
   display: flex;
   width: 100%;
   flex-direction: column;
-  gap: u(8);
+  gap: u($page-gutter);
 }
 
 .cards {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: u($page-gutter);
+  row-gap: u($page-gutter);
   width: 100%;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: u(8);
 }
 
 .card {
   box-sizing: border-box;
   display: flex;
-  flex: 0 0 c(212);
   align-items: center;
   justify-content: space-between;
   gap: c(10);
+  width: 100%;
   min-width: 0;
   min-height: c(112);
   padding: c(18) c(16) c(20);
   border: 1px solid t.$line-dark;
   border-radius: c(12);
+  /* 与 PC 端首页卡片同一套深色 token */
   background-color: t.$surface-dark;
   color: t.$ink-dark-1;
   text-decoration: none;

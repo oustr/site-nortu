@@ -73,7 +73,7 @@ const HomeMobilePage = () => {
 
         <ScrollArea className={styles.scroll}>
           <main className={styles.content}>
-            {/* 手机屏右上角：当前版本切换（跟着内容一起滚） */}
+            {/* 手机屏右上角：当前版本切换（和内容一起滚） */}
             <div className={styles.topActions}>
               <Link to="/" className={styles.desktopSwitch}>
                 <RiArrowLeftRightFill
@@ -114,6 +114,7 @@ const HomeMobilePage = () => {
               <span className={styles.headingSub}>自由语</span>
             </h1>
 
+            {/* 每个模块一张磨玻璃卡片，里面是纯文字标题与黑卡 */}
             {homeSections.map((section) => (
               <section key={section.title} className={styles.section}>
                 <h2 className={styles.sectionTitle}>
