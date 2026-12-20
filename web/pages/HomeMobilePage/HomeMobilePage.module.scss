@@ -65,7 +65,12 @@ $card-scale: 0.75;
 /*
  * 屏内点阵底：与桌面版 DotBackground 同一张云压点阵，
  * 只是点距、点半径与光斑尺寸都改走单位长度。
+ *
+ * 点距取 16u（390 不能被 16 整除，靠 background-position: center
+ * 让点阵关于屏幕中线居中，中心点落在中线上，左右边缘留白相同）。
  */
+$dot-pitch: 16;
+
 .dots {
   position: absolute;
   inset: 0;
@@ -76,7 +81,8 @@ $card-scale: 0.75;
     rgba(19, 19, 19, 0.3) u(0.9),
     transparent u(0.9)
   );
-  background-size: u(20) u(20);
+  background-size: u($dot-pitch) u($dot-pitch);
+  background-position: center;
 
   $cloud:
     linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
