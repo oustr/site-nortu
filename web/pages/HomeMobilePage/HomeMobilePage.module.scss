@@ -42,6 +42,12 @@ $card-scale: math.div($card-width, 212);
   @return u($n * $card-scale);
 }
 
+/*
+ * 卡片背景水印：自由语 logo（26 × 21 两片斜切块），浅色低透明度，
+ * 斜放并裁切在卡片圆角内，压在文字与箭头下方。
+ */
+$card-logo-watermark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 21' fill='%23f7f5f0' fill-opacity='0.055'%3E%3Cpath d='M0 0h6l8 21H0Z'/%3E%3Cpath d='M12 0h14v21h-6Z'/%3E%3C/svg%3E");
+
 .page {
   --unit-length: calc(min(100vw, #{$cap}px) / #{$design});
 
@@ -90,8 +96,8 @@ $dot-pitch: 16;
   pointer-events: none;
 
   background-image: radial-gradient(
-    rgba(19, 19, 19, 0.42) u(1.2),
-    transparent u(1.2)
+    rgba(19, 19, 19, 0.38) u(1),
+    transparent u(1)
   );
   background-size: u($dot-pitch) u($dot-pitch);
   background-position: center;
@@ -455,6 +461,7 @@ $heading-ink: #222222;
 }
 
 .card {
+  position: relative;
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -463,6 +470,7 @@ $heading-ink: #222222;
   width: 100%;
   min-width: 0;
   min-height: c(112);
+  overflow: hidden;
   padding: c(18) c(16) c(20);
   border: 1px solid t.$line-dark;
   border-radius: c(12);
@@ -475,6 +483,20 @@ $heading-ink: #222222;
     background-color 200ms,
     border-color 200ms,
     box-shadow 200ms;
+
+  /* 斜放的浅色自由语 logo 水印：从右下角探出，超出部分被卡片圆角裁掉 */
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    right: c(-18);
+    bottom: c(-28);
+    width: c(118);
+    height: c(95);
+    background: $card-logo-watermark center / contain no-repeat;
+    transform: rotate(-8deg);
+    pointer-events: none;
+  }
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
@@ -491,6 +513,8 @@ $heading-ink: #222222;
 }
 
 .text {
+  position: relative;
+  z-index: 1;
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -520,6 +544,8 @@ $heading-ink: #222222;
 }
 
 .arrow {
+  position: relative;
+  z-index: 1;
   flex: none;
   width: c(24);
   height: c(24);

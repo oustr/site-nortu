@@ -22,6 +22,13 @@ $section-gap: 30px;
 /* 页标题到第一个大类之间的空隙：比大类之间大一档，标题才立得住 */
 $heading-gap: 64px;
 
+/*
+ * 卡片背景水印：自由语 logo（26 × 21 两片斜切块），浅色低透明度，
+ * 斜放并裁切在卡片圆角内，压在文字与箭头下方（与移动版同款效果）；
+ * 悬停时略微放大一点（只放大水印，不改变卡片尺寸）。
+ */
+$card-logo-watermark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 21' fill='%23f7f5f0' fill-opacity='0.055'%3E%3Cpath d='M0 0h6l8 21H0Z'/%3E%3Cpath d='M12 0h14v21h-6Z'/%3E%3C/svg%3E");
+
 .page {
   position: relative;
   display: flex;
@@ -351,6 +358,7 @@ $heading-ink: #222222;
  * 深色底 + 浅色字，在浅灰纸面上压出对比。
  */
 .card {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -360,6 +368,7 @@ $heading-ink: #222222;
    * 这个值刚好容下「类别 + 标题 + 作者」三行，标题折两行（无类别）也放得下。
    */
   height: $card-height;
+  overflow: hidden;
   padding: 18px 16px 20px;
   border: 1px solid t.$line-dark;
   border-radius: 12px;
@@ -373,11 +382,31 @@ $heading-ink: #222222;
     border-color 200ms,
     box-shadow 200ms;
 
+  /* 斜放的浅色自由语 logo 水印：从右下角探出，超出部分被卡片圆角裁掉 */
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    right: -18px;
+    bottom: -28px;
+    width: 118px;
+    height: 95px;
+    background: $card-logo-watermark center / contain no-repeat;
+    transform: rotate(-8deg);
+    transform-origin: center;
+    transition: transform 240ms;
+    pointer-events: none;
+  }
+
   /* 悬停：底色压深一档、描边提亮、阴影略加深，卡片本身原地不动 */
   &:hover {
     background-color: t.$surface-dark-hover;
     border-color: t.$line-dark-strong;
     box-shadow: 0 4px 12px rgba(19, 19, 19, 0.14);
+
+    &::before {
+      transform: rotate(-8deg) scale(1.08);
+    }
 
     .arrow {
       color: t.$ink-dark-1;
@@ -387,6 +416,8 @@ $heading-ink: #222222;
 }
 
 .text {
+  position: relative;
+  z-index: 1;
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -424,6 +455,8 @@ $heading-ink: #222222;
 }
 
 .arrow {
+  position: relative;
+  z-index: 1;
   flex: none;
   color: t.$ink-dark-3;
   transition:
