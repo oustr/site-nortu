@@ -8,13 +8,9 @@ import {
 import ContactDialog from "../../components/ContactDialog/ContactDialog.tsx";
 import DotBackground from "../../components/DotBackground/DotBackground.tsx";
 import HoverFill from "../../components/HoverFill/HoverFill.tsx";
-import LinkDialog, {
-  type LinkDialogContent,
-} from "../../components/LinkDialog/LinkDialog.tsx";
 import LogoDialog from "../../components/LogoDialog/LogoDialog.tsx";
 import NortuLogo from "../../components/NortuLogo/NortuLogo.tsx";
 import styles from "./HomePage.module.scss";
-import textbookPdfUrl from "../../assets/downloads/自由语教材261120a.pdf?url";
 import nozuSansUrl from "../../assets/fonts/nozu-sans-nortu.woff2?url";
 
 interface ResourceLink {
@@ -24,7 +20,7 @@ interface ResourceLink {
   title: string;
   /** 卡片第三行：作者，渲染为「by xxx」 */
   author: string;
-  /** 直接跳转（或下载）的地址；站内页面与合并卡没有这一项 */
+  /** 直接跳转（或下载）的地址；站内页面没有这一项 */
   href?: string;
   /**
    * 站内路由：整张卡跳到本站另一个页面（如 `/grammar`）。
@@ -36,34 +32,7 @@ interface ResourceLink {
    * `download` 是存盘时用的文件名，卡片改用下载图标、不在新标签页打开。
    */
   download?: string;
-  /**
-   * 有值表示这是合并卡：卡片本身不跳转，点开弹窗，
-   * 弹窗里是这一类资源各自的跳转条 / 下载条。
-   */
-  dialog?: LinkDialogContent;
 }
-
-/** 「自由语教材」合并卡：在线教材 + PDF 文件 */
-const textbookDialog: LinkDialogContent = {
-  title: "自由语教材",
-  note: "在线查看，或下载 PDF 教材",
-  items: [
-    {
-      title: "自由语统合教程",
-      href: "https://nortu-tutorial.app.workbuddy.host/?sharecode=TJF5HBUTRG&shareId=ced02542112346ba9f608cf212de9a82",
-    },
-    {
-      title: "自由语教程（旧版）",
-      href: "https://nortu-textbook.app.workbuddy.host/?sharecode=5VGLARADJX&shareId=a385d2fd27f5434abb1e93906a597bfc",
-      /* 旧版 PDF 下载嵌在这一条里，不再单独占一行 */
-      extra: {
-        title: "PDF",
-        href: textbookPdfUrl,
-        download: "自由语教材261120a.pdf",
-      },
-    },
-  ],
-};
 
 interface ResourceSection {
   /** 大类标题里的 Nortu 语词，字号比中文大一档 */
@@ -93,9 +62,9 @@ const sections: ResourceSection[] = [
           to: "/grammar",
         },
         {
-          title: "自由语教材",
+          title: "自由语统合教程",
           author: "酱的不卷",
-          dialog: textbookDialog,
+          href: "https://nortu-tutorial.app.workbuddy.host/?sharecode=TJF5HBUTRG&shareId=ced02542112346ba9f608cf212de9a82",
         },
         {
           label: "WOFF2自由语字体",
@@ -183,13 +152,7 @@ const HomePage = () => {
   /** 标题左边的 logo 钮：点开看标记的比例图 */
   const [logoOpen, setLogoOpen] = useState(false);
   const closeLogo = useCallback(() => setLogoOpen(false), []);
-  /** 当前打开的合并卡弹窗，null 表示都没开 */
-  const [dialogContent, setDialogContent] = useState<LinkDialogContent | null>(
-    null
-  );
-  const closeDialog = useCallback(() => setDialogContent(null), []);
-
-  /** 单张卡片：合并卡渲染成按钮，其余是链接 / 下载 */
+  /** 单张卡片：站内路由、外部链接与下载 */
   const renderCard = (item: ResourceLink) => {
     const isDownload = Boolean(item.download);
     const cardBody = (
@@ -213,22 +176,6 @@ const HomePage = () => {
         <Link key={item.to} to={item.to} className={styles.card}>
           {cardBody}
         </Link>
-      );
-    }
-
-    /* 合并卡：本身不跳转，点开弹窗后逐条跳转 / 下载 */
-    const cardDialog = item.dialog;
-    if (cardDialog) {
-      return (
-        <button
-          key={item.title}
-          type="button"
-          className={`${styles.card} ${styles.cardButton}`}
-          onClick={() => setDialogContent(cardDialog)}
-          aria-haspopup="dialog"
-        >
-          {cardBody}
-        </button>
       );
     }
 
@@ -303,7 +250,6 @@ const HomePage = () => {
         </section>
       ))}
       <ContactDialog open={contactOpen} onClose={closeContact} />
-      <LinkDialog content={dialogContent} onClose={closeDialog} />
       <LogoDialog open={logoOpen} onClose={closeLogo} />
     </div>
   );

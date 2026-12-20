@@ -299,13 +299,13 @@ $heading-ink: #222222;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   /*
    * 高度固定：一行里卡再多、标题折几行都不改高度，同一行齐平，跨行也一致。
    * 这个值刚好容下「类别 + 标题 + 作者」三行，标题折两行（无类别）也放得下。
    */
   height: $card-height;
-  padding: 18px 18px 20px;
+  padding: 18px 16px 20px;
   border: 1px solid t.$line-dark;
   border-radius: 12px;
   background-color: t.$surface-dark;
@@ -329,17 +329,6 @@ $heading-ink: #222222;
       transform: translateX(2px);
     }
   }
-}
-
-/*
- * 合并卡是按钮而非链接：沿用卡片外观，
- * 只补上按钮默认不会带来的排版（字体、文本对齐、手型光标）。
- */
-.cardButton {
-  width: 100%;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
 }
 
 .text {
