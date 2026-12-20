@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { RiArrowRightLine, RiDownloadLine } from "@remixicon/react";
 import Dialog from "../Dialog/Dialog.tsx";
 import styles from "./LinkDialog.module.scss";
@@ -11,6 +12,11 @@ export interface LinkDialogItem {
    * `download` 是存盘时用的文件名，跳转条改用下载图标、不在新标签页打开。
    */
   download?: string;
+  /**
+   * 嵌在这一条里的附加下载按钮（如 PDF）：整条仍走 `href` 跳转，
+   * 附加按钮单独下载，不占单独一行。
+   */
+  extra?: LinkDialogItem;
 }
 
 /** 合并卡的弹窗内容 */
@@ -41,18 +47,16 @@ const LinkDialog = ({ content, onClose }: LinkDialogProps) => {
       onClose={onClose}
       title={content.title}
       subtitle={content.note}
-      maxWidth={520}
+      maxWidth={400}
     >
       <div
         className={`${styles.list} ${content.note ? styles.listWithNote : ""}`.trim()}
       >
         {content.items.map((item) => {
           const isDownload = Boolean(item.download);
-
-          return (
+          const mainLink = (
             <a
-              key={item.href}
-              className={styles.item}
+              className={item.extra ? styles.itemMain : styles.item}
               href={item.href}
               /* 下载条：就地存盘（文件名取 download 的值），不新开标签页 */
               download={item.download}
@@ -66,6 +70,26 @@ const LinkDialog = ({ content, onClose }: LinkDialogProps) => {
                 <RiArrowRightLine size={18} className={styles.itemIcon} />
               )}
             </a>
+          );
+
+          if (!item.extra) {
+            return <Fragment key={item.href}>{mainLink}</Fragment>;
+          }
+
+          const extra = item.extra;
+
+          return (
+            <div key={item.href} className={styles.itemGroup}>
+              {mainLink}
+              <a
+                className={styles.extraLink}
+                href={extra.href}
+                download={extra.download}
+              >
+                <span>{extra.title}</span>
+                <RiDownloadLine size={16} />
+              </a>
+            </div>
           );
         })}
       </div>

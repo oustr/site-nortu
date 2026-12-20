@@ -49,13 +49,18 @@ const textbookDialog: LinkDialogContent = {
   note: "在线查看，或下载 PDF 教材",
   items: [
     {
-      title: "在线教材",
-      href: "https://nortu-textbook.app.workbuddy.host/?sharecode=5VGLARADJX&shareId=a385d2fd27f5434abb1e93906a597bfc",
+      title: "自由语统合教程",
+      href: "https://nortu-tutorial.app.workbuddy.host/?sharecode=TJF5HBUTRG&shareId=ced02542112346ba9f608cf212de9a82",
     },
     {
-      title: "PDF文件",
-      href: textbookPdfUrl,
-      download: "自由语教材261120a.pdf",
+      title: "自由语教程（旧版）",
+      href: "https://nortu-textbook.app.workbuddy.host/?sharecode=5VGLARADJX&shareId=a385d2fd27f5434abb1e93906a597bfc",
+      /* 旧版 PDF 下载嵌在这一条里，不再单独占一行 */
+      extra: {
+        title: "PDF",
+        href: textbookPdfUrl,
+        download: "自由语教材261120a.pdf",
+      },
     },
   ],
 };

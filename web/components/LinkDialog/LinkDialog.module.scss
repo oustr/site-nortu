@@ -6,19 +6,12 @@
  * 外观与联系方式弹窗同一套壳。
  */
 
-/* 跳转条一行两条：条数多时更紧凑，同一行两条等高 */
+/* 跳转条单列排布：每条占满整行，文案尽量一行放下 */
 .list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin-top: 18px;
-}
-
-/* 窄屏一列放不下两条并排，退回单列 */
-@media (max-width: 480px) {
-  .list {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 /* 有说明时说明已经隔开了距离，列表不用再顶一层 */
@@ -27,16 +20,11 @@
 }
 
 /* 跳转条：浅灰底整条可点，悬停时压深一档、右侧图标右移两像素 */
-.item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 16px;
+.item,
+.itemGroup {
   border-radius: 12px;
   background-color: t.$paper;
   color: t.$ink-1;
-  text-decoration: none;
   transition: background-color 180ms;
 
   &:hover {
@@ -46,6 +34,74 @@
       color: t.$ink-1;
       transform: translateX(2px);
     }
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-3;
+    outline-offset: 2px;
+  }
+}
+
+/* 带附加下载钮的一条：外层只做底，主跳转占第一行，下载钮另起一行 */
+.itemGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.itemMain {
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 10px;
+  color: inherit;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-3;
+    outline-offset: -2px;
+    border-radius: 12px;
+  }
+}
+
+/* 嵌在条内的下载钮：白底小胶囊，hover 时整钮反成深色，反馈明显 */
+.extraLink {
+  flex: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 16px 12px;
+  padding: 7px 10px;
+  border: 1px solid t.$line-strong;
+  border-radius: 8px;
+  background-color: t.$surface;
+  color: t.$ink-2;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition:
+    background-color 160ms,
+    border-color 160ms,
+    color 160ms;
+
+  &:hover {
+    border-color: t.$ink-1;
+    background-color: t.$ink-1;
+    color: t.$surface;
   }
 
   &:focus-visible {
