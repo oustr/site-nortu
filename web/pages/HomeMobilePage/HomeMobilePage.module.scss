@@ -244,9 +244,9 @@ $dot-pitch: 16;
 
 /*
  * 标题这一组（logo + Nortu + 读音标注 + 自由语 + 联系方式）按桌面版比例等比缩放：
- * 桌面主字 96、移动主字 80，其余尺寸都乘 80 / 96，位置关系与桌面版保持一致。
+ * 桌面主字 96、移动主字 70，其余尺寸都乘 70 / 96，位置关系与桌面版保持一致。
  */
-$heading-main-size: 80;
+$heading-main-size: 70;
 $desktop-ratio: math.div($heading-main-size, 96);
 $heading-logo-gap: 12 * $desktop-ratio;
 $heading-logo-height: 0.75 * $heading-main-size;
@@ -256,17 +256,18 @@ $heading-ink: #222222;
 
 /*
  * 标题组与下方模块、黑卡在同一个滚动区域里，一起随内容滚走。
- * 上内距 44u 把整组略往上提，下内距 16u + 下外边距 8u 收紧块高，
+ * 上内距 40u 把整组略往上提，下内距 14u + 下外边距 8u 收紧块高，
  * 让标题组到首个模块标题条的间距只保留一档留白。
+ * 不设宽度：与桌面版一样由最宽的「logo + Nortu」撑开，
+ * 「自由语」的 align-self: flex-end 才能贴在 Nortu 右边缘而不是屏幕右边。
  */
 .heading {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;
   margin: 0 0 u(8);
-  padding: calc(env(safe-area-inset-top, 0px) + #{u(44)}) 0 u(16);
+  padding: calc(env(safe-area-inset-top, 0px) + #{u(40)}) 0 u(14);
   color: $heading-ink;
   font-weight: 700;
   line-height: u($heading-line-height);
@@ -295,7 +296,7 @@ $heading-ink: #222222;
   display: block;
   padding: 0;
   border: none;
-  border-radius: u(3);
+  border-radius: u(4 * $desktop-ratio);
   background: none;
   font-size: 0;
   line-height: 0;
@@ -312,7 +313,7 @@ $heading-ink: #222222;
 
   &:focus-visible {
     outline: u(2) solid t.$ink-3;
-    outline-offset: u(3);
+    outline-offset: u(4 * $desktop-ratio);
   }
 }
 

@@ -19,6 +19,38 @@ import styles from "./MobileContactDialog.module.scss";
 
 const COPIED_HOLD_MS = 1400;
 
+/**
+ * 复制文本：优先用 Clipboard API，失败（如手机局域网 HTTP 非安全上下文）时
+ * 退回隐藏 textarea + execCommand，保证复制后卡片能正常切到打勾状态。
+ */
+const copyText = async (value: string) => {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(value);
+      return true;
+    }
+  } catch {
+    /* 继续走下面的兜底 */
+  }
+
+  try {
+    const textarea = document.createElement("textarea");
+    textarea.value = value;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    textarea.style.pointerEvents = "none";
+    document.body.appendChild(textarea);
+    textarea.select();
+    textarea.setSelectionRange(0, value.length);
+    const ok = document.execCommand("copy");
+    document.body.removeChild(textarea);
+    return ok;
+  } catch {
+    return false;
+  }
+};
+
 interface MobileContactDialogProps {
   onClose: () => void;
 }
@@ -43,11 +75,8 @@ const MobileContactDialog = ({ onClose }: MobileContactDialogProps) => {
   }, []);
 
   const handleCopy = async (value: string, key: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      return;
-    }
+    const copied = await copyText(value);
+    if (!copied) return;
 
     setCopiedKey(key);
     window.clearTimeout(timerRef.current);
@@ -79,21 +108,21 @@ const MobileContactDialog = ({ onClose }: MobileContactDialogProps) => {
         onClick={() => handleCopy(card.value, key)}
         aria-label={`复制 ${card.label}：${card.value}`}
       >
-        <span className={styles.cardHead}>
+        <span className={styles.cardText}>
           <span className={styles.itemLabel}>{card.label}</span>
-          {renderCopyIcon(copied)}
+          {card.desc && <span className={styles.itemDesc}>{card.desc}</span>}
+          <span className={styles.itemValue}>
+            {card.prefix && card.value.startsWith(card.prefix) ? (
+              <>
+                <span className={styles.cardValuePrefix}>{card.prefix}</span>
+                {card.value.slice(card.prefix.length)}
+              </>
+            ) : (
+              card.value
+            )}
+          </span>
         </span>
-        {card.desc && <span className={styles.itemDesc}>{card.desc}</span>}
-        <span className={styles.itemValue}>
-          {card.prefix && card.value.startsWith(card.prefix) ? (
-            <>
-              <span className={styles.cardValuePrefix}>{card.prefix}</span>
-              {card.value.slice(card.prefix.length)}
-            </>
-          ) : (
-            card.value
-          )}
-        </span>
+        {renderCopyIcon(copied)}
       </button>
     );
   };
@@ -124,9 +153,7 @@ const MobileContactDialog = ({ onClose }: MobileContactDialogProps) => {
                       alt={`${group.name} ${group.value} 二维码`}
                       loading="lazy"
                     />
-                    {group.caption && (
-                      <span className={styles.qrCaption}>{group.caption}</span>
-                    )}
+                    <span className={styles.qrCaption}>长按可保存</span>
                   </span>
                   <span className={styles.groupInfo}>
                     <span className={styles.groupName}>
@@ -234,8 +261,6 @@ const MobileContactDialog = ({ onClose }: MobileContactDialogProps) => {
 
         <ScrollArea className={styles.bodyScroll}>
           <div className={styles.body}>
-          <p className={styles.lead}>点一下卡片，把里面的号复制走</p>
-
           <section className={styles.section}>
             <h3 className={styles.sectionTitle}>自由语及作者</h3>
             <p className={styles.note}>Nosto直接维护的目前只有这些~</p>
