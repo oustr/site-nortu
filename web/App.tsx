@@ -18,8 +18,11 @@ import styles from "./App.module.scss";
  */
 const TestPage = lazy(() => import("./pages/TestPage/TestPage.tsx"));
 const GrammarPage = lazy(() => import("./pages/GrammarPage/GrammarPage.tsx"));
-const VocabularyPage = lazy(
-  () => import("./pages/VocabularyPage/VocabularyPage.tsx")
+const VocabularyDesktopPage = lazy(
+  () => import("./pages/VocabularyDesktopPage/VocabularyDesktopPage.tsx")
+);
+const VocabularyMobilePage = lazy(
+  () => import("./pages/VocabularyMobilePage/VocabularyMobilePage.tsx")
 );
 
 /**
@@ -39,17 +42,20 @@ const NotFound = () => (
   </div>
 );
 
-/** 首页当前是否处于移动版：`/?view=mobile` */
-const useIsMobileHome = () => {
+/** 当前是否处于移动版：首页 `/?view=mobile`、词汇表 `/vocabulary?view=mobile` */
+const useIsMobileView = () => {
   const { pathname, search } = useLocation();
-  return (
-    pathname === "/" && new URLSearchParams(search).get("view") === "mobile"
-  );
+  const mobile = new URLSearchParams(search).get("view") === "mobile";
+  return {
+    isMobileHome: pathname === "/" && mobile,
+    isMobileVocabulary: pathname === "/vocabulary" && mobile,
+  };
 };
 
 /** 放在 BrowserRouter 里：滚动框与路由共用同一层，才能按当前路由切换内容层宽度 */
 const AppViewport = () => {
-  const isMobileHome = useIsMobileHome();
+  const { isMobileHome, isMobileVocabulary } = useIsMobileView();
+  const isMobileView = isMobileHome || isMobileVocabulary;
 
   return (
     /*
@@ -62,7 +68,7 @@ const AppViewport = () => {
           移动版首页自己就是一块手机屏，不能再被 1000px 下限撑出横条，故去掉该下限 */}
       <div
         className={`${styles.viewportContent} ${
-          isMobileHome ? styles.viewportContentMobile : ""
+          isMobileView ? styles.viewportContentMobile : ""
         }`.trim()}
       >
         {/* 懒加载子页面时先铺一块纸色底，避免白屏闪烁 */}
@@ -73,7 +79,16 @@ const AppViewport = () => {
               element={isMobileHome ? <HomeMobilePage /> : <HomeDesktopPage />}
             />
             <Route path="/grammar" element={<GrammarPage />} />
-            <Route path="/vocabulary" element={<VocabularyPage />} />
+            <Route
+              path="/vocabulary"
+              element={
+                isMobileVocabulary ? (
+                  <VocabularyMobilePage />
+                ) : (
+                  <VocabularyDesktopPage />
+                )
+              }
+            />
             <Route path="/test" element={<TestPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

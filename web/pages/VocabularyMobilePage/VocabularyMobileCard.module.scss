@@ -1,0 +1,110 @@
+@use "../../styles/tokens" as t;
+
+/*
+ * 移动端词条卡：与桌面版同一套字段与配色，长度全部走单位长度
+ * （--unit-length 由页面的 .page 提供）。
+ */
+@function u($n) {
+  @return calc(var(--unit-length) * #{$n});
+}
+
+.card {
+  box-sizing: border-box;
+  width: 100%;
+  padding: u(9) u(12) u(12);
+  border: 1px solid t.$line;
+  border-radius: u(10);
+  background: t.$surface;
+  box-shadow: 0 #{u(1)} #{u(2)} rgba(19, 19, 19, 0.03);
+}
+
+/* 首行：词形 + 词性小标签 + 右侧 #id */
+.wordHead {
+  display: flex;
+  align-items: baseline;
+  gap: u(8);
+}
+
+.wordForm {
+  min-width: 0;
+  margin: 0;
+  color: t.$ink-1;
+  font-size: u(20);
+  font-weight: 700;
+  line-height: u(22);
+  letter-spacing: 0.05em;
+  overflow-wrap: anywhere;
+}
+
+.wordType {
+  position: relative;
+  top: u(1);
+  flex: none;
+  align-self: center;
+  padding: 0 u(7);
+  border-radius: u(3);
+  background-color: t.$paper;
+  color: t.$ink-3;
+  font-size: u(10.5);
+  font-weight: 600;
+  line-height: u(16);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.wordId {
+  position: relative;
+  top: u(-2);
+  flex: none;
+  margin-left: auto;
+  color: t.$ink-5;
+  font-size: u(11);
+  line-height: u(16);
+  font-variant-numeric: tabular-nums;
+}
+
+.wordBody {
+  margin-top: u(2);
+  padding-left: u(16);
+}
+
+.wordPronunciation {
+  margin: 0;
+  color: t.$ink-4;
+  font-size: u(14);
+  line-height: u(18);
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.wordDefinition {
+  margin: 0;
+  color: t.$ink-2;
+  font-size: u(15);
+  line-height: u(20);
+  overflow-wrap: anywhere;
+}
+
+.wordEmpty {
+  color: t.$ink-4;
+  font-style: italic;
+}
+
+.wordDetail {
+  margin: u(4) 0 0 u(-4);
+  padding: u(4);
+  border-radius: u(4);
+  background-color: t.$paper;
+  color: t.$ink-3;
+  font-size: u(13.5);
+  line-height: u(19);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.mark {
+  padding: 0 u(1);
+  border-radius: u(2);
+  background-color: #e4e4e4;
+  color: inherit;
+}

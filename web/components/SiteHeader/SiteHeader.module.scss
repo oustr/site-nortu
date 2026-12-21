@@ -123,6 +123,46 @@ $header-bg: #333333;
 }
 
 /*
+ * 移动版切换入口（仅词汇表页）：与字符转换同一套描边胶囊语言，
+ * 位置在字符转换左边；切到 /vocabulary?view=mobile。
+ */
+.modeSwitch {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  color: t.$ink-dark-2;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 180ms,
+    color 180ms;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: t.$ink-dark-1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-dark-2;
+    outline-offset: 2px;
+  }
+}
+
+.modeSwitchIcon {
+  flex: none;
+  color: t.$ink-dark-3;
+}
+
+/*
  * 字符转换开关：一枚描边小胶囊，按钮上直接写「i → ı」。
  * 关着的时候只是一圈浅描边；打开（`aria-pressed`）后压一层浅白底、描边提亮一档，
  * 与导航项的悬停手感保持同一档深浅。高度与联系方式钮一致（34px）。

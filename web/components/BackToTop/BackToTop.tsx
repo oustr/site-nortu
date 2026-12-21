@@ -16,9 +16,11 @@ const SHOW_RATIO = 0.8;
 interface BackToTopProps {
   /** 页面里那个 ScrollArea 的 ref：滚动位置都读它内部的滚动元素 */
   scrollRef: RefObject<ScrollAreaRef | null>;
+  /** 移动版等场景下覆盖定位与尺寸（桌面默认固定在视口右下角） */
+  className?: string;
 }
 
-const BackToTop = ({ scrollRef }: BackToTopProps) => {
+const BackToTop = ({ scrollRef, className }: BackToTopProps) => {
   /** 是否已经滚过一屏：决定按钮出不出 */
   const [visible, setVisible] = useState(false);
 
@@ -50,7 +52,7 @@ const BackToTop = ({ scrollRef }: BackToTopProps) => {
       aria-label="回到顶部"
       tabIndex={visible ? 0 : -1}
       onClick={scrollToTop}
-      className={styles.toTop}
+      className={`${styles.toTop} ${className ?? ""}`.trim()}
       data-on={visible}
     >
       <RiContractLeftLine className={styles.iconUp} size={20} />

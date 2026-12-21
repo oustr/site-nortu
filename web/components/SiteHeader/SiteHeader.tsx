@@ -1,6 +1,10 @@
 import { useCallback, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { RiArrowRightLine, RiShareLine } from "@remixicon/react";
+import {
+  RiArrowLeftRightFill,
+  RiArrowRightLine,
+  RiShareLine,
+} from "@remixicon/react";
 import ContactDialog from "../ContactDialog/ContactDialog.tsx";
 import HoverFill from "../HoverFill/HoverFill.tsx";
 import LogoDialog from "../LogoDialog/LogoDialog.tsx";
@@ -35,6 +39,8 @@ const SiteHeader = () => {
   const navActiveIndex = NAV_ITEMS.findIndex((item) =>
     item.to === "/" ? pathname === "/" : pathname.startsWith(item.to)
   );
+  /** 当前只有词汇表有移动版，切换入口只在这一页显示 */
+  const hasMobileView = pathname.startsWith("/vocabulary");
 
   return (
     <>
@@ -77,8 +83,23 @@ const SiteHeader = () => {
           })}
         </HoverFill>
 
-        {/* 最右边：字符转换开关 + 联系方式入口 */}
+        {/* 最右边：移动版切换（仅词汇表）+ 字符转换开关 + 联系方式入口 */}
         <div className={styles.actions}>
+          {hasMobileView && (
+            <Link
+              to={{ pathname: "/vocabulary", search: "?view=mobile" }}
+              className={styles.modeSwitch}
+              aria-label="切换到移动版词汇表"
+            >
+              <RiArrowLeftRightFill
+                size={16}
+                className={styles.modeSwitchIcon}
+                aria-hidden="true"
+              />
+              <span>桌面版</span>
+            </Link>
+          )}
+
           {/*
            * 字符转换：按钮上直接写「ij → ıʒ」，一眼看出按下去会换什么。
            * 开关是全局的，存 localStorage，按一下裸 Tab 也能切；

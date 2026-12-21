@@ -61,7 +61,7 @@ import {
   pickRandomVocabularyRows,
 } from "./vocabulary.search.ts";
 import type { VocabularyScopeFlags } from "./vocabulary.search.ts";
-import styles from "./VocabularyPage.module.scss";
+import styles from "./VocabularyDesktopPage.module.scss";
 
 /** 一次渲染多少条：五千多条全进 DOM 没必要，滑到底再追加一批 */
 const PAGE_SIZE = 50;
@@ -84,7 +84,7 @@ const SCOPE_ITEMS: readonly {
   { flag: "searchInUsage", label: "注解" },
 ];
 
-const VocabularyPage = () => {
+const VocabularyDesktopPage = () => {
   /** 当前看哪一版词表：在版本弹窗里挑，挑到哪版读哪版，拉过的版本留在缓存里 */
   const [versionId, setVersionId] = useState<VocabularyVersionId>(
     DEFAULT_VOCABULARY_VERSION,
@@ -492,4 +492,4 @@ const VocabularyPage = () => {
   );
 };
 
-export default VocabularyPage;
+export default VocabularyDesktopPage;
