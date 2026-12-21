@@ -698,14 +698,14 @@ $header-ink-2: t.$ink-dark-2;
   right: u(12);
   bottom: u(12);
   z-index: 2;
-  width: u(38);
-  height: u(38);
-  border-radius: u(10);
+  width: u(48);
+  height: u(48);
+  border-radius: u(12);
   box-shadow: 0 u(2) u(8) rgba(19, 19, 19, 0.12);
 
   svg {
-    width: u(18);
-    height: u(18);
+    width: u(22);
+    height: u(22);
   }
 
   &:hover {
