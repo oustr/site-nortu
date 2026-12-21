@@ -13,10 +13,8 @@ import LogoDialog from "../../components/LogoDialog/LogoDialog.tsx";
 import NortuLogo from "../../components/NortuLogo/NortuLogo.tsx";
 import { homeSections } from "../../data/homeLinks.ts";
 import type { ResourceLink } from "../../data/homeLinks.ts";
+import { toggleViewMode } from "../../viewMode.ts";
 import styles from "./HomeDesktopPage.module.scss";
-
-/** 移动版地址：首页加一个查询参数，刷新 / 返回都能保持对应版本 */
-const HOME_MOBILE_SEARCH = "?view=mobile";
 
 const HomeDesktopPage = () => {
   const [contactOpen, setContactOpen] = useState(false);
@@ -71,16 +69,17 @@ const HomeDesktopPage = () => {
       {/* 点阵底：固定铺在视口上，内容按 z-index 压在它上面 */}
       <DotBackground />
       {/* 右上角：当前版本的切换入口，跟着页面一起滚；点击切到另一版 */}
-      <Link
-        to={{ pathname: "/", search: HOME_MOBILE_SEARCH }}
+      <button
+        type="button"
         className={styles.modeSwitch}
+        onClick={toggleViewMode}
       >
         <RiArrowLeftRightFill
           className={styles.modeSwitchIcon}
           aria-hidden="true"
         />
         <span>桌面版</span>
-      </Link>
+      </button>
       <h1 className={styles.heading}>
         {/* 读音标注：压在 Nortu 正上方，浅色、常规字重 */}
         <span className={styles.headingPhonetic}>/no ru ts/</span>

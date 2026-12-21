@@ -49,6 +49,7 @@ import {
   useVocabulary,
 } from "../../data/vocabulary.ts";
 import type { VocabularyVersionId } from "../../data/vocabulary.ts";
+import { toggleViewMode } from "../../viewMode.ts";
 import MobileContactDialog from "../HomeMobilePage/MobileContactDialog.tsx";
 import MobileLogoDialog from "../HomeMobilePage/MobileLogoDialog.tsx";
 import {
@@ -327,18 +328,21 @@ const VocabularyMobilePage = () => {
               role="menu"
               aria-label="页面菜单"
             >
-              <Link
-                to="/vocabulary"
+              <button
+                type="button"
                 role="menuitem"
                 className={styles.menuModeButton}
-                onClick={() => setMenuOpen(false)}
+                onClick={() => {
+                  toggleViewMode();
+                  setMenuOpen(false);
+                }}
               >
                 <RiArrowLeftRightFill
                   className={styles.menuIconSmall}
                   aria-hidden="true"
                 />
                 <span>移动版</span>
-              </Link>
+              </button>
 
               <button
                 type="button"

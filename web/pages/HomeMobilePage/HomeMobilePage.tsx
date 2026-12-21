@@ -10,6 +10,7 @@ import NortuLogo from "../../components/NortuLogo/NortuLogo.tsx";
 import ScrollArea from "../../components/ScrollArea/ScrollArea.tsx";
 import { homeSections } from "../../data/homeLinks.ts";
 import type { ResourceLink } from "../../data/homeLinks.ts";
+import { toggleViewMode } from "../../viewMode.ts";
 import MobileContactDialog from "./MobileContactDialog.tsx";
 import MobileLogoDialog from "./MobileLogoDialog.tsx";
 import styles from "./HomeMobilePage.module.scss";
@@ -75,13 +76,17 @@ const HomeMobilePage = () => {
           <main className={styles.content}>
             {/* 手机屏右上角：当前版本切换（和内容一起滚） */}
             <div className={styles.topActions}>
-              <Link to="/" className={styles.desktopSwitch}>
+              <button
+                type="button"
+                className={styles.desktopSwitch}
+                onClick={toggleViewMode}
+              >
                 <RiArrowLeftRightFill
                   className={styles.actionIcon}
                   aria-hidden="true"
                 />
                 <span>移动版</span>
-              </Link>
+              </button>
             </div>
 
             <h1 className={styles.heading}>

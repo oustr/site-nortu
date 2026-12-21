@@ -10,6 +10,7 @@ import { installNortuZogiHotkey } from "./components/NortuZogi/nortuZogi.ts";
 import ScrollArea from "./components/ScrollArea/ScrollArea.tsx";
 import HomeDesktopPage from "./pages/HomeDesktopPage/HomeDesktopPage.tsx";
 import HomeMobilePage from "./pages/HomeMobilePage/HomeMobilePage.tsx";
+import { setViewMode, useViewMode } from "./viewMode.ts";
 import styles from "./App.module.scss";
 
 /**
@@ -42,10 +43,24 @@ const NotFound = () => (
   </div>
 );
 
-/** 当前是否处于移动版：首页 `/?view=mobile`、词汇表 `/vocabulary?view=mobile` */
+/** 目前有移动版的路由：首页与词汇表 */
+const MOBILE_ROUTES = new Set(["/", "/vocabulary"]);
+
+/**
+ * 当前是否显示移动版：全局模式是移动端、且当前路由有移动版才算。
+ * 跳到没有移动版的页面（如语法页）时先用桌面版渲染，并把全局模式改成桌面版，
+ * 之后再去别的页面也沿用桌面版。
+ */
 const useIsMobileView = () => {
-  const { pathname, search } = useLocation();
-  const mobile = new URLSearchParams(search).get("view") === "mobile";
+  const { pathname } = useLocation();
+  const mode = useViewMode();
+  const hasMobile = MOBILE_ROUTES.has(pathname);
+  const mobile = mode === "mobile" && hasMobile;
+
+  useEffect(() => {
+    if (mode === "mobile" && !hasMobile) setViewMode("desktop");
+  }, [mode, hasMobile]);
+
   return {
     isMobileHome: pathname === "/" && mobile,
     isMobileVocabulary: pathname === "/vocabulary" && mobile,

@@ -10,6 +10,7 @@ import HoverFill from "../HoverFill/HoverFill.tsx";
 import LogoDialog from "../LogoDialog/LogoDialog.tsx";
 import NortuLogo from "../NortuLogo/NortuLogo.tsx";
 import { toggleNortuZogi, useNortuZogi } from "../NortuZogi/nortuZogi.ts";
+import { toggleViewMode } from "../../viewMode.ts";
 import styles from "./SiteHeader.module.scss";
 
 /**
@@ -86,9 +87,10 @@ const SiteHeader = () => {
         {/* 最右边：移动版切换（仅词汇表）+ 字符转换开关 + 联系方式入口 */}
         <div className={styles.actions}>
           {hasMobileView && (
-            <Link
-              to={{ pathname: "/vocabulary", search: "?view=mobile" }}
+            <button
+              type="button"
               className={styles.modeSwitch}
+              onClick={toggleViewMode}
               aria-label="切换到移动版词汇表"
             >
               <RiArrowLeftRightFill
@@ -97,7 +99,7 @@ const SiteHeader = () => {
                 aria-hidden="true"
               />
               <span>桌面版</span>
-            </Link>
+            </button>
           )}
 
           {/*

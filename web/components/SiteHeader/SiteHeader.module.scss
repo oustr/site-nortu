@@ -124,7 +124,7 @@ $header-bg: #333333;
 
 /*
  * 移动版切换入口（仅词汇表页）：与字符转换同一套描边胶囊语言，
- * 位置在字符转换左边；切到 /vocabulary?view=mobile。
+ * 位置在字符转换左边；点一下切换全局视图模式。
  */
 .modeSwitch {
   display: inline-flex;
@@ -142,6 +142,7 @@ $header-bg: #333333;
   letter-spacing: 0.04em;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
   transition:
     background-color 180ms,
     color 180ms;
