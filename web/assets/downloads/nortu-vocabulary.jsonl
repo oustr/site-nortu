@@ -90,7 +90,7 @@
 {"id":90,"entry":"nzu","type":"n","pronunciation":"en za","definition":"铬 Cr","detail":"最硬的元素\nnozu 硬","rendered":"nzu"}
 {"id":91,"entry":["uız-",2501],"type":"v","pronunciation":"aı z ~","definition":"下沉 下浮","detail":"","rendered":"uız-nıozr"}
 {"id":92,"entry":"usoxo","type":"o","pronunciation":"a so xo","definition":"综合的 各种都有的 comprehensive integrated","detail":"","rendered":"usoxo"}
-{"id":93,"entry":[4762,1547],"type":"n","pronunciation":"","definition":"xx镜","detail":"望远镜 胃镜等","rendered":"zor-ız"}
+{"id":93,"entry":"zorız","type":"n","pronunciation":"zo rı z","definition":"xx镜","detail":"望远镜 胃镜等","rendered":"zorız"}
 {"id":94,"entry":"nudıo","type":"n","pronunciation":"na dıo","definition":"辈分更高的人","detail":"","rendered":"nudıo"}
 {"id":95,"entry":"zrov","type":"v","pronunciation":"z ro vu","definition":"点火 ignite","detail":"","rendered":"zrov"}
 {"id":96,"entry":"Elınık","type":"n","pronunciation":"e rı nı cu","definition":"希腊语","detail":"","rendered":"Elınık"}
@@ -420,7 +420,7 @@
 {"id":420,"entry":"Q","type":"c","pronunciation":"cıu","definition":"~","detail":"","rendered":"Q"}
 {"id":421,"entry":"oıug","type":"n","pronunciation":"o yu ge","definition":"子弹 bullet","detail":"","rendered":"oıug"}
 {"id":422,"entry":["oc",577],"type":"n","pronunciation":"o ts aı","definition":"正负性","detail":"正的还是负的","rendered":"ocud"}
-{"id":423,"entry":[2793,1547],"type":"n","pronunciation":"","definition":"听筒","detail":"电话/耳机听的那部分","rendered":"ıor-ız"}
+{"id":423,"entry":"ıorız","type":"n","pronunciation":"yo rı z","definition":"听筒 耳机","detail":"本意是用来听的那个东西/部件\n可以指电话/耳机听的那部分，也可以指独立的耳机","rendered":"ıorız"}
 {"id":424,"entry":"ucguı","type":"o","pronunciation":"a ts gaı","definition":"眼神茫然的","detail":"","rendered":"ucguı"}
 {"id":425,"entry":"soxu","type":"n","pronunciation":"so xa","definition":"恐惧 畏惧 fear ks: phobia","detail":"","rendered":"soxu"}
 {"id":426,"entry":"vuz","type":"n","pronunciation":"va z","definition":"天 日 day","detail":"","rendered":"vuz"}
@@ -641,13 +641,13 @@
 {"id":641,"entry":"vıoux","type":"o","pronunciation":"vıu xu","definition":"有毒的","detail":"","rendered":"vıoux"}
 {"id":642,"entry":"zougız","type":"n","pronunciation":"zu gı z","definition":"料理 菜系 菜肴","detail":"","rendered":"zougız"}
 {"id":643,"entry":[2513,2280],"type":"v","pronunciation":"","definition":"预设 preset","detail":"","rendered":"ıun-ıuzr"}
-{"id":644,"entry":[3293,1547],"type":"n","pronunciation":"","definition":"转换器 适配器 converter adaptor","detail":"","rendered":"nınr-ız"}
+{"id":644,"entry":"nınrız","type":"n","pronunciation":"nın rı z","definition":"转换器 适配器 converter adaptor","detail":"","rendered":"nınrız"}
 {"id":645,"entry":"ont","type":"c","pronunciation":"ong te","definition":"万亿 兆","detail":"","rendered":"ont"}
 {"id":646,"entry":"ınxnr","type":"v","pronunciation":"ın xen ru","definition":"手指/脚趾按压得关节内凹那种","detail":"","rendered":"ınxnr"}
 {"id":647,"entry":"ıurzt","type":"n","pronunciation":"ya ru ze","definition":"斑马 zebra","detail":"","rendered":"ıurzt"}
 {"id":648,"entry":"suvug","type":"n","pronunciation":"sa va ge","definition":"刷子 brush","detail":"各种类型刷子都行 反正就是许多毛在一起刷","rendered":"suvug"}
 {"id":649,"entry":"novgı","type":"n","pronunciation":"no vu gı","definition":"蜡烛 candle","detail":"","rendered":"novgı"}
-{"id":650,"entry":"uoctu","type":"n","pronunciation":"wo cu ta","definition":"餐厅 餐馆 饭店 restaurant","detail":"","rendered":"uoctu"}
+{"id":650,"entry":["nu-",5340],"type":"n","pronunciation":"na ~","definition":"餐厅 餐馆 饭店 restaurant","detail":"","rendered":"nu-uoctu"}
 {"id":651,"entry":"ugız","type":"n","pronunciation":"a gı z","definition":"年龄 age","detail":"不一定是以年计算","rendered":"ugız"}
 {"id":652,"entry":["uo-",4054],"type":"o","pronunciation":"wo ~","definition":"正派的","detail":"","rendered":"uo-ıoc"}
 {"id":653,"entry":["uo-",2954],"type":"n","pronunciation":"wo ~","definition":"混乱 混沌","detail":"难以分清到底是A还是B 各种混杂在一期","rendered":"uo-vuzh"}
@@ -868,7 +868,7 @@
 {"id":868,"entry":"ıuzt","type":"o","pronunciation":"yu ze","definition":"完美 perfect","detail":"","rendered":"ıuzt"}
 {"id":869,"entry":"ougn","type":"n","pronunciation":"u gen","definition":"原因","detail":"","rendered":"ougn"}
 {"id":870,"entry":"soguıg","type":"n","pronunciation":"so gaı ge","definition":"骗局 假的事物 谎言","detail":"不一定是言论/话","rendered":"soguıg"}
-{"id":871,"entry":[3970,1547],"type":"n","pronunciation":"","definition":"餐具 tableware","detail":"","rendered":"nonr-ız"}
+{"id":871,"entry":"nonrıg","type":"n","pronunciation":"nong rı ge","definition":"餐具 tableware","detail":"","rendered":"nonrıg"}
 {"id":872,"entry":"ouzr","type":"v","pronunciation":"u z ru","definition":"背对 背朝 背向","detail":"","rendered":"ouzr"}
 {"id":873,"entry":"uznu","type":"n","pronunciation":"a z na","definition":"行动 action","detail":"","rendered":"uznu"}
 {"id":874,"entry":["uo-",3198],"type":"n","pronunciation":"wo ~","definition":"hand-over-heart salute","detail":"斜着手臂 手在心脏","rendered":"uo-vıngz"}
@@ -1058,7 +1058,6 @@
 {"id":1058,"entry":"nunzr","type":"o","pronunciation":"nang z ru","definition":"更糟糕的 worse","detail":"","rendered":"nunzr"}
 {"id":1059,"entry":"onzogo","type":"n","pronunciation":"ong zo go","definition":"电池 battery","detail":"","rendered":"onzogo"}
 {"id":1060,"entry":"Hındı","type":"n","pronunciation":"hın dı","definition":"印地语","detail":"","rendered":"Hındı"}
-{"id":1061,"entry":"xuru","type":"u","pronunciation":"xa ra","definition":"重复地","detail":"","rendered":"xuru"}
 {"id":1062,"entry":[4830,4398],"type":"n","pronunciation":"","definition":"solo 独唱 独奏","detail":"","rendered":"uno-sonu"}
 {"id":1063,"entry":"zovgn","type":"n","pronunciation":"zo vu gen","definition":"种族 race","detail":"","rendered":"zovgn"}
 {"id":1064,"entry":"enh","type":"c","pronunciation":"en","definition":"嗯","detail":"张开口的\n闭着嘴巴的是nch","rendered":"enh"}
@@ -1295,7 +1294,7 @@
 {"id":1295,"entry":"ıuzov","type":"n","pronunciation":"yu zo vu","definition":"喻体 比方","detail":"把A比作B，B就是ıuzov","rendered":"ıuzov"}
 {"id":1296,"entry":["uov-",3636],"type":"n","pronunciation":"wo vu ~","definition":"ks: 银杏叶","detail":"","rendered":"uov-zuv"}
 {"id":1297,"entry":"ıngvu","type":"o","pronunciation":"ın ge va","definition":"直接的 direct","detail":"","rendered":"ıngvu"}
-{"id":1298,"entry":[2563,1547],"type":"n","pronunciation":"","definition":"鼠标","detail":"","rendered":"norgı-ız"}
+{"id":1298,"entry":"norgın","type":"n","pronunciation":"no ru gın","definition":"鼠标","detail":"","rendered":"norgın"}
 {"id":1299,"entry":"xout","type":"n","pronunciation":"xu te","definition":"床 bed","detail":"","rendered":"xout"}
 {"id":1300,"entry":[1585,2900],"type":"n","pronunciation":"","definition":"既得利益者 the vested interest","detail":"","rendered":"ıurzıgdt"}
 {"id":1301,"entry":"oıngo","type":"n","pronunciation":"o ın go","definition":"苹果 apple","detail":"","rendered":"oıngo"}
@@ -1381,7 +1380,7 @@
 {"id":1382,"entry":[1600,3951],"type":"n","pronunciation":"","definition":"受害者 victim","detail":"","rendered":"vuzn nun"}
 {"id":1383,"entry":"ınv","type":"n","pronunciation":"ın vu","definition":"里面 内部","detail":"","rendered":"ınv"}
 {"id":1384,"entry":"ıuvgo","type":"n","pronunciation":"ya vu go","definition":"坐的地方 ks: 座位","detail":"","rendered":"ıuvgo"}
-{"id":1385,"entry":"-ızr","type":"v","pronunciation":"ı z ru","definition":"使用某种-ız的东西","detail":"nozg-ız 电话\nnozg-ızr 打电话","rendered":"-ızr"}
+{"id":1385,"entry":"-ızr","type":"v","pronunciation":"ı z ru","definition":"使用某种-ız的东西","detail":"","rendered":"-ızr"}
 {"id":1386,"entry":"vorz","type":"n","pronunciation":"vo ru z","definition":"买卖 交易 trade 做生意 贸易 ks: 经营","detail":"","rendered":"vorz"}
 {"id":1387,"entry":"nuızu","type":"n","pronunciation":"naı za","definition":"纸卡 贺卡 明信片","detail":"","rendered":"nuızu"}
 {"id":1388,"entry":"I","type":"c","pronunciation":"aı","definition":"~","detail":"","rendered":"I"}
@@ -1463,7 +1462,7 @@
 {"id":1464,"entry":"zunonr","type":"v","pronunciation":"za nen ru","definition":"排序 sort","detail":"","rendered":"zunonr"}
 {"id":1465,"entry":"unuzr","type":"v","pronunciation":"a na z ru","definition":"令人迷茫迷惘","detail":"","rendered":"unuzr"}
 {"id":1466,"entry":"ıuı","type":"n","pronunciation":"ya ı","definition":"钼 Mo","detail":"ıuı有一种对于熔点极高的感叹","rendered":"ıuı"}
-{"id":1467,"entry":[4060,1547],"type":"n","pronunciation":"","definition":"开关 switch","detail":"","rendered":"uıvr-ız"}
+{"id":1467,"entry":"uıvrız","type":"n","pronunciation":"aı vu rı z","definition":"开关 switch","detail":"","rendered":"uıvrız"}
 {"id":1468,"entry":"0vg","type":"n","pronunciation":"nu v ge","definition":"标量 scalar","detail":"侧重说有什么功能含义用标量\n侧重取值限制不要用这个","rendered":"0vg"}
 {"id":1469,"entry":"ıns","type":"n","pronunciation":"ın s","definition":"线","detail":"日常用的词 不是几何严谨的","rendered":"ıns"}
 {"id":1470,"entry":"noızu","type":"n","pronunciation":"noı za","definition":"营养 养分 nutrition nutrient","detail":"","rendered":"noızu"}
@@ -1599,7 +1598,7 @@
 {"id":1600,"entry":"vuzn","type":"n","pronunciation":"va zen","definition":"危害","detail":"","rendered":"vuzn"}
 {"id":1601,"entry":"vuıx","type":"n","pronunciation":"vaı xu","definition":"物理上的压/压力 pressure","detail":"","rendered":"vuıx"}
 {"id":1602,"entry":"ınvıo","type":"n","pronunciation":"ın vıo","definition":"匕首 dagger","detail":"","rendered":"ınvıo"}
-{"id":1603,"entry":"uho","type":"c","pronunciation":"a ho","definition":"噢噢好的 okk噢噢好的 okk","detail":"","rendered":"uho"}
+{"id":1603,"entry":"uho","type":"c","pronunciation":"a ho","definition":"噢噢好的 okk","detail":"","rendered":"uho"}
 {"id":1604,"entry":"uosor","type":"v","pronunciation":"wo so ru","definition":"往外涌出冒出","detail":"","rendered":"uosor"}
 {"id":1605,"entry":["ın-",5004],"type":"v","pronunciation":"ın ~","definition":"内耗 互耗 ks: 内卷","detail":"无论是个人心理内耗 还是过度竞争/形式主义之类的社会内耗","rendered":"ın-xosıur"}
 {"id":1606,"entry":"souz","type":"v","pronunciation":"su z","definition":"站立 站 站着","detail":"","rendered":"souz"}
@@ -2027,7 +2026,7 @@
 {"id":2028,"entry":"nunsı","type":"o","pronunciation":"nang sı","definition":"浓的 condensed","detail":"仍然是本物，比如浓牛奶，并不是勾芡之类的变浓\n液体 香气等","rendered":"nunsı"}
 {"id":2029,"entry":"Amerıca","type":"n","pronunciation":"a me ","definition":"美国 USA","detail":"","rendered":"Amerıca"}
 {"id":2030,"entry":"nıvzug","type":"n","pronunciation":"nı vu za ge","definition":"证据 proof","detail":"","rendered":"nıvzug"}
-{"id":2031,"entry":[4677,1547],"type":"n","pronunciation":"","definition":"厨具 cooker","detail":"","rendered":"zougır-ız"}
+{"id":2031,"entry":"zougıo","type":"n","pronunciation":"zu gı o","definition":"厨具 cooker","detail":"","rendered":"zougıo"}
 {"id":2032,"entry":"nung","type":"v","pronunciation":"nang ge","definition":"倾身","detail":"比如坐着往前倾身 倾身去听等等\n不一定分前后","rendered":"nung"}
 {"id":2033,"entry":"ozno","type":"n","pronunciation":"o z no","definition":"磁 magnetism","detail":"电磁一体，所以onzo电倒过来ozno磁\n具体的磁有好多种物理量的","rendered":"ozno"}
 {"id":2034,"entry":"uıns","type":"o","pronunciation":"aın s","definition":"serious ks: 正视 重视 在乎","detail":"形容sth/事物的 某件事情很严肃值得关注serious\n反义词是ıuvug 无关紧要的","rendered":"uıns"}
@@ -2131,7 +2130,7 @@
 {"id":2132,"entry":"uıxun","type":"n","pronunciation":"aı xang","definition":"直径 跨度 span","detail":"","rendered":"uıxun"}
 {"id":2133,"entry":[2021,2900],"type":"n","pronunciation":"","definition":"没有什么的人","detail":"xxx vodt","rendered":"vodt"}
 {"id":2134,"entry":"uıosh","type":"o","pronunciation":"a yo shı","definition":"胆小 timid 容易害怕","detail":"","rendered":"uıosh"}
-{"id":2135,"entry":[500,1547],"type":"n","pronunciation":"","definition":"空调 暖气机 冷气机","detail":"加湿、干燥……等功能都可以","rendered":"uıo-ız"}
+{"id":2135,"entry":"uıoız","type":"n","pronunciation":"a yo ı z","definition":"空调 暖气机 冷气机","detail":"加湿、干燥……等功能都可以","rendered":"uıoız"}
 {"id":2136,"entry":"ugsu","type":"o","pronunciation":"a ge sa","definition":"不广泛的 局部 小范围","detail":"vosu的反义词","rendered":"ugsu"}
 {"id":2137,"entry":"oux","type":"u","pronunciation":"u xu","definition":"也","detail":"","rendered":"oux"}
 {"id":2138,"entry":"oıuvt","type":"n","pronunciation":"o yu ve","definition":"花苞 蓓蕾 芽苞","detail":"包着一个球的那种","rendered":"oıuvt"}
@@ -2410,7 +2409,7 @@
 {"id":2411,"entry":"onv","type":"c","pronunciation":"en vu","definition":"来自 from 从","detail":"","rendered":"onv"}
 {"id":2412,"entry":"nocto","type":"n","pronunciation":"no cu to","definition":"炻器 高温陶 stoneware","detail":"","rendered":"nocto"}
 {"id":2413,"entry":"xoxor","type":"v","pronunciation":"xo xo ru","definition":"ferment 发酵","detail":"","rendered":"xoxor"}
-{"id":2414,"entry":[559,1547],"type":"n","pronunciation":"","definition":"电话机 telephone","detail":"","rendered":"nozg-ız"}
+{"id":2414,"entry":"nozgız","type":"n","pronunciation":"no z gı z","definition":"电话机 telephone","detail":"","rendered":"nozgız"}
 {"id":2415,"entry":"ıugı","type":"o","pronunciation":"yu gı","definition":"纯的 纯净的 pure","detail":"","rendered":"ıugı"}
 {"id":2416,"entry":"ugnu","type":"u","pronunciation":"a ge na","definition":"几乎 almost 差一点点 差点 就要但是没 就快但是没","detail":"","rendered":"ugnu"}
 {"id":2417,"entry":[2279,"-",4401],"type":"n","pronunciation":"","definition":"语素 morpheme","detail":"“最原子的词”，不可再拆分","rendered":"uzon-nuo"}
@@ -2503,7 +2502,7 @@
 {"id":2504,"entry":"xugz","type":"n","pronunciation":"xa ge z","definition":"ash 灰 灰烬","detail":"","rendered":"xugz"}
 {"id":2505,"entry":["nun-",3636],"type":"n","pronunciation":"nang ~","definition":"ks: 芭蕉叶","detail":"","rendered":"nun-zuv"}
 {"id":2506,"entry":"sunovr","type":"v","pronunciation":"sa no vu ru","definition":"录音","detail":"","rendered":"sunovr"}
-{"id":2507,"entry":"sıuxr","type":"v","pronunciation":"sha xu ru","definition":"冲淋","detail":"淋浴洗澡","rendered":"sıuxr"}
+{"id":2507,"entry":"sıuxr","type":"v","pronunciation":"sha xu ru","definition":"冲淋","detail":"淋浴洗澡\n液体像雨水一样，和直接泼水不一样","rendered":"sıuxr"}
 {"id":2508,"entry":"sut","type":"n","pronunciation":"sa te","definition":"谁","detail":"","rendered":"sut"}
 {"id":2509,"entry":[2592,4981],"type":"n","pronunciation":"","definition":"未成年 未成年人","detail":"","rendered":"nus uodo"}
 {"id":2510,"entry":"ogoro","type":"n","pronunciation":"o go ro","definition":"奶酪 cheese","detail":"","rendered":"ogoro"}
@@ -2537,7 +2536,7 @@
 {"id":2538,"entry":"ocnıv","type":"n","pronunciation":"o ts nı vu","definition":"瓢虫 ladybug","detail":"","rendered":"ocnıv"}
 {"id":2539,"entry":"soıxı","type":"o","pronunciation":"soı xı","definition":"dried 干化的 脱水的","detail":"比如有些食物这样处理后 里面可能仍然有一些水分 或者水煮 但风味不同","rendered":"soıxı"}
 {"id":2540,"entry":"ıunr","type":"v","pronunciation":"yun ru","definition":"给 give 给予 提供 provide","detail":"","rendered":"ıunr"}
-{"id":2541,"entry":[2997,1547],"type":"n","pronunciation":"","definition":"相机 照相机 camera","detail":"zorug 图片+视频","rendered":"zorugr-ız"}
+{"id":2541,"entry":"zorugro","type":"n","pronunciation":"zo ra ge ro","definition":"相机 照相机 camera","detail":"zorug 图片+视频","rendered":"zorugro"}
 {"id":2542,"entry":"nunor","type":"v","pronunciation":"na no ru","definition":"面部趴在什么上 埋头","detail":"","rendered":"nunor"}
 {"id":2543,"entry":"nugvro","type":"n","pronunciation":"na ge vu ro","definition":"南瓜 pumpkin","detail":"","rendered":"nugvro"}
 {"id":2544,"entry":"-udt","type":"n","pronunciation":"ı qen","definition":"-ur的nız","detail":"","rendered":"-udt"}
@@ -2545,7 +2544,7 @@
 {"id":2546,"entry":"voch","type":"u","pronunciation":"vo hı","definition":"有点 有些 稍微","detail":"","rendered":"voch"}
 {"id":2547,"entry":[347,452],"type":"n","pronunciation":"","definition":"地铁站/火车站","detail":"","rendered":"unvz uogu"}
 {"id":2548,"entry":"rus","type":"n","pronunciation":"ra s","definition":"镭 Ra","detail":"","rendered":"rus"}
-{"id":2549,"entry":[4066,1547],"type":"n","pronunciation":"","definition":"烤箱 oven","detail":"","rendered":"uzunr-ız"}
+{"id":2549,"entry":"uzunro","type":"n","pronunciation":"a zang ro","definition":"烤箱 oven","detail":"","rendered":"uzunro"}
 {"id":2550,"entry":"vozgn","type":"n","pronunciation":"vo z gen","definition":"步枪 rifle 突击步枪","detail":"前面用手横托着而不是竖握着的枪\n突击步枪那种 最常见的标准感的那种 比较长 比puzgn长","rendered":"vozgn"}
 {"id":2551,"entry":"ıosuo","type":"n","pronunciation":"yo sa o","definition":"过量事物","detail":"","rendered":"ıosuo"}
 {"id":2552,"entry":"uıgtz","type":"o","pronunciation":"aı gu z","definition":"锁住了 locked","detail":"","rendered":"uıgtz"}
@@ -2881,7 +2880,7 @@
 {"id":2882,"entry":"uorug","type":"n","pronunciation":"wo ra ge","definition":"地位 status","detail":"","rendered":"uorug"}
 {"id":2883,"entry":["urs",2900],"type":"n","pronunciation":"a ru s ~","definition":"前人 前辈 先辈 祖先 ancestor forebear","detail":"比较泛化的词\nursıo 之前的","rendered":"ursdt"}
 {"id":2884,"entry":"unusgro","type":"n","pronunciation":"a na s ge ro","definition":"规章 条令 regulation","detail":"","rendered":"unusgro"}
-{"id":2885,"entry":[2851,1547],"type":"n","pronunciation":"","definition":"外放扬声器 speaker","detail":"","rendered":"suno-ız"}
+{"id":2885,"entry":"sunoız","type":"n","pronunciation":"sa no ı z","definition":"外放扬声器 speaker","detail":"","rendered":"sunoız"}
 {"id":2886,"entry":[3506,3677],"type":"n","pronunciation":"","definition":"特种部队","detail":"","rendered":"voıg noxgn"}
 {"id":2887,"entry":"ungto","type":"n","pronunciation":"ang ge to","definition":"exception 例外","detail":"","rendered":"ungto"}
 {"id":2888,"entry":"vıunx","type":"o","pronunciation":"vı ang xu","definition":"汹涌的 翻涌的","detail":"身体或心理","rendered":"vıunx"}
@@ -3100,7 +3099,7 @@
 {"id":3101,"entry":"ousugr","type":"v","pronunciation":"u sa ge ru","definition":"聚会 gather","detail":"","rendered":"ousugr"}
 {"id":3102,"entry":[1493,2069],"type":"n","pronunciation":"","definition":"卷寿司 maki sushi","detail":"","rendered":"uout ouıo"}
 {"id":3103,"entry":["vu-",965],"type":"v","pronunciation":"va ~","definition":"遭遇 遭受 罹难","detail":"不好的事情","rendered":"vu-suvur"}
-{"id":3104,"entry":[2506,1547],"type":"n","pronunciation":"","definition":"录音机 recorder","detail":"","rendered":"sunovr-ız"}
+{"id":3104,"entry":"sunovro","type":"n","pronunciation":"sa no vu ro","definition":"录音机 recorder 录音器","detail":"","rendered":"sunovro"}
 {"id":3105,"entry":"nıgz","type":"n","pronunciation":"nı ge z","definition":"针 刺针","detail":"","rendered":"nıgz"}
 {"id":3106,"entry":"ıgn","type":"o","pronunciation":"ı gen","definition":"处于某种位置","detail":"","rendered":"ıgn"}
 {"id":3107,"entry":"ucug","type":"n","pronunciation":"a ca ge","definition":"喜好的事物 喜欢的东西 兴趣 爱好","detail":"","rendered":"ucug"}
@@ -3263,7 +3262,7 @@
 {"id":3265,"entry":"uogzo","type":"n","pronunciation":"wo ge zo","definition":"传统 传统做法 习惯做法","detail":"","rendered":"uogzo"}
 {"id":3266,"entry":["xu-",3892],"type":"n","pronunciation":"xa ~","definition":"椭圆 ellipse","detail":"数学中的椭圆 不是一般的扁的圆形\nxuıg ouro","rendered":"xu-ouro"}
 {"id":3267,"entry":"ouzu","type":"n","pronunciation":"u za","definition":"开始 最初 开头 开头部分","detail":"urzon ouzu 列车头","rendered":"ouzu"}
-{"id":3268,"entry":[2780,1547],"type":"n","pronunciation":"","definition":"计算器","detail":"普通的加减乘除那种calculator","rendered":"uznro-ız"}
+{"id":3268,"entry":"uznrog","type":"n","pronunciation":"a zen ro ge","definition":"计算器 calculator","detail":"普通的加减乘除那种calculator 包括算盘","rendered":"uznrog"}
 {"id":3269,"entry":["uz-",2140],"type":"v","pronunciation":"a z ~","definition":"攻击 进攻 攻打 attack","detail":"","rendered":"uz-ugı"}
 {"id":3270,"entry":[2630,1861],"type":"c","pronunciation":"","definition":"怎么样 你好吗 how are you","detail":"","rendered":"ouch et"}
 {"id":3271,"entry":"ıngonı","type":"o","pronunciation":"ın ge nı","definition":"秘密的 保密的 私密的 secret","detail":"","rendered":"ıngonı"}
@@ -3306,7 +3305,7 @@
 {"id":3308,"entry":"vurıo","type":"n","pronunciation":"va rıo","definition":"轴 axis","detail":"","rendered":"vurıo"}
 {"id":3309,"entry":"cuzgı","type":"o","pronunciation":"ha z gı","definition":"骄傲自满 傲慢","detail":"","rendered":"cuzgı"}
 {"id":3310,"entry":"ınnur","type":"v","pronunciation":"ın na ru","definition":"fill 填入 装入 放入","detail":"","rendered":"ınnur"}
-{"id":3311,"entry":[2515,1547],"type":"n","pronunciation":"","definition":"冷库 冰箱 冷藏室","detail":"","rendered":"ıngı-ız"}
+{"id":3311,"entry":"ıngıun","type":"n","pronunciation":"ın gı ang","definition":"冷库 冰箱 冷藏室","detail":"","rendered":"ıngıun"}
 {"id":3312,"entry":[2088,327],"type":"n","pronunciation":"","definition":"system program 系统程序","detail":"","rendered":"uıon ıugz"}
 {"id":3313,"entry":"ınto","type":"n","pronunciation":"ın to","definition":"单位 unit","detail":"表示值的类型\n哪怕是枚举值，也是有“单位”的，比如星期的枚举值，它背后的单位其实是“星期几”","rendered":"ınto"}
 {"id":3314,"entry":["xu-",2438],"type":"n","pronunciation":"xa ~","definition":"宿营点 野营地","detail":"","rendered":"xu-nozuv"}
@@ -3474,7 +3473,7 @@
 {"id":3476,"entry":[1739,564],"type":"n","pronunciation":"","definition":"墓志铭 epitaph","detail":"","rendered":"nunvo unx"}
 {"id":3477,"entry":"und","type":"n","pronunciation":"ang de","definition":"神 神明 神灵","detail":"","rendered":"und"}
 {"id":3478,"entry":[1575,4524],"type":"n","pronunciation":"","definition":"laundromat 洗衣店","detail":"","rendered":"uınu oızıru"}
-{"id":3479,"entry":"suxuz","type":"o","pronunciation":"sa xa z","definition":"被讨厌的","detail":"","rendered":"suxuz"}
+{"id":3479,"entry":"suxuz","type":"o","pronunciation":"sa xa z","definition":"被讨厌的","detail":"词源suxu","rendered":"suxuz"}
 {"id":3480,"entry":[5310,918],"type":"o","pronunciation":"","definition":"美化的 glorified romanticized","detail":"","rendered":"ıoztrz"}
 {"id":3481,"entry":["nu-",1642],"type":"n","pronunciation":"na ~","definition":"刚过中午的下午","detail":"一般这个时候太阳正烈","rendered":"nu-uovzt"}
 {"id":3482,"entry":"xouc","type":"n","pronunciation":"xu cu","definition":"哨子 whistle","detail":"","rendered":"xouc"}
@@ -3535,7 +3534,7 @@
 {"id":3537,"entry":"ıubug","type":"o","pronunciation":"ya ba ge","definition":"(自己)无语","detail":"","rendered":"ıubug"}
 {"id":3538,"entry":"N","type":"c","pronunciation":"en","definition":"~","detail":"","rendered":"N"}
 {"id":3539,"entry":["us-",1236],"type":"n","pronunciation":"a s ~","definition":"双肩背包 backpack","detail":"","rendered":"us-usg"}
-{"id":3540,"entry":[2433,1547],"type":"n","pronunciation":"","definition":"键盘 keyboard","detail":"不限形状 包括电脑键盘、钢琴键盘、电梯按键板、遥控器等","rendered":"uıg-ız"}
+{"id":3540,"entry":"uıgun","type":"n","pronunciation":"aı gang","definition":"键盘 keyboard","detail":"不限形状 包括电脑键盘、钢琴键盘、电梯按键板、遥控器等","rendered":"uıgun"}
 {"id":3541,"entry":[1082,2463],"type":"v","pronunciation":"","definition":"向前迈出一步","detail":"","rendered":"1 nuvgr"}
 {"id":3542,"entry":[1527,2900],"type":"n","pronunciation":"","definition":"家人 family member","detail":"","rendered":"unvodt"}
 {"id":3543,"entry":"uogın","type":"n","pronunciation":"wo gın","definition":"节点链 chain","detail":"思路 思考链 链式反应 都是这个","rendered":"uogın"}
@@ -4100,7 +4099,7 @@
 {"id":4102,"entry":"uotıx","type":"o","pronunciation":"wo tı xu","definition":"explicit overt stated 明面的","detail":"","rendered":"uotıx"}
 {"id":4103,"entry":[3012,4887],"type":"n","pronunciation":"","definition":"智力水平","detail":"","rendered":"ıgnoxzh"}
 {"id":4104,"entry":"pom","type":"n","pronunciation":"po mu","definition":"钷 Pm","detail":"","rendered":"pom"}
-{"id":4105,"entry":"sunr","type":"v","pronunciation":"sang ru","definition":"倒水 倾倒 pour","detail":"","rendered":"sunr"}
+{"id":4105,"entry":"sunr","type":"v","pronunciation":"sang ru","definition":"倒水 倾倒 pour","detail":"不一定是液体","rendered":"sunr"}
 {"id":4106,"entry":"vont","type":"n","pronunciation":"vong te","definition":"山","detail":"","rendered":"vont"}
 {"id":4107,"entry":"uovch","type":"n","pronunciation":"wo vu chı","definition":"桃子 peach","detail":"","rendered":"uovch"}
 {"id":4108,"entry":"zıuvo","type":"n","pronunciation":"zıu vo","definition":"树胶 gum","detail":"","rendered":"zıuvo"}
@@ -4392,7 +4391,7 @@
 {"id":4394,"entry":"urogu","type":"n","pronunciation":"a ro ga","definition":"生态","detail":"里面有很多活生生的互动、产出等 而不是死的","rendered":"urogu"}
 {"id":4395,"entry":[2231,1557],"type":"v","pronunciation":"","definition":"install 安装","detail":"","rendered":"onzhu-ur"}
 {"id":4396,"entry":"zunzr","type":"v","pronunciation":"zang z ru","definition":"关联 联系","detail":"X oı Y zunzr 把X和Y关联起来","rendered":"zunzr"}
-{"id":4397,"entry":[126,1547],"type":"n","pronunciation":"","definition":"测量器 meter ruler","detail":"","rendered":"ovgr-ız"}
+{"id":4397,"entry":"ovgro","type":"n","pronunciation":"o vu ge ro","definition":"测量器 meter ruler","detail":"","rendered":"ovgro"}
 {"id":4398,"entry":"sonu","type":"n","pronunciation":"so na","definition":"音乐 music","detail":"包括声乐+器乐","rendered":"sonu"}
 {"id":4399,"entry":[1588,389],"type":"v","pronunciation":"","definition":"转过头去","detail":"","rendered":"un-ruro"}
 {"id":4400,"entry":"zıxunr","type":"v","pronunciation":"zı xang ru","definition":"规训 discipline 管教","detail":"","rendered":"zıxunr"}
@@ -4405,7 +4404,7 @@
 {"id":4407,"entry":["vo-",1751],"type":"v","pronunciation":"vo ~","definition":"为谁/什么说话 advocate speak for","detail":"xxx vo-nur 为xxx说话","rendered":"vo-nur"}
 {"id":4408,"entry":["ou-",409],"type":"o","pronunciation":"u ~","definition":"性情温和 举止温和 mild","detail":"","rendered":"ou-oıx"}
 {"id":4409,"entry":"vıu","type":"u","pronunciation":"vı a","definition":"全部 完 尽","detail":"主要用于接动词","rendered":"vıu"}
-{"id":4410,"entry":"zoxug","type":"n","pronunciation":"zo xa ge","definition":"基础 基础","detail":"","rendered":"zoxug"}
+{"id":4410,"entry":"zoxug","type":"n","pronunciation":"zo xa ge","definition":"基础","detail":"","rendered":"zoxug"}
 {"id":4411,"entry":"uıvgız","type":"n","pronunciation":"aı vu gı z","definition":"刻板印象 stereotype","detail":"","rendered":"uıvgız"}
 {"id":4412,"entry":"undru","type":"n","pronunciation":"ang de ra","definition":"劳动 labor 体力劳动","detail":"","rendered":"undru"}
 {"id":4413,"entry":"zozug","type":"n","pronunciation":"zo za ge","definition":"盆地","detail":"","rendered":"zozug"}
@@ -4588,7 +4587,7 @@
 {"id":4590,"entry":"nı","type":"c","pronunciation":"nı","definition":"的","detail":"xxx nı，其中nı将整个xxx nı变成形容块","rendered":"nı"}
 {"id":4591,"entry":"uıv","type":"n","pronunciation":"aı vu","definition":"尖 尖端","detail":"豆荚尖 刀尖等等","rendered":"uıv"}
 {"id":4592,"entry":"so-","type":"c","pronunciation":"so","definition":"","detail":"soug 脚","rendered":"so-"}
-{"id":4593,"entry":["ou-",4956],"type":"n","pronunciation":"u ~","definition":"套餐 包 捆绑 package","detail":"soro n. 组合","rendered":"ou-soro"}
+{"id":4593,"entry":["ou-",4956],"type":"n","pronunciation":"u ~","definition":"套餐 包 捆绑 package","detail":"","rendered":"ou-soro"}
 {"id":4594,"entry":[1733,1861],"type":"c","pronunciation":"","definition":"加油 cheer up","detail":"","rendered":"uch et"}
 {"id":4595,"entry":"cuv","type":"v","pronunciation":"ha vu","definition":"口型不变地轻轻呵呼气","detail":"","rendered":"cuv"}
 {"id":4596,"entry":"ouıgı","type":"n","pronunciation":"wı gı","definition":"液滴 droplet","detail":"","rendered":"ouıgı"}
@@ -4940,14 +4939,14 @@
 {"id":4942,"entry":"uzı","type":"n","pronunciation":"a zı","definition":"网络 网路 web network Internet","detail":"","rendered":"uzı"}
 {"id":4943,"entry":"uo-","type":"c","pronunciation":"wo","definition":"","detail":"uox 手","rendered":"uo-"}
 {"id":4944,"entry":["nu-",1099],"type":"v","pronunciation":"na ~","definition":"receive 接收","detail":"","rendered":"nu-ıur"}
-{"id":4945,"entry":[834,1547],"type":"n","pronunciation":"","definition":"麦克风 microphone","detail":"","rendered":"sunov-ız"}
-{"id":4946,"entry":[4527,577,93],"type":"n","pronunciation":"","definition":"望远镜","detail":"","rendered":"ıouzud zor-ız"}
+{"id":4945,"entry":"sunovo","type":"n","pronunciation":"sa no vo","definition":"麦克风 microphone","detail":"","rendered":"sunovo"}
+{"id":4946,"entry":[4527,577,93],"type":"n","pronunciation":"","definition":"望远镜","detail":"","rendered":"ıouzud zorız"}
 {"id":4947,"entry":"ıushur","type":"v","pronunciation":"ya sha ru","definition":"挠痒痒","detail":"","rendered":"ıushur"}
 {"id":4948,"entry":"unrıg","type":"n","pronunciation":"ang rı ge","definition":"已经做了的事情 deed","detail":"要做的事则是uzg","rendered":"unrıg"}
 {"id":4949,"entry":"uıno","type":"n","pronunciation":"aı no","definition":"图论中的graph ks: 树状图","detail":"这是个很抽象的概念\n图论中的graph就是这个\n本质不是一种图像，而是关系结构","rendered":"uıno"}
 {"id":4950,"entry":[4569,2679],"type":"n","pronunciation":"","definition":"社区 邻里 neighborhood","detail":"","rendered":"nuıu unozu"}
 {"id":4951,"entry":[1,2746],"type":"n","pronunciation":"","definition":"人权 human right","detail":"","rendered":"nız ougon"}
-{"id":4952,"entry":[337,93],"type":"n","pronunciation":"","definition":"天文望远镜","detail":"","rendered":"uron zor-ız"}
+{"id":4952,"entry":[337,93],"type":"n","pronunciation":"","definition":"天文望远镜","detail":"","rendered":"uron zorız"}
 {"id":4953,"entry":"ouzıgr","type":"v","pronunciation":"u zı ge ru","definition":"令人痴迷 fascinate ks: 精彩的","detail":"","rendered":"ouzıgr"}
 {"id":4954,"entry":"ougoz","type":"n","pronunciation":"u go z","definition":"块茎 tuber","detail":"","rendered":"ougoz"}
 {"id":4955,"entry":"uzch","type":"o","pronunciation":"a z chı","definition":"对什么注意","detail":"","rendered":"uzch"}
@@ -5109,7 +5108,7 @@
 {"id":5111,"entry":[2963,4109],"type":"v","pronunciation":"","definition":"养殖动物/捕猎动物","detail":"","rendered":"unvoz unıgnr"}
 {"id":5112,"entry":"zucho","type":"o","pronunciation":"za ho","definition":"偶然的 非必然的 accidental","detail":"","rendered":"zucho"}
 {"id":5113,"entry":"unh","type":"n","pronunciation":"ang hı","definition":"breath 呼吸 气息","detail":"","rendered":"unh"}
-{"id":5114,"entry":[559,1385],"type":"v","pronunciation":"","definition":"打电话","detail":"","rendered":"nozg-ızr"}
+{"id":5114,"entry":"nozgızr","type":"v","pronunciation":"no z gı z ru","definition":"打电话","detail":"","rendered":"nozgızr"}
 {"id":5115,"entry":"sogoxo","type":"n","pronunciation":"","definition":"虹彩 彩虹 rainbow","detail":"包括但不限于天空的","rendered":"sogoxo"}
 {"id":5116,"entry":["zu-",1543],"type":"n","pronunciation":"za ~","definition":"棱锥形","detail":"zurn + vızn","rendered":"zu-vızn"}
 {"id":5117,"entry":[4373,496],"type":"n","pronunciation":"","definition":"书桌 工作台 课桌","detail":"","rendered":"uzg noxu"}
@@ -5292,7 +5291,7 @@
 {"id":5294,"entry":"ızıgo","type":"n","pronunciation":"ı zı go","definition":"蜘蛛 spider","detail":"","rendered":"ızıgo"}
 {"id":5295,"entry":"ıunozr","type":"v","pronunciation":"yu no z ru","definition":"预测 predict","detail":"","rendered":"ıunozr"}
 {"id":5296,"entry":"ugıu","type":"o","pronunciation":"a gıa","definition":"完蛋了的","detail":"","rendered":"ugıu"}
-{"id":5297,"entry":[3009,577,93],"type":"n","pronunciation":"","definition":"显微镜","detail":"","rendered":"usnud zor-ız"}
+{"id":5297,"entry":[3009,577,93],"type":"n","pronunciation":"","definition":"显微镜","detail":"","rendered":"usnud zorız"}
 {"id":5298,"entry":"ongue","type":"n","pronunciation":"ong gıu","definition":"语言","detail":"","rendered":"ongue"}
 {"id":5299,"entry":[1,2021],"type":"n","pronunciation":"","definition":"没有人 nobody no one","detail":"","rendered":"nız vo"}
 {"id":5300,"entry":"vucvr","type":"v","pronunciation":"va ts vu ru","definition":"tolerate 容忍 包容","detail":"","rendered":"vucvr"}
@@ -5333,3 +5332,17 @@
 {"id":5335,"entry":"Mexıco","type":"n","pronunciation":"me xı go","definition":"墨西哥 Mexico","detail":"这里取舍上选择了保留x字形","rendered":"Mexıco"}
 {"id":5336,"entry":"ıucuxo","type":"n","pronunciation":"ya ca xo","definition":"押韵 对偶 对称 对仗 rhyme","detail":"","rendered":"ıucuxo"}
 {"id":5337,"entry":[5223,5336],"type":"n","pronunciation":"","definition":"读音押韵","detail":"","rendered":"nozgu ıucuxo"}
+{"id":5338,"entry":"nonror","type":"v","pronunciation":"nong ro ru","definition":"提供食物 喂食 feed","detail":"","rendered":"nonror"}
+{"id":5339,"entry":"suxug","type":"n","pronunciation":"sa xa ge","definition":"讨厌的东西 令人讨厌的东西","detail":"","rendered":"suxug"}
+{"id":5340,"entry":"uoctu","type":"n","pronunciation":"wo cu ta","definition":"吃饭的地方","detail":"比较泛化的词 包括餐厅 包括dining room等 哪怕只是一个简单的就餐点","rendered":"uoctu"}
+{"id":5341,"entry":[3801,4175],"type":"n","pronunciation":"","definition":"living area 起居区 ks: 客厅","detail":"客厅里沙发茶几的区域 不包括吃饭的区域","rendered":"survo ougt"}
+{"id":5342,"entry":[504,4175],"type":"n","pronunciation":"","definition":"餐区 dining area","detail":"家里吃饭的地方","rendered":"uoct ougt"}
+{"id":5343,"entry":["uo-",4956],"type":"n","pronunciation":"wo ~","definition":"分组 小组 群组","detail":"","rendered":"uo-soro"}
+{"id":5344,"entry":[4233,4956],"type":"n","pronunciation":"","definition":"聊天群 群聊 群组","detail":"","rendered":"onur soro"}
+{"id":5345,"entry":["nu-",423],"type":"n","pronunciation":"na ~","definition":"头戴式耳机 headphone","detail":"","rendered":"nu-ıorız"}
+{"id":5346,"entry":["ou-",423],"type":"n","pronunciation":"u ~","definition":"无线耳机 有线耳机 助听器","detail":"非头戴式的 可能有线可能无线\n包括助听器","rendered":"ou-ıorız"}
+{"id":5347,"entry":"Natalı","type":"n","pronunciation":"na ta rı","definition":"圣诞节 Christmas","detail":"来源拉丁语 Natalis","rendered":"Natalı"}
+{"id":5348,"entry":"Oında","type":"n","pronunciation":"o ın da","definition":"春节","detail":"包括中国韩国越南的春节\n取自春节历史上最主流的称呼“元旦”，同时oın是“年”的意思","rendered":"Oında"}
+{"id":5349,"entry":"Uenshau","type":"n","pronunciation":"yu en sha u","definition":"元宵节","detail":"包括中国韩国越南的元宵节/上元节\n取自元宵节历史上最主流的称呼“元宵”","rendered":"Uenshau"}
+{"id":5350,"entry":"Kalend","type":"n","pronunciation":"ca ren de","definition":"元旦节 1.1","detail":"来源古罗马Kalendae Januariae","rendered":"Kalend"}
+{"id":5351,"entry":"zoxrn","type":"n","pronunciation":"zo xu ren","definition":"根据 凭据","detail":"强调是zoxr基于的","rendered":"zoxrn"}
