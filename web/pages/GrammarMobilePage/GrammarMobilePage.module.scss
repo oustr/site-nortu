@@ -213,7 +213,8 @@ $header-ink-2: t.$ink-dark-2;
   gap: u(10);
   width: 100%;
   min-height: 100%;
-  padding: u(10) u(12) u(28);
+  /* 底部留白与移动端词汇表最后一张卡片到页脚的距离（10 + 32 + 8）对齐 */
+  padding: u(10) u(12) u(50);
 }
 
 /* 正文卡：与词汇表移动端的卡片同一套描边 / 圆角 / 轻投影 */
@@ -329,11 +330,6 @@ $header-ink-2: t.$ink-dark-2;
   gap: u(11);
   /* 左内距 5 + 卡片内距 8 = 13，与标题行（5 + 8）的文字左缘对齐 */
   padding: u(11) u(8) u(16) u(5);
-}
-
-.sidebarTail {
-  flex: none;
-  width: 100%;
 }
 
 .group {

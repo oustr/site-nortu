@@ -34,7 +34,6 @@ const GrammarMobilePage = () => {
   const paperRef = useRef<ScrollAreaRef | null>(null);
   const sidebarRef = useRef<ScrollAreaRef | null>(null);
   const activeCardRef = useRef<HTMLButtonElement | null>(null);
-  const sidebarTailRef = useRef<HTMLDivElement | null>(null);
   const sidebarId = useId();
 
   /** 词表与页面一起预热：拉到之后各枚语块自己换字 */
@@ -49,11 +48,7 @@ const GrammarMobilePage = () => {
     const frame = window.requestAnimationFrame(() => {
       const viewport = sidebarRef.current?.scrollElement();
       const card = activeCardRef.current;
-      const tail = sidebarTailRef.current;
-      if (!viewport || !card || !tail) return;
-
-      /* 先清掉上次留的余量；当前篇目靠后的情况下，临时补一段底部空白让目标位置滚得到 */
-      tail.style.height = "0px";
+      if (!viewport || !card) return;
 
       const viewportRect = viewport.getBoundingClientRect();
       const cardRect = card.getBoundingClientRect();
@@ -62,16 +57,12 @@ const GrammarMobilePage = () => {
         0,
         cardOffset - viewport.clientHeight / 3 + cardRect.height / 2,
       );
+      /* 能停在 1/3 就停在 1/3；靠后篇目滚不到时按实际最大滚动位置停下，不额外补空白 */
       const maxScroll = Math.max(
         0,
         viewport.scrollHeight - viewport.clientHeight,
       );
-
-      if (target > maxScroll) {
-        tail.style.height = `${target - maxScroll}px`;
-      }
-
-      viewport.scrollTop = target;
+      viewport.scrollTop = Math.min(target, maxScroll);
     });
 
     return () => window.cancelAnimationFrame(frame);
@@ -206,13 +197,6 @@ const GrammarMobilePage = () => {
                       </div>
                     ))}
                   </HoverFill>
-
-                  {/* 底部留白：由打开篇目列时的滚动逻辑按需撑开，让靠后的当前篇目也能停在约 1/3 处 */}
-                  <div
-                    ref={sidebarTailRef}
-                    className={styles.sidebarTail}
-                    aria-hidden="true"
-                  />
                 </ScrollArea>
               </aside>
             </>
