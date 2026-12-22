@@ -1,0 +1,431 @@
+@use "../../styles/tokens" as t;
+
+/*
+ * 移动端语法页：整页是一块居中的手机屏（宽屏 480 封顶，两侧露出页面底），
+ * 页内所有长度走单位长度 --unit-length（1 单位 = 手机屏宽的 1/390）。
+ * 顶栏与移动端词汇表对齐：品牌 + 导航 + 菜单；下面只留一行当前篇名，
+ * 点开从左边滑出深色篇目列（同桌面左栏）。没有底栏。
+ */
+
+$design: 390;
+$cap: 480;
+
+@function u($n) {
+  @return calc(var(--unit-length) * #{$n});
+}
+
+$board-bg: #3b3b3b;
+$header-ink-1: t.$ink-dark-1;
+$header-ink-2: t.$ink-dark-2;
+
+.page {
+  --unit-length: calc(min(100vw, #{$cap}px) / #{$design});
+
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #ececec;
+  color: t.$ink-1;
+  -webkit-tap-highlight-color: transparent;
+
+  /* 滚动条尺寸按单位长度缩放（列表、篇目列、关系图与弹窗共用） */
+  :global(.os-scrollbar) {
+    --os-size: u(20);
+    --os-padding-perpendicular: u(4);
+    --os-padding-axis: u(3);
+    --os-handle-border-radius: u(3);
+    --os-track-border-radius: u(3);
+    --os-handle-min-size: u(40);
+
+    &:hover {
+      --os-padding-perpendicular: u(3);
+    }
+  }
+}
+
+.shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: calc(var(--unit-length) * #{$design});
+  height: 100%;
+  overflow: hidden;
+  background: t.$paper;
+}
+
+@media (min-width: #{$cap}px) {
+  .shell {
+    box-shadow:
+      0 0 0 1px t.$line-strong,
+      0 u(24) u(80) rgba(19, 19, 19, 0.12);
+  }
+}
+
+/* 标题行：顶栏下面唯一一行，整行可点，点开左侧篇目列；与页头按钮一样平时不画底 */
+.titleRow {
+  /* 左内距 + 按钮内距 = logo 左缘（12 + (30 - 28) / 2 = 13），文字起笔与 logo 对齐 */
+  padding: u(4) u(12) u(8) u(5);
+  background: $board-bg;
+}
+
+.titleButton {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: u(8);
+  max-width: 100%;
+  height: u(34);
+  padding: 0 u(8);
+  border: 0;
+  border-radius: u(8);
+  background: transparent;
+  color: $header-ink-1;
+  font-family: inherit;
+  font-size: u(15);
+  line-height: u(21);
+  letter-spacing: 0.03em;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 160ms,
+    color 160ms;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+
+      .titleIcon {
+        color: $header-ink-1;
+      }
+    }
+  }
+
+  &:active {
+    background-color: rgba(255, 255, 255, 0.07);
+  }
+
+  &:focus-visible {
+    outline: u(2) solid $header-ink-2;
+    outline-offset: u(2);
+  }
+}
+
+/* 单行文字：分组名 / 篇名，两段字号与篇名一致，过长时篇名省略 */
+.titleText {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  align-items: baseline;
+  gap: u(5);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.titleGroup {
+  flex: none;
+  color: t.$ink-dark-3;
+  font-size: u(15);
+  line-height: u(21);
+  letter-spacing: 0.03em;
+}
+
+.titleCrumbSep {
+  flex: none;
+  color: rgba(255, 255, 255, 0.32);
+  font-size: u(15);
+  line-height: u(21);
+}
+
+.titleDoc {
+  min-width: 0;
+  overflow: hidden;
+  color: $header-ink-1;
+  font-size: u(17);
+  line-height: u(23);
+  /* 与桌面端篇标题同一招：轻描边提一点粗，不靠合成加粗把字压虚 */
+  -webkit-text-stroke: 0.3px currentColor;
+  text-overflow: ellipsis;
+}
+
+/* 与移动端词汇表版本切换条的图标同一枚（左右切换的双箭头） */
+.titleIcon {
+  flex: none;
+  width: u(15);
+  height: u(15);
+  color: t.$ink-dark-3;
+  transition: color 160ms;
+}
+
+/* ── 正文区 ────────────────────────────────────────────────────────────── */
+
+.stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.paper {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  background-color: t.$paper;
+  background-image: radial-gradient(rgba(19, 19, 19, 0.09) 1px, transparent 1px);
+  background-size: u(9) u(9);
+}
+
+.stage .paperShadow {
+  height: u(14);
+}
+
+.stage .backToTop {
+  position: absolute;
+  right: u(12);
+  bottom: u(12);
+  z-index: 2;
+  width: u(48);
+  height: u(48);
+  border-radius: u(12);
+  box-shadow: 0 u(2) u(8) rgba(19, 19, 19, 0.12);
+
+  svg {
+    width: u(22);
+    height: u(22);
+  }
+
+  &:hover {
+    border-color: t.$ink-5;
+    color: t.$ink-1;
+  }
+
+  &:active {
+    background-color: t.$paper;
+  }
+}
+
+.paperTrack {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: u(10);
+  width: 100%;
+  min-height: 100%;
+  padding: u(10) u(12) u(28);
+}
+
+/* 正文卡：与词汇表移动端的卡片同一套描边 / 圆角 / 轻投影 */
+.paperCard {
+  box-sizing: border-box;
+  width: 100%;
+  padding: u(14);
+  border: 1px solid t.$line;
+  border-radius: u(12);
+  background-color: t.$surface;
+  box-shadow: 0 #{u(1)} #{u(2)} rgba(19, 19, 19, 0.03);
+}
+
+/* ── 空态 ──────────────────────────────────────────────────────────────── */
+
+.empty {
+  display: flex;
+  box-sizing: border-box;
+  min-height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: u(10);
+  padding: u(40) u(16);
+  text-align: center;
+}
+
+.emptyTitle {
+  margin: 0;
+  color: t.$ink-2;
+  font-size: u(18);
+  line-height: u(28);
+}
+
+.emptyNote {
+  max-width: u(300);
+  margin: 0;
+  color: t.$ink-3;
+  font-size: u(13.5);
+  line-height: u(24);
+}
+
+.emptyFile {
+  margin: u(4) 0 0;
+  color: t.$ink-4;
+  font-size: u(12.5);
+  line-height: u(20);
+  letter-spacing: 0.04em;
+}
+
+.code {
+  margin: 0 u(4);
+  padding: u(1) u(6);
+  border: 1px solid t.$line-strong;
+  border-radius: u(6);
+  background-color: t.$paper;
+  color: t.$ink-2;
+  font-size: 0.92em;
+}
+
+/* ── 左侧篇目列（深色抽屉，同桌面左栏） ───────────────────────────────── */
+
+.scrim {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: rgba(19, 19, 19, 0.42);
+  -webkit-backdrop-filter: blur(u(2));
+  backdrop-filter: blur(u(2));
+  cursor: pointer;
+  animation: scrimIn 160ms ease-out;
+}
+
+.sidebar {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  /* 比按字号等比缩放的 188 略宽一点，留一点呼吸空间 */
+  width: u(200);
+  max-width: 82%;
+  overflow: hidden;
+  background-color: $board-bg;
+  color: $header-ink-1;
+  box-shadow:
+    u(10) 0 u(30) rgba(19, 19, 19, 0.24),
+    /* 顶部内阴影：和下方标题行同色底叠在一起时勾出侧栏上沿（同滚动区顶部阴影的做法） */
+    inset 0 u(10) u(12) u(-4) rgba(0, 0, 0, 0.18);
+  animation: sidebarIn 220ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+/* 篇目滚动区：吃满剩下的高度，再多也只在这里滚 */
+.sidebarScroll {
+  flex: 1;
+  min-height: 0;
+  overscroll-behavior: contain;
+
+  /* 深底上站里那条墨色手柄几乎看不见，换一份浅色的 */
+  :global(div.os-scrollbar) {
+    --os-handle-bg: rgba(245, 245, 245, 0.62);
+    --os-handle-bg-hover: rgba(245, 245, 245, 0.74);
+    --os-handle-bg-active: rgba(245, 245, 245, 0.82);
+  }
+}
+
+/* 卡片列：内边距写在这里，宿主被 ScrollArea 接管后 flex / gap 传不下来 */
+.sidebarList {
+  display: flex;
+  flex-direction: column;
+  gap: u(11);
+  /* 左内距 5 + 卡片内距 8 = 13，与标题行（5 + 8）的文字左缘对齐 */
+  padding: u(11) u(8) u(16) u(5);
+}
+
+.sidebarTail {
+  flex: none;
+  width: 100%;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* 分组标题：只当路标，不带悬停 / 选中底 */
+.groupTitle {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: u(3) u(8);
+  color: t.$ink-dark-3;
+  font-size: u(11.5);
+  font-weight: 400;
+  line-height: u(18);
+  letter-spacing: 0.08em;
+}
+
+/* 篇目卡：自身不画底色（悬停 / 选中底由 HoverFill 画），只留字色 */
+.card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: u(10);
+  width: 100%;
+  /* 行高 + 上下内距 = 28，篇目字 14：行距 / 字号 = 2，与桌面（30 / 15）一致 */
+  padding: u(4) u(8);
+  border: none;
+  border-radius: u(8);
+  background-color: transparent;
+  color: $header-ink-2;
+  font-family: inherit;
+  font-size: u(14);
+  line-height: u(20);
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  transition: color 180ms;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: $header-ink-1;
+    }
+  }
+
+  &:focus-visible {
+    outline: u(2) solid $header-ink-2;
+    outline-offset: u(2);
+  }
+}
+
+.cardActive {
+  color: $header-ink-1;
+}
+
+.cardTitle {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@keyframes scrimIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sidebarIn {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrim,
+  .sidebar {
+    animation: none;
+  }
+
+  .titleIcon {
+    transition: none;
+  }
+}

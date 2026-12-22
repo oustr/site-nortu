@@ -20,24 +20,19 @@ import {
   useState,
 } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
-import { Link } from "react-router-dom";
 import {
   RiArrowLeftRightFill,
-  RiArrowRightLine,
   RiCloseLine,
   RiDownloadLine,
   RiLoader2Line,
-  RiMenuLine,
-  RiShareLine,
   RiSkipLeftFill,
   RiSkipRightFill,
 } from "@remixicon/react";
 import BackToTop from "../../components/BackToTop/BackToTop.tsx";
-import NortuLogo from "../../components/NortuLogo/NortuLogo.tsx";
+import MobileHeader from "../../components/MobileHeader/MobileHeader.tsx";
 import {
   createNortuZogiKeyDown,
   toNortuZogi,
-  toggleNortuZogi,
   useNortuZogi,
 } from "../../components/NortuZogi/nortuZogi.ts";
 import ScrollArea from "../../components/ScrollArea/ScrollArea.tsx";
@@ -50,9 +45,6 @@ import {
   useVocabulary,
 } from "../../data/vocabulary.ts";
 import type { VocabularyVersionId } from "../../data/vocabulary.ts";
-import { toggleViewMode } from "../../viewMode.ts";
-import MobileContactDialog from "../HomeMobilePage/MobileContactDialog.tsx";
-import MobileLogoDialog from "../HomeMobilePage/MobileLogoDialog.tsx";
 import {
   buildVocabularyRows,
   DEFAULT_SCOPE_FLAGS,
@@ -81,12 +73,6 @@ const SCOPE_ITEMS: readonly {
   { flag: "searchInUsage", label: "注解" },
 ];
 
-const NAV_ITEMS = [
-  { label: "首页", to: "/" },
-  { label: "词汇表", to: "/vocabulary" },
-  { label: "语法", to: "/grammar" },
-];
-
 const VocabularyMobilePage = () => {
   const [versionId, setVersionId] = useState<VocabularyVersionId>(
     DEFAULT_VOCABULARY_VERSION,
@@ -96,9 +82,6 @@ const VocabularyMobilePage = () => {
 
   const [versionDialogOpen, setVersionDialogOpen] = useState(false);
   const [symbolDialogOpen, setSymbolDialogOpen] = useState(false);
-  const [contactOpen, setContactOpen] = useState(false);
-  const [logoOpen, setLogoOpen] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
 
   const nortuZogi = useNortuZogi();
 
@@ -111,8 +94,6 @@ const VocabularyMobilePage = () => {
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const listRef = useRef<ScrollAreaRef | null>(null);
-  const menuRef = useRef<HTMLDivElement | null>(null);
-  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   /* 输入法组字期间先不替换，等组字结束再统一转，避免打断拼音 */
   const composingRef = useRef(false);
   /* 受控值改写后 React 会把光标重置到末尾，这里记住改写前的位置再放回去 */
@@ -132,25 +113,6 @@ const VocabularyMobilePage = () => {
   useEffect(() => {
     void loadVocabulary(versionId);
   }, [versionId]);
-
-  /* 点菜单外任意位置收起下拉浮窗（不挡页面滚动，也不做整层蒙板） */
-  useEffect(() => {
-    if (!menuOpen) return;
-
-    const onPointerDown = (event: PointerEvent) => {
-      const target = event.target as Node;
-      if (
-        menuRef.current?.contains(target) ||
-        menuButtonRef.current?.contains(target)
-      ) {
-        return;
-      }
-      setMenuOpen(false);
-    };
-
-    document.addEventListener("pointerdown", onPointerDown);
-    return () => document.removeEventListener("pointerdown", onPointerDown);
-  }, [menuOpen]);
 
   const rows = useMemo(() => buildVocabularyRows(vocabulary), [vocabulary]);
   const needle = normalizeVocabularyText(query.trim());
@@ -252,9 +214,6 @@ const VocabularyMobilePage = () => {
     setVersionDialogOpen(false);
   }, []);
 
-  const closeContact = useCallback(() => setContactOpen(false), []);
-  const closeLogo = useCallback(() => setLogoOpen(false), []);
-
   const convertKeyDown = useMemo(
     () => createNortuZogiKeyDown(nortuZogi),
     [nortuZogi],
@@ -278,105 +237,7 @@ const VocabularyMobilePage = () => {
   return (
     <div className={styles.page}>
       <div className={styles.shell}>
-        <header className={styles.header}>
-          {/* 第一行：品牌 logo + 站内导航 + 菜单按钮 */}
-          <div className={styles.bar}>
-            <button
-              type="button"
-              className={styles.brand}
-              onClick={() => setLogoOpen(true)}
-              aria-label="查看自由语 logo"
-            >
-              <NortuLogo className={styles.brandLogo} />
-            </button>
-
-            <nav className={styles.nav} aria-label="站内导航">
-              {NAV_ITEMS.map((item) => {
-                const active = item.to === "/vocabulary";
-                return (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    className={`${styles.navLink} ${
-                      active ? styles.navLinkActive : ""
-                    }`}
-                    aria-current={active ? "page" : undefined}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            <button
-              ref={menuButtonRef}
-              type="button"
-              className={styles.menuButton}
-              onClick={() => setMenuOpen((open) => !open)}
-              aria-label={menuOpen ? "关闭菜单" : "打开菜单"}
-              aria-expanded={menuOpen}
-              aria-haspopup="menu"
-            >
-              <RiMenuLine className={styles.menuIcon} />
-            </button>
-          </div>
-
-          {/* 下拉浮窗：与桌面页头同一行——移动版 / 字符转换 / 联系方式 */}
-          {menuOpen && (
-            <div
-              ref={menuRef}
-              className={styles.menu}
-              role="menu"
-              aria-label="页面菜单"
-            >
-              <button
-                type="button"
-                role="menuitem"
-                className={styles.menuModeButton}
-                onClick={() => {
-                  toggleViewMode();
-                  setMenuOpen(false);
-                }}
-              >
-                <RiArrowLeftRightFill
-                  className={styles.menuIconSmall}
-                  aria-hidden="true"
-                />
-                <span>移动版</span>
-              </button>
-
-              <button
-                type="button"
-                role="menuitemcheckbox"
-                aria-checked={nortuZogi}
-                aria-pressed={nortuZogi}
-                aria-label="字符转换：ij 转为 ıʒ（影响词汇表搜索），也可按 Tab 切换"
-                className={styles.menuConvertButton}
-                onClick={toggleNortuZogi}
-              >
-                <span className={styles.convertGlyph}>ij</span>
-                <RiArrowRightLine
-                  className={styles.convertArrow}
-                  aria-hidden="true"
-                />
-                <span className={styles.convertGlyph}>ıʒ</span>
-              </button>
-
-              <button
-                type="button"
-                role="menuitem"
-                aria-label="联系方式"
-                className={styles.menuContactButton}
-                onClick={() => {
-                  setMenuOpen(false);
-                  setContactOpen(true);
-                }}
-              >
-                <RiShareLine aria-hidden="true" />
-              </button>
-            </div>
-          )}
-
+        <MobileHeader convertAriaLabel="字符转换：ij 转为 ıʒ（影响词汇表搜索），也可按 Tab 切换">
           {/* 下方几条控件放在 #3b3b3b 的深灰底上，顶栏第一行仍是 #333333 */}
           <div className={styles.controls}>
             {/* 第一行：左边版本切换条，右边重置 + 下载 jsonl */}
@@ -554,7 +415,7 @@ const VocabularyMobilePage = () => {
             </div>
           </div>
           </div>
-        </header>
+        </MobileHeader>
 
         <div className={styles.listWrap}>
           <ScrollArea ref={listRef} className={styles.list}>
@@ -612,9 +473,6 @@ const VocabularyMobilePage = () => {
             符号表
           </button>
         </footer>
-
-        {contactOpen && <MobileContactDialog onClose={closeContact} />}
-        {logoOpen && <MobileLogoDialog onClose={closeLogo} />}
 
         {versionDialogOpen && (
           <VocabularyMobileVersionDialog

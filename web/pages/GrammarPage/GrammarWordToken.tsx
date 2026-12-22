@@ -18,6 +18,7 @@ import type { PointerEvent as ReactPointerEvent } from "react";
 import DefinitionText from "../../components/DefinitionText/DefinitionText.tsx";
 import Popover from "../../components/Popover/Popover.tsx";
 import styles from "./GrammarPage.module.scss";
+import { useGrammarMobile } from "./grammarMobile";
 import type { WordEntry } from "../../data/vocabulary.ts";
 
 interface GrammarWordTokenProps {
@@ -28,6 +29,7 @@ interface GrammarWordTokenProps {
 }
 
 const GrammarWordToken = ({ ddi, text }: GrammarWordTokenProps) => {
+  const mobile = useGrammarMobile();
   const anchorRef = useRef<HTMLButtonElement>(null);
   /** 最后一次按下时用的指针类型：`click` 自己不带这个信息，只能由 pointerdown 记下来 */
   const pointerTypeRef = useRef("mouse");
@@ -114,7 +116,9 @@ const GrammarWordToken = ({ ddi, text }: GrammarWordTokenProps) => {
         align="center"
         // 箭头向外露出约 7px，这里给它留出余量，卡片与词之间只留一条细缝
         offset={11}
-        className={styles.wordCard}
+        className={`${styles.wordCard} ${
+          mobile ? styles.wordCardMobile : ""
+        }`.trim()}
       >
         {/* 只在展开时构建内容，避免整串格每次都重造一份卡片 */}
         {open && (

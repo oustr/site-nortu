@@ -146,3 +146,13 @@ if (unlisted.length > 0) {
 export const grammarDocs: GrammarDoc[] = grammarGroups.flatMap(
   (group) => group.docs,
 );
+
+/** 篇目 key → 所属分组标题（面包屑第一行「语法 > 分组名」用） */
+const GROUP_TITLE_BY_DOC = new Map(
+  grammarGroups.flatMap((group) =>
+    group.docs.map((doc) => [doc.key, group.title] as const),
+  ),
+);
+
+export const grammarGroupTitleOf = (docKey: string | undefined): string =>
+  docKey === undefined ? "" : (GROUP_TITLE_BY_DOC.get(docKey) ?? "");

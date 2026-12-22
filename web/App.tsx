@@ -19,6 +19,9 @@ import styles from "./App.module.scss";
  */
 const TestPage = lazy(() => import("./pages/TestPage/TestPage.tsx"));
 const GrammarPage = lazy(() => import("./pages/GrammarPage/GrammarPage.tsx"));
+const GrammarMobilePage = lazy(
+  () => import("./pages/GrammarMobilePage/GrammarMobilePage.tsx")
+);
 const VocabularyDesktopPage = lazy(
   () => import("./pages/VocabularyDesktopPage/VocabularyDesktopPage.tsx")
 );
@@ -43,12 +46,12 @@ const NotFound = () => (
   </div>
 );
 
-/** 目前有移动版的路由：首页与词汇表 */
-const MOBILE_ROUTES = new Set(["/", "/vocabulary"]);
+/** 目前有移动版的路由：首页、词汇表与语法 */
+const MOBILE_ROUTES = new Set(["/", "/vocabulary", "/grammar"]);
 
 /**
  * 当前是否显示移动版：全局模式是移动端、且当前路由有移动版才算。
- * 跳到没有移动版的页面（如语法页）时先用桌面版渲染，并把全局模式改成桌面版，
+ * 跳到没有移动版的页面时先用桌面版渲染，并把全局模式改成桌面版，
  * 之后再去别的页面也沿用桌面版。
  */
 const useIsMobileView = () => {
@@ -64,13 +67,15 @@ const useIsMobileView = () => {
   return {
     isMobileHome: pathname === "/" && mobile,
     isMobileVocabulary: pathname === "/vocabulary" && mobile,
+    isMobileGrammar: pathname === "/grammar" && mobile,
   };
 };
 
 /** 放在 BrowserRouter 里：滚动框与路由共用同一层，才能按当前路由切换内容层宽度 */
 const AppViewport = () => {
-  const { isMobileHome, isMobileVocabulary } = useIsMobileView();
-  const isMobileView = isMobileHome || isMobileVocabulary;
+  const { isMobileHome, isMobileVocabulary, isMobileGrammar } =
+    useIsMobileView();
+  const isMobileView = isMobileHome || isMobileVocabulary || isMobileGrammar;
 
   return (
     /*
@@ -93,7 +98,12 @@ const AppViewport = () => {
               path="/"
               element={isMobileHome ? <HomeMobilePage /> : <HomeDesktopPage />}
             />
-            <Route path="/grammar" element={<GrammarPage />} />
+            <Route
+              path="/grammar"
+              element={
+                isMobileGrammar ? <GrammarMobilePage /> : <GrammarPage />
+              }
+            />
             <Route
               path="/vocabulary"
               element={

@@ -15,7 +15,7 @@ import ScrollArea from "../../components/ScrollArea/ScrollArea.tsx";
 import type { ScrollAreaRef } from "../../components/ScrollArea/ScrollArea.tsx";
 import SiteHeader from "../../components/SiteHeader/SiteHeader.tsx";
 import GrammarDocView from "./GrammarDocView";
-import { grammarDocs, grammarGroups } from "./grammar.data";
+import { grammarDocs, grammarGroups, grammarGroupTitleOf } from "./grammar.data";
 import { loadVocabulary } from "../../data/vocabulary.ts";
 import styles from "./GrammarPage.module.scss";
 
@@ -49,8 +49,9 @@ const GrammarPage = () => {
 
   const activeDoc =
     grammarDocs.find((doc) => doc.key === activeKey) ?? grammarDocs[0];
-  /** 正文卡上方那张标题卡的字：取当前篇名 */
+  /** 正文卡上方那张标题卡的字：第一行取所属分组，第二行取当前篇名 */
   const title = activeDoc?.title;
+  const groupTitle = grammarGroupTitleOf(activeDoc?.key);
 
   /** 左列篇目里选中那一项的序号 */
   const docActiveIndex = grammarDocs.findIndex(
@@ -109,15 +110,19 @@ const GrammarPage = () => {
         <ScrollArea ref={paperRef} className={styles.paper}>
           {/* 800px 的一列在剩余宽度里居中；放不下就由右栏横向滚 */}
           <div className={styles.paperTrack}>
-            {/* 正文卡上方的横条卡：第一行面包屑（只做定位提示，不可点），第二行本篇标题 */}
+            {/* 正文卡上方的横条卡：第一行面包屑「语法 > 分组名」（只做定位提示，不可点），第二行本篇标题 */}
             {title && (
               <header className={styles.docHead}>
                 <p className={styles.breadcrumb}>
-                  自由语
-                  <span className={styles.crumbSep} aria-hidden="true">
-                    &gt;
-                  </span>
                   语法
+                  {groupTitle && (
+                    <>
+                      <span className={styles.crumbSep} aria-hidden="true">
+                        &gt;
+                      </span>
+                      {groupTitle}
+                    </>
+                  )}
                 </p>
                 <h2 className={styles.docTitle}>{title}</h2>
               </header>

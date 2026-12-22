@@ -1,5 +1,10 @@
 @use "../../styles/tokens" as t;
 
+/* 移动版正文共用同一套组件，尺寸改走单位长度（1 单位 = 手机屏宽的 1/390） */
+@function u($n) {
+  @return calc(var(--unit-length) * #{$n});
+}
+
 /*
  * 语法页：顶一条深色页头，下面左边 200px 一列篇目（深底浅字），右边是 800px 宽的
  * 一列（卡片 752px + 左右各 24px 留白），在剩余宽度里水平居中。窗口窄过 1000px
@@ -619,4 +624,115 @@ $sidebar-bg: #3b3b3b;
   background-color: t.$paper;
   color: t.$ink-2;
   font-size: 0.92em;
+}
+
+/* ── 移动版：同一套正文组件按单位长度缩放 ─────────────────────────────── */
+
+/*
+ * 移动版的正文根节点：挂上 `.mobile` 后，下面这些覆盖把字号、行高、圆角与
+ * 关系图节点尺寸换成单位长度；桌面版仍走上面的固定 px。
+ */
+.mobile {
+  --unit-length: calc(min(100vw, 480px) / 390);
+
+  .doc {
+    gap: u(7);
+    font-size: u(16);
+    line-height: u(26);
+  }
+
+  .block {
+    min-height: u(26);
+  }
+
+  .graph {
+    border-radius: u(12);
+  }
+
+  .syntaNode {
+    gap: u(2);
+    max-width: u(240);
+    padding: u(8) u(10);
+    border-width: u(1.5);
+    border-radius: u(9);
+  }
+
+  .syntaType {
+    min-width: u(17);
+    padding: 0 u(4);
+    border-width: 1px;
+    border-radius: u(4);
+    font-size: u(9.5);
+    line-height: u(14);
+  }
+
+  .syntaText {
+    font-size: u(13.5);
+    line-height: u(18);
+  }
+
+  .syntaMeaning {
+    font-size: u(11);
+    line-height: u(15);
+  }
+}
+
+/*
+ * 词条卡是 portal 到 body 的，拿不到 `.mobile` 祖先，单独挂这个类；
+ * `--unit-length` 在本类上再声明一次，卡片自己的字号与尺寸才有一条尺子可量。
+ */
+@mixin mobileWordCard {
+  max-width: u(250);
+  padding: u(8) u(10) u(10);
+  border-radius: u(10);
+  box-shadow: 0 u(8) u(24) rgba(19, 19, 19, 0.14);
+
+  .wordHead {
+    gap: u(5);
+  }
+
+  .wordForm {
+    font-size: u(14);
+    line-height: u(18);
+  }
+
+  .wordType {
+    padding: 0 u(5);
+    border-radius: u(3);
+    font-size: u(9.5);
+    line-height: u(13);
+  }
+
+  .wordId {
+    font-size: u(9.5);
+  }
+
+  .wordBody {
+    margin-top: u(2);
+    padding-left: u(10);
+  }
+
+  .wordPronunciation {
+    font-size: u(11);
+    line-height: u(14);
+  }
+
+  .wordDefinition {
+    font-size: u(12);
+    line-height: u(17);
+  }
+
+  .wordDetail {
+    margin-top: u(3);
+    margin-left: u(-3);
+    padding: u(3);
+    border-radius: u(3);
+    font-size: u(11);
+    line-height: u(15);
+  }
+}
+
+.wordCardMobile {
+  --unit-length: calc(min(100vw, 480px) / 390);
+  @include mobileWordCard;
 }

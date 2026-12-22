@@ -40,8 +40,9 @@ const SiteHeader = () => {
   const navActiveIndex = NAV_ITEMS.findIndex((item) =>
     item.to === "/" ? pathname === "/" : pathname.startsWith(item.to)
   );
-  /** 当前只有词汇表有移动版，切换入口只在这一页显示 */
-  const hasMobileView = pathname.startsWith("/vocabulary");
+  /** 有移动版的页面（词汇表、语法）才显示切换入口 */
+  const hasMobileView =
+    pathname.startsWith("/vocabulary") || pathname.startsWith("/grammar");
 
   return (
     <>
@@ -84,14 +85,14 @@ const SiteHeader = () => {
           })}
         </HoverFill>
 
-        {/* 最右边：移动版切换（仅词汇表）+ 字符转换开关 + 联系方式入口 */}
+        {/* 最右边：移动版切换（词汇表 / 语法）+ 字符转换开关 + 联系方式入口 */}
         <div className={styles.actions}>
           {hasMobileView && (
             <button
               type="button"
               className={styles.modeSwitch}
               onClick={toggleViewMode}
-              aria-label="切换到移动版词汇表"
+              aria-label="切换到移动版页面"
             >
               <RiArrowLeftRightFill
                 size={16}
