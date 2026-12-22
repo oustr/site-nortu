@@ -87,15 +87,7 @@ $header-ink-2: t.$ink-dark-2;
   background: transparent;
   color: $header-ink-1;
   cursor: pointer;
-  transition:
-    background-color 160ms,
-    opacity 160ms;
-
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      background-color: rgba(255, 255, 255, 0.08);
-    }
-  }
+  -webkit-tap-highlight-color: transparent;
 
   &:focus-visible {
     outline: u(2) solid $header-ink-2;
@@ -811,10 +803,10 @@ $header-ink-2: t.$ink-dark-2;
 .symbolButton {
   display: inline-flex;
   align-items: center;
-  height: u(24);
+  height: u(34);
   padding: 0 u(8);
   border: 1px solid transparent;
-  border-radius: u(6);
+  border-radius: u(8);
   background: transparent;
   color: $header-ink-2;
   font-family: inherit;
