@@ -42,6 +42,7 @@ import {
 } from "../../components/NortuZogi/nortuZogi.ts";
 import ScrollArea from "../../components/ScrollArea/ScrollArea.tsx";
 import type { ScrollAreaRef } from "../../components/ScrollArea/ScrollArea.tsx";
+import ScrollTopShadow from "../../components/ScrollTopShadow/ScrollTopShadow.tsx";
 import {
   DEFAULT_VOCABULARY_VERSION,
   getVocabularyVersion,
@@ -589,6 +590,12 @@ const VocabularyMobilePage = () => {
               )}
             </div>
           </ScrollArea>
+
+          {/* 顶部阴影：不在最顶上就浮出来（上面还有内容的意思） */}
+          <ScrollTopShadow
+            scrollRef={listRef}
+            className={styles.listShadow}
+          />
 
           <BackToTop scrollRef={listRef} className={styles.backToTop} />
         </div>

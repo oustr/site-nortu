@@ -656,6 +656,11 @@ $header-ink-2: t.$ink-dark-2;
   min-height: 0;
 }
 
+/* 顶部阴影：高度随单位长度缩放（默认 14px 是桌面档） */
+.listWrap .listShadow {
+  height: u(14);
+}
+
 .list {
   flex: 1;
   width: 100%;

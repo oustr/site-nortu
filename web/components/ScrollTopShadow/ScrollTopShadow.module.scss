@@ -1,0 +1,25 @@
+/*
+ * 顶部阴影：从滚动区上沿往下淡出的一道墨。
+ * 只要没停在最顶上就浮着，完全在顶部时淡出（透明度过渡），不占位、不吃点击。
+ * 外框需 position: relative；默认高度按桌面 px 写，移动端在各自 module 里覆盖。
+ */
+.shadow {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 14px;
+  background: linear-gradient(
+    to bottom,
+    rgba(19, 19, 19, 0.2),
+    rgba(19, 19, 19, 0)
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms;
+
+  &[data-on="true"] {
+    opacity: 1;
+  }
+}
