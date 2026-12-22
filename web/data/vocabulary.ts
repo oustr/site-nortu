@@ -1,9 +1,10 @@
 /**
  * 全站词表：`id → 词条`，按版本分开加载。
  *
- * 站里现在有两份可下载的词表：`nortu-vocabulary.jsonl`（beta，随开发更新）
- * 与 `nortu-vocabulary-20261106.jsonl`（2026-11-06 定稿的那一版）。
- * 两份都走 `?url` 当静态资源发出去、选到哪个版本才拉哪个——单份 700 多 KB，
+ * 站里现在有三份可下载的词表：`nortu-vocabulary.jsonl`（beta，随开发更新）
+ * 与 `nortu-vocabulary-20261221.jsonl`、`nortu-vocabulary-20261106.jsonl`
+ * （两次定稿的快照）。
+ * 三份都走 `?url` 当静态资源发出去、选到哪个版本才拉哪个——单份 700 多 KB，
  * 不该进 JS bundle；拉过的版本一直缓存着，来回切不再重新请求。
  *
  * 每行只取渲染与词条卡用得到的字段：`rendered`（词形）、`type`（类型字母）、
@@ -17,6 +18,7 @@
  */
 import { useSyncExternalStore } from "react";
 import latestUrl from "../assets/downloads/nortu-vocabulary.jsonl?url";
+import v20261221Url from "../assets/downloads/nortu-vocabulary-20261221.jsonl?url";
 import v20261106Url from "../assets/downloads/nortu-vocabulary-20261106.jsonl?url";
 
 /** 一条词条：词卡上要展示的全部字段 */
@@ -40,7 +42,7 @@ export interface WordEntry {
 export type Vocabulary = ReadonlyMap<number, WordEntry>;
 
 /** 版本标识：`latest` 是随开发更新的那一份，其余是定稿快照的日期号 */
-export type VocabularyVersionId = "latest" | "20261106";
+export type VocabularyVersionId = "latest" | "20261221" | "20261106";
 
 /** 版本状态：正式 = 定稿快照；开发中 = 会继续改的最新版 */
 export type VocabularyChannel = "release" | "dev";
@@ -73,6 +75,13 @@ export const VOCABULARY_VERSIONS: readonly VocabularyVersion[] = [
     channel: "dev",
     url: latestUrl,
     downloadName: "Nortu Vocabulary.jsonl",
+  },
+  {
+    id: "20261221",
+    label: "20261221",
+    channel: "release",
+    url: v20261221Url,
+    downloadName: "Nortu Vocabulary 20261221.jsonl",
   },
   {
     id: "20261106",

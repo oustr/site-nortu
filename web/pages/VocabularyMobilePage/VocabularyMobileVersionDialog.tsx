@@ -28,7 +28,7 @@ const VocabularyMobileVersionDialog = ({
     <VocabularyMobileDialog
       onClose={onClose}
       title="词汇表版本"
-      subtitle="注：网站全局使用的是beta版词汇表"
+      subtitle="本站（自由语官网）使用beta版词汇表；词汇表预期于每月21号将20号的词汇表固定为一个正式版"
     >
       <div className={styles.list}>
         {VOCABULARY_VERSIONS.map((version) => {
