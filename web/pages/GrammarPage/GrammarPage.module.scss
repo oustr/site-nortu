@@ -59,9 +59,9 @@ $sidebar-bg: #3b3b3b;
    * `div` 那半截只为抬一级优先级，压过 ScrollArea 皮肤里的默认色。
    */
   :global(div.os-scrollbar) {
-    --os-handle-bg: rgba(245, 245, 245, 0.38);
-    --os-handle-bg-hover: rgba(245, 245, 245, 0.54);
-    --os-handle-bg-active: rgba(245, 245, 245, 0.66);
+    --os-handle-bg: rgba(245, 245, 245, 0.62);
+    --os-handle-bg-hover: rgba(245, 245, 245, 0.74);
+    --os-handle-bg-active: rgba(245, 245, 245, 0.82);
   }
 }
 

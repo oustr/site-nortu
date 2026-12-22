@@ -6,7 +6,7 @@
  *   手柄圆角 3px、最短 40px；轨道完全透明，只有手柄浮在内容边上。
  *
  * 颜色只用站里那阶墨色（`$ink-1`）的透明度，不引入新色号：
- * 默认 0.5、悬停 0.62、按下 0.74，与站内其它交互的深浅节奏一致。
+ * 默认 0.7、悬停 0.82、按下 0.9，与站内其它交互的深浅节奏一致。
  *
  * 用法：`.scrollbar` 只该由 `ScrollArea` 挂到 OverlayScrollbars 的宿主上，别手工往
  * 普通元素上贴——没有 `.os-scrollbar` 子节点时它什么也不做。
@@ -31,9 +31,9 @@
 
       /* 手柄：小圆角矩形 */
       --os-handle-border-radius: 3px;
-      --os-handle-bg: rgba(19, 19, 19, 0.5);
-      --os-handle-bg-hover: rgba(19, 19, 19, 0.62);
-      --os-handle-bg-active: rgba(19, 19, 19, 0.74);
+      --os-handle-bg: rgba(19, 19, 19, 0.7);
+      --os-handle-bg-hover: rgba(19, 19, 19, 0.82);
+      --os-handle-bg-active: rgba(19, 19, 19, 0.9);
       --os-handle-border: none;
       --os-handle-border-hover: none;
       --os-handle-border-active: none;
