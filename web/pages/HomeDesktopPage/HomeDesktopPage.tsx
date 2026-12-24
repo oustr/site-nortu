@@ -9,14 +9,18 @@ import {
 import ContactDialog from "../../components/ContactDialog/ContactDialog.tsx";
 import DotBackground from "../../components/DotBackground/DotBackground.tsx";
 import HoverFill from "../../components/HoverFill/HoverFill.tsx";
+import LanguageSwitch from "../../components/LanguageSwitch/LanguageSwitch.tsx";
 import LogoDialog from "../../components/LogoDialog/LogoDialog.tsx";
 import NortuLogo from "../../components/NortuLogo/NortuLogo.tsx";
 import { homeSections } from "../../data/homeLinks.ts";
 import type { ResourceLink } from "../../data/homeLinks.ts";
+import { LANG_TO_HOME_PAGE_TEXT_MAP, HomeKey, resolveText } from "../../i18n/home.ts";
+import { useLanguage } from "../../language.ts";
 import { toggleViewMode } from "../../viewMode.ts";
 import styles from "./HomeDesktopPage.module.scss";
 
 const HomeDesktopPage = () => {
+  const t = LANG_TO_HOME_PAGE_TEXT_MAP[useLanguage()];
   const [contactOpen, setContactOpen] = useState(false);
   const closeContact = useCallback(() => setContactOpen(false), []);
   /** 标题左边的 logo 钮：点开看标记的比例图 */
@@ -28,8 +32,10 @@ const HomeDesktopPage = () => {
     const cardBody = (
       <>
         <span className={styles.text}>
-          {item.label && <span className={styles.label}>{item.label}</span>}
-          <span className={styles.title}>{item.title}</span>
+          {item.label && (
+            <span className={styles.label}>{resolveText(item.label, t)}</span>
+          )}
+          <span className={styles.title}>{resolveText(item.title, t)}</span>
           <span className={styles.author}>by {item.author}</span>
         </span>
         {isDownload ? (
@@ -68,18 +74,22 @@ const HomeDesktopPage = () => {
     <div className={styles.page}>
       {/* 点阵底：固定铺在视口上，内容按 z-index 压在它上面 */}
       <DotBackground />
-      {/* 右上角：当前版本的切换入口，跟着页面一起滚；点击切到另一版 */}
-      <button
-        type="button"
-        className={styles.modeSwitch}
-        onClick={toggleViewMode}
-      >
-        <RiArrowLeftRightFill
-          className={styles.modeSwitchIcon}
-          aria-hidden="true"
-        />
-        <span>桌面版</span>
-      </button>
+      {/* 右上角：语言切换 + 当前版本切换，跟着页面一起滚 */}
+      <div className={styles.topActions}>
+        <LanguageSwitch ariaLabel={t[HomeKey.Aria_LanguageSwitch]} />
+        <button
+          type="button"
+          className={styles.modeSwitch}
+          onClick={toggleViewMode}
+          aria-label={t[HomeKey.Aria_SwitchToMobile]}
+        >
+          <RiArrowLeftRightFill
+            className={styles.modeSwitchIcon}
+            aria-hidden="true"
+          />
+          <span>{t[HomeKey.VersionDesktop]}</span>
+        </button>
+      </div>
       <h1 className={styles.heading}>
         {/* 读音标注：压在 Nortu 正上方，浅色、常规字重 */}
         <span className={styles.headingPhonetic}>/no ru ts/</span>
@@ -89,7 +99,7 @@ const HomeDesktopPage = () => {
             type="button"
             className={styles.logoButton}
             onClick={() => setLogoOpen(true)}
-            aria-label="查看自由语 logo 比例"
+            aria-label={t[HomeKey.Aria_Logo]}
           >
             <NortuLogo className={styles.logoMark} />
           </button>
@@ -106,20 +116,22 @@ const HomeDesktopPage = () => {
                 className={styles.contactButtonItem}
                 data-hover-fill-item=""
                 onClick={() => setContactOpen(true)}
-                aria-label="联系方式"
+                aria-label={t[HomeKey.Aria_Contact]}
               >
                 <RiShareLine size={30} />
               </button>
             </HoverFill>
           </span>
         </span>
-        <span className={styles.headingSub}>自由语</span>
+        {t[HomeKey.HeadingSub] && (
+          <span className={styles.headingSub}>{t[HomeKey.HeadingSub]}</span>
+        )}
       </h1>
       {homeSections.map((section) => (
         <section key={section.title} className={styles.section}>
           <h2 className={styles.sectionTitle}>
             <span className={styles.sectionWord}>{section.word}</span>
-            <span className={styles.sectionTitleCn}>{section.title}</span>
+            <span className={styles.sectionTitleCn}>{t[section.title]}</span>
           </h2>
           <div className={styles.rows}>
             {section.rows.map((row, rowIndex) => (

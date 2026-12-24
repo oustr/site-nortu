@@ -435,11 +435,13 @@ $heading-ink: #222222;
 }
 
 .sectionWord {
+  color: t.$ink-2;
   font-size: u(17);
 }
 
+/* 后半段中文 / 英文标题：比语词浅一档，已恢复常规字重（不加描边） */
 .sectionTitleCn {
-  -webkit-text-stroke: 0.2px currentColor;
+  color: #555555;
 }
 
 /*
@@ -527,7 +529,6 @@ $heading-ink: #222222;
   color: t.$ink-dark-2;
   font-size: c(15);
   line-height: c(20);
-  letter-spacing: 0.1em;
 }
 
 .title {

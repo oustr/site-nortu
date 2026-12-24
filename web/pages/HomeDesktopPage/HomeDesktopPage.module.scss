@@ -50,14 +50,23 @@ $card-logo-watermark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 }
 
 /*
- * 右上角版本切换钮：绝对定位在页面右上角（跟着页面一起滚，不做 fixed），
- * 默认无底无边，只在悬停 / 按下时压一层淡底，与联系方式钮同一套手感。
+ * 右上角操作区（语言切换 + 版本切换）：绝对定位在页面右上角（跟着页面一起滚，
+ * 不做 fixed），两枚控件并排，语言切换在左、版本切换在右。
  */
-.modeSwitch {
+.topActions {
   position: absolute;
   z-index: 2;
   top: 24px;
   right: 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/*
+ * 版本切换钮：默认无底无边，只在悬停 / 按下时压一层淡底，与联系方式钮同一套手感。
+ */
+.modeSwitch {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -317,17 +326,13 @@ $heading-ink: #222222;
 }
 
 .sectionWord {
+  color: t.$ink-2;
   font-size: 24px;
 }
 
-/*
- * 中文小标题（「基建」「游戏」）：旁边的 Nortu 语词（zoxıg / uzgo）笔画本身就重一档，
- * 中文落到系统字体上按 400 排会显得发虚。Nozu 只登记了 400，写 500/600 要么没反应、
- * 要么直接跳到合成加粗（太粗），所以这里只描一道 0.2px 的边——笔画厚一丁点，
- * 视觉上仍是 normal 字重，与语词那侧的墨色对得上。
- */
+/* 后半段中文 / 英文标题：比语词浅一档，已恢复常规字重（不加描边） */
 .sectionTitleCn {
-  -webkit-text-stroke: 0.2px currentColor;
+  color: #555555;
 }
 
 /*
@@ -429,7 +434,6 @@ $heading-ink: #222222;
   color: t.$ink-dark-2;
   font-size: 15px;
   line-height: 20px;
-  letter-spacing: 0.1em;
 }
 
 /*

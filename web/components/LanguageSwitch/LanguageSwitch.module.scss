@@ -1,0 +1,78 @@
+@use "../../styles/tokens" as t;
+
+/*
+ * 语言切换：两段式胶囊，滑块（活动底）在「中」与「En」之间左右滑过去。
+ * 尺寸全部走 l()：--unit-length 只在移动版首页的 .page 上定义，
+ * 桌面版没有这个变量，回退到 1px，于是同一套样式在两处分别得到 px / 屏幕单位。
+ */
+@function l($n) {
+  @return calc(var(--unit-length, 1px) * #{$n});
+}
+
+.switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, l(36));
+  align-items: center;
+  flex: none;
+  height: l(36);
+  padding: l(3);
+  box-sizing: border-box;
+  border-radius: l(10);
+  background-color: rgba(19, 19, 19, 0.06);
+}
+
+/* 活动滑块：宽度等于单个选项，En 选中时整块右移一格 */
+.thumb {
+  position: absolute;
+  top: l(3);
+  left: l(3);
+  z-index: 0;
+  width: l(36);
+  height: l(30);
+  border-radius: l(7);
+  background-color: t.$surface;
+  box-shadow:
+    0 l(1) l(3) rgba(19, 19, 19, 0.14),
+    inset 0 0 0 1px rgba(19, 19, 19, 0.04);
+  transform: translateX(0);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.thumbRight {
+  transform: translateX(100%);
+}
+
+.option {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: l(30);
+  padding: 0;
+  border: none;
+  border-radius: l(7);
+  background: none;
+  color: t.$ink-3;
+  font-family: inherit;
+  font-size: l(13.5);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: color 180ms;
+
+  &:hover {
+    color: t.$ink-1;
+  }
+
+  &:focus-visible {
+    outline: l(2) solid t.$ink-3;
+    outline-offset: l(2);
+  }
+}
+
+.optionActive {
+  color: t.$ink-1;
+}

@@ -1,11 +1,13 @@
 import nozuSansUrl from "../assets/fonts/nozu-sans-nortu.woff2?url";
+import { HomeKey } from "../i18n/home.ts";
+import type { LocalizedText } from "../i18n/home.ts";
 
 /** 一张首页资源卡：桌面版与移动版共用同一份数据 */
 export interface ResourceLink {
   /** 卡片第一行：资源类别，缺省时这一行不渲染 */
-  label?: string;
+  label?: LocalizedText;
   /** 卡片第二行：资源名称 */
-  title: string;
+  title: LocalizedText;
   /** 卡片第三行：作者，渲染为「by xxx」 */
   author: string;
   /** 直接跳转（或下载）的地址；站内页面没有这一项 */
@@ -26,38 +28,42 @@ export interface ResourceLink {
 export interface ResourceSection {
   /** 大类标题里的 Nortu 语词，字号比中文大一档 */
   word: string;
-  /** 大类标题 */
-  title: string;
+  /** 大类标题：翻译 key，译文在 `i18n/home.ts` 里按语言取 */
+  title: HomeKey;
   /** 按行分组的卡片；每一行单独居中，行数自由 */
   rows: ResourceLink[][];
 }
 
+/*
+ * 首页资源只写一份（链接、作者、分组都在这里），
+ * 会随语言变化的标题 / 类别只存 HomeKey，渲染时按当前语言查词条表。
+ */
 export const homeSections: ResourceSection[] = [
   {
     word: "zoxıg",
-    title: "基建",
+    title: HomeKey.SectionInfrastructure,
     rows: [
       [
         {
-          title: "自由语词汇表",
+          title: { key: HomeKey.CardVocabulary },
           author: "Nosto",
           /* 站内词汇表页：搜索、筛选、下载 JSONL 都在那一页 */
           to: "/vocabulary",
         },
         {
-          title: "自由语语法",
+          title: { key: HomeKey.CardGrammar },
           author: "Nosto",
           /* 站内语法页：左列篇目、右侧成品稿 */
           to: "/grammar",
         },
         {
-          title: "自由语统合教程",
+          title: { key: HomeKey.CardTutorial },
           author: "酱的不卷",
           href: "https://nortu-tutorial.app.workbuddy.host/?sharecode=TJF5HBUTRG&shareId=ced02542112346ba9f608cf212de9a82",
         },
         {
-          label: "WOFF2自由语字体",
-          title: "Nozu硬黑体",
+          label: { key: HomeKey.CardFontLabel },
+          title: { key: HomeKey.CardFontTitle },
           author: "Nosto",
           href: nozuSansUrl,
           download: "Nozu Sans for Nortu.woff2",
@@ -67,11 +73,11 @@ export const homeSections: ResourceSection[] = [
   },
   {
     word: "vıuz",
-    title: "工具",
+    title: HomeKey.SectionTools,
     rows: [
       [
         {
-          title: "Nortu 词匠",
+          title: { key: HomeKey.CardLexicon },
           author: "Uriel",
           href: "https://nortu-lexicon.github.io/cidian/",
         },
@@ -80,19 +86,19 @@ export const homeSections: ResourceSection[] = [
   },
   {
     word: "uzgo",
-    title: "游戏",
+    title: HomeKey.SectionGames,
     rows: [
       /* 第一行：两个「多邻国」 */
       [
         {
-          label: "自由语“多邻国”",
-          title: "『诺斯通』",
+          label: { key: HomeKey.CardDuolingoLabel },
+          title: { key: HomeKey.CardDuolingoTitle },
           author: "酱的不卷",
           href: "https://nortu-free-language-l1-2.app.workbuddy.host/?sharecode=TNWRVMOI4N&shareId=b9a912e4a4844f22ac2017fd7985e543",
         },
         {
-          label: "“安卓版多邻国”",
-          title: "LanguageForge",
+          label: { key: HomeKey.CardLanguageForgeLabel },
+          title: { text: "LanguageForge" },
           author: "九列茉芙",
           href: "https://github.com/Myoslatal/language_forge/releases",
         },
@@ -100,19 +106,19 @@ export const homeSections: ResourceSection[] = [
       /* 第二行：其余三款 */
       [
         {
-          title: "Nortu花园",
+          title: { key: HomeKey.CardGarden },
           author: "酱的不卷",
           href: "https://nortu-garden.app.workbuddy.host/?sharecode=SNL77WKJI3&shareId=f9b6a709919941c4b2a524a1b0d07c5b",
         },
         {
-          label: "土豆农场",
-          title: "orgoz su-nonz",
+          label: { key: HomeKey.CardPotatoFarmLabel },
+          title: { text: "orgoz su-nonz" },
           author: "Nosto",
           href: "https://workbuddy.link/p/7HgSXDrvI9h9jGaqaNhYMK?source=2",
         },
         {
-          label: "文字游戏",
-          title: "寻字 · Nortu",
+          label: { key: HomeKey.CardWordFindLabel },
+          title: { key: HomeKey.CardWordFindTitle },
           author: "酱的不卷",
           href: "https://nortu-word-find.app.workbuddy.host/?sharecode=S2HCBO7P27&shareId=79041b90b0ac4c29a1750288bc9c6209",
         },
@@ -121,12 +127,12 @@ export const homeSections: ResourceSection[] = [
   },
   {
     word: "uoxro",
-    title: "媒体",
+    title: HomeKey.SectionVideos,
     /* 目前只有一条：站外 B站视频，点开新标签页 */
     rows: [
       [
         {
-          title: "Invor Ux'uv Uxonı",
+          title: { text: "Invor Ux'uv Uxonı" },
           author: "Old_Ma_Studio",
           href: "https://www.bilibili.com/video/BV1eeC2zmEkz",
         },
