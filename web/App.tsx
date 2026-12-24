@@ -18,7 +18,9 @@ import styles from "./App.module.scss";
  * 首页不走 lazy：它就是入口，动态导入只会平白多一次请求。
  */
 const TestPage = lazy(() => import("./pages/TestPage/TestPage.tsx"));
-const GrammarPage = lazy(() => import("./pages/GrammarPage/GrammarPage.tsx"));
+const GrammarDesktopPage = lazy(
+  () => import("./pages/GrammarDesktopPage/GrammarDesktopPage.tsx")
+);
 const GrammarMobilePage = lazy(
   () => import("./pages/GrammarMobilePage/GrammarMobilePage.tsx")
 );
@@ -101,7 +103,7 @@ const AppViewport = () => {
             <Route
               path="/grammar"
               element={
-                isMobileGrammar ? <GrammarMobilePage /> : <GrammarPage />
+                isMobileGrammar ? <GrammarMobilePage /> : <GrammarDesktopPage />
               }
             />
             <Route

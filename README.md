@@ -21,7 +21,7 @@
 | 路径 | 组件 | 说明 |
 | --- | --- | --- |
 | `/` | `web/pages/HomeDesktopPage/`、`web/pages/HomeMobilePage/` | 首页：视图模式存 `localStorage` 的 `siteNortu:viewMode`（`web/viewMode.ts`），有值就用它，没有再按页面宽度猜一次；移动版为手机屏（宽屏居中 480 封顶，窄屏铺满），两版均静态 import（入口页不做懒加载） |
-| `/grammar` | `web/pages/GrammarPage/` | 语法页：左列篇目卡，右侧渲染成品稿（首页「自由语语法」卡直达） |
+| `/grammar` | `web/pages/GrammarDesktopPage/`、`web/pages/GrammarMobilePage/` | 语法页：左列篇目卡，右侧渲染成品稿（首页「自由语语法」卡直达） |
 | `/test` | `web/pages/TestPage/` | 测试页，`React.lazy` 按需加载，仅用于验证路由 |
 | `*` | `App.tsx` 内 `NotFound` | 兜底提示 + 回首页 |
 

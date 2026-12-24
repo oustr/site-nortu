@@ -9,7 +9,7 @@
  * 用 `import.meta.glob` 在构建时一次性收进来（eager + default）：文件跟着 bundle 走，
  * 没有运行时请求，也就不存在「路径写错就整页空白」的问题。
  *
- * 一份稿子都没放时，页面显示一条空态提示（见 GrammarPage），不会报错。
+ * 一份稿子都没放时，页面显示一条空态提示（见 GrammarDesktopPage），不会报错。
  */
 import type { Block, NobjectFile } from "./grammar.type";
 

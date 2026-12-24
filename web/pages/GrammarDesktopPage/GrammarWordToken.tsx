@@ -17,7 +17,7 @@ import { useEffect, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import DefinitionText from "../../components/DefinitionText/DefinitionText.tsx";
 import Popover from "../../components/Popover/Popover.tsx";
-import styles from "./GrammarPage.module.scss";
+import styles from "./GrammarDesktopPage.module.scss";
 import { useGrammarMobile } from "./grammarMobile";
 import type { WordEntry } from "../../data/vocabulary.ts";
 

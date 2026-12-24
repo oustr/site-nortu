@@ -17,7 +17,7 @@ import SiteHeader from "../../components/SiteHeader/SiteHeader.tsx";
 import GrammarDocView from "./GrammarDocView";
 import { grammarDocs, grammarGroups, grammarGroupTitleOf } from "./grammar.data";
 import { loadVocabulary } from "../../data/vocabulary.ts";
-import styles from "./GrammarPage.module.scss";
+import styles from "./GrammarDesktopPage.module.scss";
 
 /**
  * 篇目 → 扁平列表里的序号（HoverFill 的 activeIndex 只数带
@@ -25,7 +25,7 @@ import styles from "./GrammarPage.module.scss";
  */
 const DOC_INDEX = new Map(grammarDocs.map((doc, index) => [doc.key, index]));
 
-const GrammarPage = () => {
+const GrammarDesktopPage = () => {
   /** 当前选中的篇目（默认第一篇） */
   const [activeKey, setActiveKey] = useState(grammarDocs[0]?.key ?? "");
   /** 稿纸那层滚动框：切篇要把它滚回顶部 */
@@ -158,4 +158,4 @@ const GrammarPage = () => {
   );
 };
 
-export default GrammarPage;
+export default GrammarDesktopPage;

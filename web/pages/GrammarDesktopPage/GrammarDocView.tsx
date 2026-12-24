@@ -3,7 +3,7 @@
  * 正文一块一块摊：段落交给 `RenderSegments`，段落语块直接摊成正文，
  * 语法树块画成关系图。块与块之间就是「换行」——模型里没有换行符，换行即换块。
  */
-import styles from "./GrammarPage.module.scss";
+import styles from "./GrammarDesktopPage.module.scss";
 import type { GrammarDoc } from "./grammar.data";
 import { RenderChip, RenderSegments } from "./GrammarRender";
 import { GrammarMobileContext } from "./grammarMobile";
@@ -11,7 +11,7 @@ import SyntaGraph from "./SyntaGraph";
 
 interface GrammarDocViewProps {
   doc: GrammarDoc;
-  /** 移动版：正文与图里所有尺寸改走单位长度（见 GrammarPage.module.scss 的 `.mobile`） */
+  /** 移动版：正文与图里所有尺寸改走单位长度（见 GrammarDesktopPage.module.scss 的 `.mobile`） */
   mobile?: boolean;
 }
 

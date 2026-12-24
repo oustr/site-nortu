@@ -9,7 +9,7 @@
  */
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import ScrollArea from "../../components/ScrollArea/ScrollArea.tsx";
-import styles from "./GrammarPage.module.scss";
+import styles from "./GrammarDesktopPage.module.scss";
 import { syntaNodeLabel } from "./grammar.tokens";
 import { SyntaNodePreview } from "./GrammarRender";
 import type { Syntanode } from "./grammar.type";

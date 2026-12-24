@@ -10,7 +10,7 @@
  * - 语法树块画成一张关系图（见 `SyntaGraph`）。
  */
 import { Fragment, memo, useMemo } from "react";
-import styles from "./GrammarPage.module.scss";
+import styles from "./GrammarDesktopPage.module.scss";
 import {
   cellText,
   cellsOfTokens,

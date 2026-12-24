@@ -14,12 +14,12 @@ import ScrollArea from "../../components/ScrollArea/ScrollArea.tsx";
 import type { ScrollAreaRef } from "../../components/ScrollArea/ScrollArea.tsx";
 import ScrollTopShadow from "../../components/ScrollTopShadow/ScrollTopShadow.tsx";
 import { loadVocabulary } from "../../data/vocabulary.ts";
-import GrammarDocView from "../GrammarPage/GrammarDocView";
+import GrammarDocView from "../GrammarDesktopPage/GrammarDocView";
 import {
   grammarDocs,
   grammarGroups,
   grammarGroupTitleOf,
-} from "../GrammarPage/grammar.data";
+} from "../GrammarDesktopPage/grammar.data";
 import styles from "./GrammarMobilePage.module.scss";
 
 /** 篇目 → 扁平列表里的序号（与桌面左列同一份顺序） */
