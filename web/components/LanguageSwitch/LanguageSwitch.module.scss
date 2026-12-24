@@ -12,29 +12,27 @@
 .switch {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(2, l(36));
+  grid-template-columns: repeat(2, l(30));
   align-items: center;
   flex: none;
-  height: l(36);
-  padding: l(3);
+  height: l(30);
+  padding: l(2);
   box-sizing: border-box;
-  border-radius: l(10);
+  border-radius: l(8);
   background-color: rgba(19, 19, 19, 0.06);
 }
 
-/* 活动滑块：宽度等于单个选项，En 选中时整块右移一格 */
+/* 活动滑块：宽度等于单个选项，En 选中时整块右移一格；深底浅字 */
 .thumb {
   position: absolute;
-  top: l(3);
-  left: l(3);
+  top: l(2);
+  left: l(2);
   z-index: 0;
-  width: l(36);
-  height: l(30);
-  border-radius: l(7);
-  background-color: t.$surface;
-  box-shadow:
-    0 l(1) l(3) rgba(19, 19, 19, 0.14),
-    inset 0 0 0 1px rgba(19, 19, 19, 0.04);
+  width: l(30);
+  height: l(26);
+  border-radius: l(6);
+  background-color: t.$surface-dark;
+  box-shadow: 0 l(1) l(3) rgba(19, 19, 19, 0.16);
   transform: translateX(0);
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
@@ -50,10 +48,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: l(30);
+  height: l(26);
   padding: 0;
   border: none;
-  border-radius: l(7);
+  border-radius: l(6);
   background: none;
   color: t.$ink-3;
   font-family: inherit;
@@ -74,5 +72,9 @@
 }
 
 .optionActive {
-  color: t.$ink-1;
+  color: t.$ink-dark-1;
+
+  &:hover {
+    color: t.$ink-dark-1;
+  }
 }

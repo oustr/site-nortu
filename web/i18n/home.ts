@@ -67,7 +67,7 @@ export const LANG_TO_HOME_PAGE_TEXT_MAP: Record<Lang, HomePageText> = {
   zh: {
     [HomeKey.VersionDesktop]: "桌面版",
     [HomeKey.VersionMobile]: "移动版",
-    /* 标题下的语言名：中文版显示，英文版留空不渲染（上面已经是 Nortu） */
+    /* 标题下的语言名：中文版显示「自由语」，英文版显示发音 */
     [HomeKey.HeadingSub]: "自由语",
     [HomeKey.SectionInfrastructure]: "基建",
     [HomeKey.SectionTools]: "工具",
@@ -95,7 +95,7 @@ export const LANG_TO_HOME_PAGE_TEXT_MAP: Record<Lang, HomePageText> = {
   en: {
     [HomeKey.VersionDesktop]: "Desktop",
     [HomeKey.VersionMobile]: "Mobile",
-    [HomeKey.HeadingSub]: "",
+    [HomeKey.HeadingSub]: "/ˈnɔːrtuː/",
     [HomeKey.SectionInfrastructure]: "Infra",
     [HomeKey.SectionTools]: "Tools",
     [HomeKey.SectionGames]: "Games",

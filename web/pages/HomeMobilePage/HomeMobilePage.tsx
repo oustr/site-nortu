@@ -80,9 +80,8 @@ const HomeMobilePage = () => {
 
         <ScrollArea className={styles.scroll}>
           <main className={styles.content}>
-            {/* 手机屏右上角：语言切换 + 当前版本切换（和内容一起滚） */}
+            {/* 手机屏顶部：当前版本切换靠左、语言切换靠右（和内容一起滚） */}
             <div className={styles.topActions}>
-              <LanguageSwitch ariaLabel={t[HomeKey.Aria_LanguageSwitch]} />
               <button
                 type="button"
                 className={styles.desktopSwitch}
@@ -95,6 +94,7 @@ const HomeMobilePage = () => {
                 />
                 <span>{t[HomeKey.VersionMobile]}</span>
               </button>
+              <LanguageSwitch ariaLabel={t[HomeKey.Aria_LanguageSwitch]} />
             </div>
 
             <h1 className={styles.heading}>

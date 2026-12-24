@@ -50,8 +50,8 @@ $card-logo-watermark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 }
 
 /*
- * 右上角操作区（语言切换 + 版本切换）：绝对定位在页面右上角（跟着页面一起滚，
- * 不做 fixed），两枚控件并排，语言切换在左、版本切换在右。
+ * 右上角操作区（版本切换 + 语言切换）：绝对定位在页面右上角（跟着页面一起滚，
+ * 不做 fixed），两枚控件并排，版本切换在左、语言切换在右。
  */
 .topActions {
   position: absolute;
@@ -283,9 +283,10 @@ $heading-ink: #222222;
 }
 
 /*
- * 「自由语」：排在「logo + Nortu」下方一行，靠右对齐到上一行的右边缘，
- * 常规字重（不加粗），比主字明显小一档。
+ * 「自由语」（英文版为发音 /ˈnɔːrtuː/）：排在「logo + Nortu」下方一行，
+ * 靠右对齐到上一行的右边缘，常规字重（不加粗），比主字明显小一档。
  * 行高单独写死，否则会继承主字的 104px，把上下两行撑开。
+ * 走系统原生字体：音标里的特殊字符 Nozu Sans 子集没有覆盖。
  */
 .headingSub {
   align-self: flex-end;
@@ -293,6 +294,7 @@ $heading-ink: #222222;
   margin-top: -10px;
   /* 右边缘再往左收一点，不贴着 Nortu 的末笔 */
   margin-right: 14px;
+  font-family: t.$font-system;
   font-size: 32px;
   font-weight: 400;
   line-height: 38px;

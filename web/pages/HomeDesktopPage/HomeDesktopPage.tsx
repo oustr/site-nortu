@@ -74,9 +74,8 @@ const HomeDesktopPage = () => {
     <div className={styles.page}>
       {/* 点阵底：固定铺在视口上，内容按 z-index 压在它上面 */}
       <DotBackground />
-      {/* 右上角：语言切换 + 当前版本切换，跟着页面一起滚 */}
+      {/* 右上角：当前版本切换 + 语言切换，跟着页面一起滚 */}
       <div className={styles.topActions}>
-        <LanguageSwitch ariaLabel={t[HomeKey.Aria_LanguageSwitch]} />
         <button
           type="button"
           className={styles.modeSwitch}
@@ -89,6 +88,7 @@ const HomeDesktopPage = () => {
           />
           <span>{t[HomeKey.VersionDesktop]}</span>
         </button>
+        <LanguageSwitch ariaLabel={t[HomeKey.Aria_LanguageSwitch]} />
       </div>
       <h1 className={styles.heading}>
         {/* 读音标注：压在 Nortu 正上方，浅色、常规字重 */}

@@ -165,16 +165,26 @@ $dot-pitch: 16;
   }
 }
 
-/* ── 右上角操作 ─────────────────────────────────────────────────────────── */
+/* ── 顶部操作 ───────────────────────────────────────────────────────────── */
 
+/*
+ * 顶部操作条：在当前版本切换与语言切换之间两端对齐，
+ * 版本切换贴页面左边、语言切换贴页面右边，左右边距与内容区共用同一道留白。
+ */
 .topActions {
   position: absolute;
   z-index: 3;
   top: calc(env(safe-area-inset-top, 0px) + #{u(14)});
+  left: u($page-gutter);
   right: u($page-gutter);
   display: flex;
   align-items: center;
-  gap: u(8);
+  justify-content: space-between;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
 }
 
 .desktopSwitch {
@@ -384,10 +394,15 @@ $heading-ink: #222222;
   height: u(30 * $desktop-ratio);
 }
 
+/*
+ * 标题下的语言名（中文「自由语」/ 英文发音 /ˈnɔːrtuː/）：
+ * 走系统原生字体，音标里的特殊字符 Nozu Sans 子集没有覆盖。
+ */
 .headingSub {
   align-self: flex-end;
   margin-top: u(-10 * $desktop-ratio);
   margin-right: u(14 * $desktop-ratio);
+  font-family: t.$font-system;
   font-size: u(32 * $desktop-ratio);
   font-weight: 400;
   line-height: u(38 * $desktop-ratio);
