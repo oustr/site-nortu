@@ -174,7 +174,7 @@ $dot-pitch: 16;
 .topActions {
   position: absolute;
   z-index: 3;
-  top: calc(env(safe-area-inset-top, 0px) + #{u(14)});
+  top: calc(env(safe-area-inset-top, 0px) + #{u($page-gutter)});
   left: u($page-gutter);
   right: u($page-gutter);
   display: flex;
