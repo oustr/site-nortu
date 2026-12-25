@@ -107,7 +107,7 @@ export const LANG_TO_HOME_PAGE_TEXT_MAP: Record<Lang, HomePageText> = {
   en: {
     [HomeKey.VersionDesktop]: "Desktop",
     [HomeKey.VersionMobile]: "Mobile",
-    [HomeKey.HeadingSub]: "/ˈnɔːrtuː/",
+    [HomeKey.HeadingSub]: "/ˈnoluts/",
     [HomeKey.SectionInfrastructure]: "Infra",
     [HomeKey.SectionTools]: "Tools",
     [HomeKey.SectionGames]: "Games",
