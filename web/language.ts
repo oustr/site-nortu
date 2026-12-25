@@ -3,9 +3,14 @@
  * （`useSyncExternalStore`），同步持久化在 localStorage 的
  * `siteNortu:language` 里，并顺手更新 `<html lang>`。
  *
+ * 持久化在 localStorage 的 `siteNortu:language` 里：进站时先读它，有值就以它为准；
+ * 没有才按浏览器语言（`navigator.languages` / `navigator.language`，有 zh* 就用中文，
+ * 否则英文）猜一次并写回去。之后这个值一直跟着路由走，换页不重新检测。
+ *
  * 首页右上角的语言切换钮直接改这份全局状态，换页与刷新都保持选择。
  */
 import { useSyncExternalStore } from "react";
+import { StorageKey } from "./storageKeys";
 
 /** 界面语言：成员值直接用作 localStorage 持久化值与 `<html lang>` 判断 */
 export const enum Lang {
@@ -14,7 +19,7 @@ export const enum Lang {
 }
 
 /** localStorage 里的键名；存储事件里也用它认自己这一项 */
-const STORAGE_KEY = "siteNortu:language";
+const STORAGE_KEY = StorageKey.Language;
 
 /** 写进 localStorage；不可用（隐私模式等）时忽略，内存状态照样生效 */
 const writeStored = (value: Lang): void => {
@@ -35,13 +40,38 @@ const readStored = (): Lang | null => {
   }
 };
 
+/** 按浏览器 / 系统语言列表猜一次：有中文项就中文，否则英文 */
+const detectLanguage = (): Lang => {
+  if (typeof navigator === "undefined") return Lang.Zh;
+  const candidates =
+    navigator.languages && navigator.languages.length > 0
+      ? navigator.languages
+      : navigator.language
+        ? [navigator.language]
+        : [];
+  if (candidates.length === 0) return Lang.Zh;
+  for (const lang of candidates) {
+    if (lang.toLowerCase().startsWith("zh")) return Lang.Zh;
+  }
+  return Lang.En;
+};
+
+/** 进站：localStorage 有就用它，没有再重新判断并存一份 */
+const initLanguage = (): Lang => {
+  const stored = readStored();
+  if (stored) return stored;
+  const detected = detectLanguage();
+  writeStored(detected);
+  return detected;
+};
+
 /** 同步文档语言，读屏与浏览器翻译按它判断当前语言 */
 const applyDocumentLang = (value: Lang): void => {
   if (typeof document === "undefined") return;
   document.documentElement.lang = value === Lang.Zh ? "zh-CN" : "en";
 };
 
-let language: Lang = readStored() ?? Lang.Zh;
+let language: Lang = initLanguage();
 applyDocumentLang(language);
 
 const listeners = new Set<() => void>();

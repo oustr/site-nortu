@@ -11,9 +11,10 @@
  */
 import { useSyncExternalStore } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
+import { StorageKey } from "../../storageKeys";
 
 /** localStorage key；存储事件里也用它认自己这一项 */
-const STORAGE_KEY = "nortu.nortuZogi";
+const STORAGE_KEY = StorageKey.NortuZogi;
 
 /** 键盘原样敲下的字符 → 落地字符 */
 export const NORTU_ZOGI_KEY_MAP: Readonly<Record<string, string>> = {

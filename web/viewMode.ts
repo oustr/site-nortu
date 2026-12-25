@@ -9,11 +9,12 @@
  * 页面上原有的「桌面版 / 移动版」切换钮直接改这份全局状态。
  */
 import { useSyncExternalStore } from "react";
+import { StorageKey } from "./storageKeys";
 
 export type ViewMode = "mobile" | "desktop";
 
 /** localStorage 里的键名；存储事件里也用它认自己这一项 */
-const STORAGE_KEY = "siteNortu:viewMode";
+const STORAGE_KEY = StorageKey.ViewMode;
 
 /** 进站时视口窄于这个宽度就猜成移动端 */
 const MOBILE_MAX_WIDTH = 768;
