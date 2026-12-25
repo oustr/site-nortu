@@ -15,6 +15,7 @@ import { LANG_TO_HOME_PAGE_TEXT_MAP, HomeKey, resolveText } from "../../i18n/hom
 import { useLanguage } from "../../language.ts";
 import { toggleViewMode } from "../../viewMode.ts";
 import MobileContactDialog from "./MobileContactDialog.tsx";
+import MobileFontDialog from "./MobileFontDialog.tsx";
 import MobileLogoDialog from "./MobileLogoDialog.tsx";
 import styles from "./HomeMobilePage.module.scss";
 
@@ -29,10 +30,12 @@ const HomeMobilePage = () => {
   const closeContact = useCallback(() => setContactOpen(false), []);
   const [logoOpen, setLogoOpen] = useState(false);
   const closeLogo = useCallback(() => setLogoOpen(false), []);
+  const [fontOpen, setFontOpen] = useState(false);
+  const closeFont = useCallback(() => setFontOpen(false), []);
 
-  /** 单张卡片：站内路由、外部链接与下载；与桌面版同一套数据与目标 */
+  /** 单张卡片：站内路由、外部链接、下载与弹窗入口；与桌面版同一套数据与目标 */
   const renderCard = (item: ResourceLink) => {
-    const isDownload = Boolean(item.download);
+    const isDownload = Boolean(item.download) || Boolean(item.dialog);
     const cardBody = (
       <>
         <span className={styles.text}>
@@ -49,6 +52,19 @@ const HomeMobilePage = () => {
         )}
       </>
     );
+
+    if (item.dialog === "font") {
+      return (
+        <button
+          key={item.dialog}
+          type="button"
+          className={styles.card}
+          onClick={() => setFontOpen(true)}
+        >
+          {cardBody}
+        </button>
+      );
+    }
 
     if (item.to) {
       return (
@@ -154,6 +170,7 @@ const HomeMobilePage = () => {
 
         {contactOpen && <MobileContactDialog onClose={closeContact} />}
         {logoOpen && <MobileLogoDialog onClose={closeLogo} />}
+        {fontOpen && <MobileFontDialog onClose={closeFont} />}
       </div>
     </div>
   );

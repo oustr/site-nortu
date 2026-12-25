@@ -1,0 +1,214 @@
+@use "../../styles/tokens" as t;
+
+/*
+ * 移动版字体下载弹窗：遮罩挂在手机屏 `.shell` 里，宽屏时只压手机屏；
+ * 所有长度走单位长度（由祖先 `.page` 提供 --unit-length）。
+ */
+
+@function u($n) {
+  @return calc(var(--unit-length) * #{$n});
+}
+
+.scrim {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: u(20);
+  background: rgba(19, 19, 19, 0.42);
+  -webkit-backdrop-filter: blur(u(2));
+  backdrop-filter: blur(u(2));
+  animation: scrimIn 160ms ease-out;
+}
+
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: u(342);
+  max-height: 100%;
+  overflow: hidden;
+  border-radius: u(14);
+  background: t.$surface;
+  color: t.$ink-1;
+  box-shadow: 0 u(10) u(32) rgba(19, 19, 19, 0.24);
+  animation: cardIn 180ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: u(8);
+  padding: u(14) u(16) u(10);
+}
+
+.title {
+  margin: 0;
+  font-size: u(19);
+  font-weight: 400;
+  line-height: u(27);
+  letter-spacing: 0.02em;
+}
+
+.close {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: u(26);
+  height: u(26);
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: u(7);
+  background: none;
+  color: t.$ink-4;
+  cursor: pointer;
+  transition:
+    color 140ms,
+    background-color 140ms;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: #f4f4f4;
+      color: t.$ink-1;
+    }
+  }
+}
+
+.iconClose {
+  width: u(18);
+  height: u(18);
+}
+
+.subtitle {
+  flex: none;
+  margin: u(-2) 0 0;
+  padding: 0 u(16);
+  color: t.$ink-4;
+  font-size: u(12.5);
+  line-height: u(19);
+  letter-spacing: 0.01em;
+}
+
+.body {
+  flex: 0 1 auto;
+  min-height: 0;
+  margin-top: u(8);
+}
+
+.page .body {
+  :global {
+    .os-scrollbar {
+      --os-size: u(20);
+      --os-padding-perpendicular: u(4);
+      --os-padding-axis: u(3);
+      --os-handle-border-radius: u(3);
+      --os-track-border-radius: u(3);
+      --os-handle-min-size: u(40);
+
+      &:hover {
+        --os-padding-perpendicular: u(3);
+      }
+    }
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: u(8);
+  padding: 0 u(16) u(16);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: u(10);
+  box-sizing: border-box;
+  width: 100%;
+  padding: u(12) u(14);
+  border-radius: u(12);
+  background: t.$paper;
+  color: t.$ink-1;
+  text-decoration: none;
+  transition: background-color 180ms;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: t.$line;
+
+      .icon {
+        color: t.$ink-2;
+      }
+    }
+  }
+
+  &:focus-visible {
+    outline: u(2) solid t.$ink-3;
+    outline-offset: u(2);
+  }
+}
+
+.optionText {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: u(2);
+}
+
+.optionTitle {
+  font-size: u(15);
+  font-weight: 700;
+  line-height: u(21);
+  letter-spacing: 0.02em;
+}
+
+.optionDesc {
+  color: t.$ink-3;
+  font-size: u(12);
+  line-height: u(18);
+  letter-spacing: 0.01em;
+}
+
+.icon {
+  flex: none;
+  width: u(20);
+  height: u(20);
+  color: t.$ink-4;
+  transition: color 160ms;
+}
+
+@keyframes scrimIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(u(10)) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrim,
+  .card {
+    animation: none;
+  }
+}

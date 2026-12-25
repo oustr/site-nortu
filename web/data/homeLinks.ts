@@ -1,6 +1,35 @@
-import nozuSansUrl from "../assets/fonts/nozu-sans-nortu.woff2?url";
+import nozuSansTtfUrl from "../assets/fonts/Nozu Sans for Nortu 1.001.ttf?url";
+import nozuSansWoff2Url from "../assets/fonts/Nozu Sans for Nortu 1.001.woff2?url";
 import { HomeKey } from "../i18n/home.ts";
 import type { LocalizedText } from "../i18n/home.ts";
+
+/** 一种可下载的字体格式：格式名、说明与打包后的资源地址 */
+export interface FontDownload {
+  /** 格式短名，如 TTF / WOFF2 */
+  format: string;
+  /** 格式说明：翻译 key，弹窗里按当前语言显示在格式名下方 */
+  description: HomeKey;
+  /** 打包后的资源地址 */
+  href: string;
+  /** 存盘时用的文件名 */
+  filename: string;
+}
+
+/** 首页字体下载弹窗里的两种格式 */
+export const fontDownloads: FontDownload[] = [
+  {
+    format: "TTF",
+    description: HomeKey.FontTtfDesc,
+    href: nozuSansTtfUrl,
+    filename: "Nozu Sans for Nortu 1.001.ttf",
+  },
+  {
+    format: "WOFF2",
+    description: HomeKey.FontWoff2Desc,
+    href: nozuSansWoff2Url,
+    filename: "Nozu Sans for Nortu 1.001.woff2",
+  },
+];
 
 /** 一张首页资源卡：桌面版与移动版共用同一份数据 */
 export interface ResourceLink {
@@ -22,6 +51,11 @@ export interface ResourceLink {
    * `download` 是存盘时用的文件名，卡片改用下载图标、不在新标签页打开。
    */
   download?: string;
+  /**
+   * 弹窗入口：点击打开站内弹窗，目前只有字体下载（ttf / woff2 二选一）。
+   * 与 `href` / `to` 互斥，卡片同样用下载图标。
+   */
+  dialog?: "font";
 }
 
 /** 首页一个资源大类：一个 Nortu 语词标题加若干行卡片 */
@@ -65,8 +99,8 @@ export const homeSections: ResourceSection[] = [
           label: { key: HomeKey.CardFontLabel },
           title: { key: HomeKey.CardFontTitle },
           author: "Nosto",
-          href: nozuSansUrl,
-          download: "Nozu Sans for Nortu.woff2",
+          /* 点开弹窗选 TTF / WOFF2 下载 */
+          dialog: "font",
         },
       ],
     ],

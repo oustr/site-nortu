@@ -1,0 +1,69 @@
+@use "../../styles/tokens" as t;
+
+/*
+ * 字体下载弹窗：整页压暗一层，正中一块白卡。
+ * 卡里一种格式一行——浅灰实底的下载卡，左边格式名 + 说明，右端下载图标。
+ */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* 一行一种格式：整行是下载链接，悬停压深一档 */
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background-color: t.$paper;
+  color: t.$ink-1;
+  text-decoration: none;
+  transition: background-color 180ms;
+
+  &:hover {
+    background-color: t.$line;
+
+    .icon {
+      color: t.$ink-2;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-3;
+    outline-offset: 2px;
+  }
+}
+
+.optionText {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.optionTitle {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: 0.02em;
+}
+
+.optionDesc {
+  color: t.$ink-3;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+}
+
+.icon {
+  flex: none;
+  color: t.$ink-4;
+  transition: color 160ms;
+}

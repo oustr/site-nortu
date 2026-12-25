@@ -18,6 +18,9 @@ export const enum HomeKey {
   CardTutorial = "cardTutorial",
   CardFontLabel = "cardFontLabel",
   CardFontTitle = "cardFontTitle",
+  FontDialogTitle = "fontDialogTitle",
+  FontTtfDesc = "fontTtfDesc",
+  FontWoff2Desc = "fontWoff2Desc",
   CardLexicon = "cardLexicon",
   CardDuolingoLabel = "cardDuolingoLabel",
   CardDuolingoTitle = "cardDuolingoTitle",
@@ -31,6 +34,7 @@ export const enum HomeKey {
   Aria_LanguageSwitch = "ariaLanguageSwitch",
   Aria_Logo = "ariaLogo",
   Aria_Contact = "ariaContact",
+  Aria_Close = "ariaClose",
 }
 
 /** 首页文案表：每个 key 都必须在每种语言里给出译文，漏写会直接报类型错误 */
@@ -47,6 +51,9 @@ export interface HomePageText {
   [HomeKey.CardTutorial]: string;
   [HomeKey.CardFontLabel]: string;
   [HomeKey.CardFontTitle]: string;
+  [HomeKey.FontDialogTitle]: string;
+  [HomeKey.FontTtfDesc]: string;
+  [HomeKey.FontWoff2Desc]: string;
   [HomeKey.CardLexicon]: string;
   [HomeKey.CardDuolingoLabel]: string;
   [HomeKey.CardDuolingoTitle]: string;
@@ -60,6 +67,7 @@ export interface HomePageText {
   [HomeKey.Aria_LanguageSwitch]: string;
   [HomeKey.Aria_Logo]: string;
   [HomeKey.Aria_Contact]: string;
+  [HomeKey.Aria_Close]: string;
 }
 
 /** 首页各语言的翻译表 */
@@ -76,8 +84,11 @@ export const LANG_TO_HOME_PAGE_TEXT_MAP: Record<Lang, HomePageText> = {
     [HomeKey.CardVocabulary]: "自由语词汇表",
     [HomeKey.CardGrammar]: "自由语语法",
     [HomeKey.CardTutorial]: "自由语统合教程",
-    [HomeKey.CardFontLabel]: "WOFF2自由语字体",
+    [HomeKey.CardFontLabel]: "自由语字体",
     [HomeKey.CardFontTitle]: "Nozu硬黑体",
+    [HomeKey.FontDialogTitle]: "下载字体",
+    [HomeKey.FontTtfDesc]: "TrueType 字体 · 可安装到系统",
+    [HomeKey.FontWoff2Desc]: "Web 字体 · 体积更小，适合网页使用",
     [HomeKey.CardLexicon]: "Nortu 词匠",
     [HomeKey.CardDuolingoLabel]: "自由语“多邻国”",
     [HomeKey.CardDuolingoTitle]: "『诺斯通』",
@@ -91,6 +102,7 @@ export const LANG_TO_HOME_PAGE_TEXT_MAP: Record<Lang, HomePageText> = {
     [HomeKey.Aria_LanguageSwitch]: "语言切换",
     [HomeKey.Aria_Logo]: "查看自由语 logo 比例",
     [HomeKey.Aria_Contact]: "联系方式",
+    [HomeKey.Aria_Close]: "关闭",
   },
   en: {
     [HomeKey.VersionDesktop]: "Desktop",
@@ -103,8 +115,11 @@ export const LANG_TO_HOME_PAGE_TEXT_MAP: Record<Lang, HomePageText> = {
     [HomeKey.CardVocabulary]: "Nortu Vocab",
     [HomeKey.CardGrammar]: "Nortu Grammar",
     [HomeKey.CardTutorial]: "Nortu Tutorial",
-    [HomeKey.CardFontLabel]: "WOFF2 Nortu font",
+    [HomeKey.CardFontLabel]: "Nortu font",
     [HomeKey.CardFontTitle]: "Nozu Sans",
+    [HomeKey.FontDialogTitle]: "Download font",
+    [HomeKey.FontTtfDesc]: "TrueType font · install on desktop",
+    [HomeKey.FontWoff2Desc]: "Web font · smaller, for web use",
     [HomeKey.CardLexicon]: "Nortu 词匠",
     [HomeKey.CardDuolingoLabel]: "Nortu “Duolingo”",
     [HomeKey.CardDuolingoTitle]: "『诺斯通』",
@@ -118,6 +133,7 @@ export const LANG_TO_HOME_PAGE_TEXT_MAP: Record<Lang, HomePageText> = {
     [HomeKey.Aria_LanguageSwitch]: "Language",
     [HomeKey.Aria_Logo]: "View Nortu logo proportions",
     [HomeKey.Aria_Contact]: "Contact",
+    [HomeKey.Aria_Close]: "Close",
   },
 };
 

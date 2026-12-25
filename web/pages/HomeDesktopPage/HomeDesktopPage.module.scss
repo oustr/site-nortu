@@ -286,7 +286,7 @@ $heading-ink: #222222;
  * 「自由语」（英文版为发音 /ˈnɔːrtuː/）：排在「logo + Nortu」下方一行，
  * 靠右对齐到上一行的右边缘，常规字重（不加粗），比主字明显小一档。
  * 行高单独写死，否则会继承主字的 104px，把上下两行撑开。
- * 走系统原生字体：音标里的特殊字符 Nozu Sans 子集没有覆盖。
+ * 音标字符也由 Nozu Sans 覆盖，跟随全站字体，不再切系统字体。
  */
 .headingSub {
   align-self: flex-end;
@@ -294,7 +294,6 @@ $heading-ink: #222222;
   margin-top: -10px;
   /* 右边缘再往左收一点，不贴着 Nortu 的末笔 */
   margin-right: 14px;
-  font-family: t.$font-system;
   font-size: 32px;
   font-weight: 400;
   line-height: 38px;
@@ -381,7 +380,10 @@ $heading-ink: #222222;
   border-radius: 12px;
   background-color: t.$surface-dark;
   color: t.$ink-dark-1;
+  font-family: inherit;
+  text-align: left;
   text-decoration: none;
+  cursor: pointer;
   /* 卡片整块是跳转 / 弹窗入口，不允许选中文字，避免误拖出蓝色选区 */
   user-select: none;
   transition:

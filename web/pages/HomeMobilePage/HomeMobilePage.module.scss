@@ -396,13 +396,12 @@ $heading-ink: #222222;
 
 /*
  * 标题下的语言名（中文「自由语」/ 英文发音 /ˈnɔːrtuː/）：
- * 走系统原生字体，音标里的特殊字符 Nozu Sans 子集没有覆盖。
+ * 音标字符也由 Nozu Sans 覆盖，跟随全站字体，不再切系统字体。
  */
 .headingSub {
   align-self: flex-end;
   margin-top: u(-10 * $desktop-ratio);
   margin-right: u(14 * $desktop-ratio);
-  font-family: t.$font-system;
   font-size: u(32 * $desktop-ratio);
   font-weight: 400;
   line-height: u(38 * $desktop-ratio);
@@ -496,7 +495,10 @@ $heading-ink: #222222;
   /* 与 PC 端首页卡片同一套深色 token */
   background-color: t.$surface-dark;
   color: t.$ink-dark-1;
+  font-family: inherit;
+  text-align: left;
   text-decoration: none;
+  cursor: pointer;
   user-select: none;
   transition:
     background-color 200ms,

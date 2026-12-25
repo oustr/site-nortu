@@ -8,6 +8,7 @@ import {
 } from "@remixicon/react";
 import ContactDialog from "../../components/ContactDialog/ContactDialog.tsx";
 import DotBackground from "../../components/DotBackground/DotBackground.tsx";
+import FontDialog from "../../components/FontDialog/FontDialog.tsx";
 import HoverFill from "../../components/HoverFill/HoverFill.tsx";
 import LanguageSwitch from "../../components/LanguageSwitch/LanguageSwitch.tsx";
 import LogoDialog from "../../components/LogoDialog/LogoDialog.tsx";
@@ -26,9 +27,12 @@ const HomeDesktopPage = () => {
   /** 标题左边的 logo 钮：点开看标记的比例图 */
   const [logoOpen, setLogoOpen] = useState(false);
   const closeLogo = useCallback(() => setLogoOpen(false), []);
-  /** 单张卡片：站内路由、外部链接与下载 */
+  /** 字体下载卡：点开弹窗选 TTF / WOFF2 */
+  const [fontOpen, setFontOpen] = useState(false);
+  const closeFont = useCallback(() => setFontOpen(false), []);
+  /** 单张卡片：站内路由、外部链接、下载与弹窗入口 */
   const renderCard = (item: ResourceLink) => {
-    const isDownload = Boolean(item.download);
+    const isDownload = Boolean(item.download) || Boolean(item.dialog);
     const cardBody = (
       <>
         <span className={styles.text}>
@@ -45,6 +49,20 @@ const HomeDesktopPage = () => {
         )}
       </>
     );
+
+    /* 弹窗入口：整张卡开弹窗（目前只有字体下载） */
+    if (item.dialog === "font") {
+      return (
+        <button
+          key={item.dialog}
+          type="button"
+          className={styles.card}
+          onClick={() => setFontOpen(true)}
+        >
+          {cardBody}
+        </button>
+      );
+    }
 
     /* 站内页面：整张卡走路由跳转，不在新标签页打开 */
     if (item.to) {
@@ -145,6 +163,7 @@ const HomeDesktopPage = () => {
       ))}
       <ContactDialog open={contactOpen} onClose={closeContact} />
       <LogoDialog open={logoOpen} onClose={closeLogo} />
+      <FontDialog open={fontOpen} onClose={closeFont} />
     </div>
   );
 };

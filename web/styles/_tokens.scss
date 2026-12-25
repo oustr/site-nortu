@@ -23,10 +23,3 @@ $line-dark-strong: #666666;
 $ink-dark-1: #f5f5f5;
 $ink-dark-2: #cecece;
 $ink-dark-3: #909090;
-
-/*
- * 系统原生字体栈：音标等 Nozu Sans 子集覆盖不到的字符走这里，
- * 各平台直接取本地系统字体，避免缺字或字形不统一。
- */
-$font-system:
-  system-ui, -apple-system, "Segoe UI", "Noto Sans SC", sans-serif;
