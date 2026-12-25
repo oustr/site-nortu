@@ -49,7 +49,7 @@ const MobileFontDialog = ({ onClose }: MobileFontDialogProps) => {
             <RiCloseLine className={styles.iconClose} />
           </button>
         </header>
-        <p className={styles.subtitle}>Nozu Sans for Nortu 1.001</p>
+        <p className={styles.subtitle}>Nozu Sans for Nortu 1.002</p>
 
         <ScrollArea className={styles.body}>
           <div className={styles.list}>

@@ -24,7 +24,7 @@ const FontDialog = ({ open, onClose }: FontDialogProps) => {
       open={open}
       onClose={onClose}
       title={t[HomeKey.FontDialogTitle]}
-      subtitle="Nozu Sans for Nortu 1.001"
+      subtitle="Nozu Sans for Nortu 1.002"
       maxWidth={380}
     >
       <div className={styles.list}>

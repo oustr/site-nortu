@@ -1,5 +1,5 @@
-import nozuSansTtfUrl from "../assets/fonts/Nozu Sans for Nortu 1.001.ttf?url";
-import nozuSansWoff2Url from "../assets/fonts/Nozu Sans for Nortu 1.001.woff2?url";
+import nozuSansTtfUrl from "../assets/fonts/Nozu Sans for Nortu 1.002.ttf?url";
+import nozuSansWoff2Url from "../assets/fonts/Nozu Sans for Nortu 1.002.woff2?url";
 import { HomeKey } from "../i18n/home.ts";
 import type { LocalizedText } from "../i18n/home.ts";
 
@@ -21,13 +21,13 @@ export const fontDownloads: FontDownload[] = [
     format: "TTF",
     description: HomeKey.FontTtfDesc,
     href: nozuSansTtfUrl,
-    filename: "Nozu Sans for Nortu 1.001.ttf",
+    filename: "Nozu Sans for Nortu 1.002.ttf",
   },
   {
     format: "WOFF2",
     description: HomeKey.FontWoff2Desc,
     href: nozuSansWoff2Url,
-    filename: "Nozu Sans for Nortu 1.001.woff2",
+    filename: "Nozu Sans for Nortu 1.002.woff2",
   },
 ];
 
