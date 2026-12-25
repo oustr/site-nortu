@@ -3,6 +3,12 @@ import { RiCheckLine, RiFileCopyLine } from "@remixicon/react";
 import Dialog from "../Dialog/Dialog.tsx";
 import styles from "./ContactDialog.module.scss";
 import {
+  ContactKey,
+  LANG_TO_CONTACT_TEXT_MAP,
+  resolveContactText,
+} from "../../i18n/contact.ts";
+import { useLanguage } from "../../language.ts";
+import {
   authorBlock,
   authorQQGroupBlock,
   communityQQGroupBlock,
@@ -62,6 +68,7 @@ interface ContactDialogProps {
  * 关闭方式只有右上角的 ×：点遮罩、按 Esc 都不关。
  */
 const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
+  const t = LANG_TO_CONTACT_TEXT_MAP[useLanguage()];
   /** 刚复制过的那张卡的 key，用来把图标换成对勾 */
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const timerRef = useRef<number | undefined>(undefined);
@@ -98,7 +105,9 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
   };
 
   const renderCard = (card: ContactCard) => {
-    const key = `${card.label}-${card.value}`;
+    const label = resolveContactText(card.label, t);
+    const desc = card.desc ? resolveContactText(card.desc, t) : undefined;
+    const key = `${label}-${card.value}`;
     const copied = copiedKey === key;
 
     return (
@@ -107,11 +116,11 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
         type="button"
         className={styles.card}
         onClick={() => handleCopy(card.value, key)}
-        aria-label={`复制 ${card.label}：${card.value}`}
+        aria-label={t[ContactKey.Aria_CopyCard](label, card.value)}
       >
         <span className={styles.cardText}>
-          <span className={styles.cardLabel}>{card.label}</span>
-          {card.desc && <span className={styles.cardDesc}>{card.desc}</span>}
+          <span className={styles.cardLabel}>{label}</span>
+          {desc && <span className={styles.cardDesc}>{desc}</span>}
           <span className={styles.cardValue}>
             {card.prefix && card.value.startsWith(card.prefix) ? (
               <>
@@ -136,13 +145,28 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
    * 联络大块：标题下拆成若干小块，每块独立复制自己的号码。
    * 有二维码的左二维码右文字，没有二维码的只排文字。
    */
-  const renderGroupBlock = (block: QQGroupBlockInfo) => (
-    <div key={block.label} className={styles.groupBlock}>
-      <span className={styles.groupBlockLabel}>{block.label}</span>
+  const renderGroupBlock = (block: QQGroupBlockInfo) => {
+    const blockLabel = resolveContactText(block.label, t);
+
+    return (
+    <div key={blockLabel} className={styles.groupBlock}>
+      <span className={styles.groupBlockLabel}>{blockLabel}</span>
       <div className={styles.groupItems}>
         {block.groups.map((group) => {
-          const key = `${block.label}-${group.name}-${group.value}`;
+          const key = `${blockLabel}-${group.name}-${group.value}`;
           const copied = copiedKey === key;
+          const caption = group.caption
+            ? resolveContactText(group.caption, t)
+            : undefined;
+          const nameLabel = group.nameLabel
+            ? resolveContactText(group.nameLabel, t)
+            : undefined;
+          const valueLabel = group.valueLabel
+            ? resolveContactText(group.valueLabel, t)
+            : undefined;
+          const note = group.note
+            ? resolveContactText(group.note, t)
+            : undefined;
 
           return (
             <button
@@ -150,7 +174,11 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
               type="button"
               className={styles.groupItem}
               onClick={() => handleCopy(group.value, key)}
-              aria-label={`复制 ${block.label} ${group.name}：${group.value}`}
+              aria-label={t[ContactKey.Aria_CopyGroupItem](
+                blockLabel,
+                group.name,
+                group.value
+              )}
             >
               {copied ? (
                 <RiCheckLine size={16} className={styles.groupCopyActive} />
@@ -163,31 +191,31 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
                     <img
                       className={styles.qrImage}
                       src={group.qrUrl}
-                      alt={`${group.name} ${group.value} 二维码`}
+                      alt={t[ContactKey.Aria_QrAlt](group.name, group.value)}
                       width={84}
                       height={84}
                       loading="lazy"
                     />
-                    {group.caption && (
-                      <span className={styles.qrCaption}>{group.caption}</span>
+                    {caption && (
+                      <span className={styles.qrCaption}>{caption}</span>
                     )}
                   </span>
                   <span className={styles.groupInfo}>
                     <span className={styles.groupName}>
-                      {group.nameLabel && (
+                      {nameLabel && (
                         <span className={styles.groupFieldLabel}>
-                          {group.nameLabel}
+                          {nameLabel}
                         </span>
                       )}
                       {group.name}
                     </span>
-                    {group.note && (
-                      <span className={styles.groupNote}>{group.note}</span>
+                    {note && (
+                      <span className={styles.groupNote}>{note}</span>
                     )}
                     <span className={styles.groupValue}>
-                      {group.valueLabel && (
+                      {valueLabel && (
                         <span className={styles.groupFieldLabel}>
-                          {group.valueLabel}
+                          {valueLabel}
                         </span>
                       )}
                       {group.value}
@@ -197,20 +225,20 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
               ) : (
                 <span className={styles.groupText}>
                   <span className={styles.groupName}>
-                    {group.nameLabel && (
+                    {nameLabel && (
                       <span className={styles.groupFieldLabel}>
-                        {group.nameLabel}
+                        {nameLabel}
                       </span>
                     )}
                     {group.name}
                   </span>
-                  {group.note && (
-                    <span className={styles.groupNote}>{group.note}</span>
+                  {note && (
+                    <span className={styles.groupNote}>{note}</span>
                   )}
                   <span className={styles.groupValue}>
-                    {group.valueLabel && (
+                    {valueLabel && (
                       <span className={styles.groupFieldLabel}>
-                        {group.valueLabel}
+                        {valueLabel}
                       </span>
                     )}
                     {group.value}
@@ -222,7 +250,8 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
         })}
       </div>
     </div>
-  );
+    );
+  };
 
   /* 合并块：一个名字带若干行平台号，点哪行复制哪行 */
   const renderBlock = (block: ContactBlock) => (
@@ -230,20 +259,26 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
       <span className={styles.blockHeading}>{block.heading}</span>
       <div className={styles.rows}>
         {block.rows.map((row) => {
-          const key = `${block.heading}-${row.label}-${row.value}`;
+          const label = resolveContactText(row.label, t);
+          const key = `${block.heading}-${label}-${row.value}`;
           const copied = copiedKey === key;
           const namePart = row.name ? `${row.name} ` : "";
 
           return (
             <button
-              key={row.label}
+              key={label}
               type="button"
               className={styles.row}
               onClick={() => handleCopy(row.value, key)}
-              aria-label={`复制 ${block.heading} 的 ${row.label}：${namePart}${row.value}`}
+              aria-label={t[ContactKey.Aria_CopyRow](
+                block.heading,
+                label,
+                namePart,
+                row.value
+              )}
             >
               <span className={styles.rowText}>
-                <span className={styles.rowLabel}>{row.label}</span>
+                <span className={styles.rowLabel}>{label}</span>
                 {row.name && <span className={styles.rowName}>{row.name}</span>}
                 <span className={styles.rowValue}>{row.value}</span>
               </span>
@@ -263,14 +298,14 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
     <Dialog
       open={open}
       onClose={onClose}
-      title="联系方式"
+      title={t[ContactKey.DialogTitle]}
       maxWidth={dialogMaxWidth}
     >
       <div className={styles.contact}>
         <div className={styles.layout}>
           <section className={styles.col}>
-            <h3 className={styles.sectionTitle}>自由语及作者</h3>
-            <p className={styles.note}>Nosto直接维护的目前只有这些~</p>
+            <h3 className={styles.sectionTitle}>{t[ContactKey.SectionAuthor]}</h3>
+            <p className={styles.note}>{t[ContactKey.SectionAuthorNote]}</p>
             <div className={styles.grid}>
               {renderCard(websiteCard)}
               {/* 自由语讨论群：QQ群大块里放两个群小块 */}
@@ -282,15 +317,21 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
           <div className={styles.colRest}>
             <div className={styles.colCommunity}>
               <section className={styles.col}>
-                <h3 className={styles.sectionTitle}>自由语贡献者</h3>
+                <h3 className={styles.sectionTitle}>
+                  {t[ContactKey.SectionContributors]}
+                </h3>
                 <div className={styles.grid}>
                   {contributorBlocks.map((block) => renderBlock(block))}
                 </div>
               </section>
 
               <section className={`${styles.col} ${styles.subSection}`}>
-                <h3 className={styles.sectionTitle}>自由语社区</h3>
-                <p className={styles.note}>社区自发维护，感谢大家支持~</p>
+                <h3 className={styles.sectionTitle}>
+                  {t[ContactKey.SectionCommunity]}
+                </h3>
+                <p className={styles.note}>
+                  {t[ContactKey.SectionCommunityNote]}
+                </p>
                 <div className={styles.grid}>
                   {renderGroupBlock(tencentChannelBlock)}
                   {renderGroupBlock(communityQQGroupBlock)}
@@ -299,10 +340,8 @@ const ContactDialog = ({ open, onClose }: ContactDialogProps) => {
             </div>
 
             <section className={`${styles.col} ${styles.colDerived}`}>
-              <h3 className={styles.sectionTitle}>社区衍生</h3>
-              <p className={styles.note}>
-                社区自由语，即社区对标准自由语进行改造后的衍生语言
-              </p>
+              <h3 className={styles.sectionTitle}>{t[ContactKey.SectionDerived]}</h3>
+              <p className={styles.note}>{t[ContactKey.SectionDerivedNote]}</p>
               <div className={styles.grid}>
                 {renderGroupBlock(derivedQQGroupBlock)}
               </div>

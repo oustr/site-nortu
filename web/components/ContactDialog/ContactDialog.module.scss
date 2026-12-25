@@ -248,7 +248,7 @@ $four-col-min: $col-width * 3 + $last-col-width + $col-gap * 3;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 0;
   padding: 8px 8px 6px;
   border-radius: 10px;
   background-color: t.$paper;
@@ -258,6 +258,8 @@ $four-col-min: $col-width * 3 + $last-col-width + $col-gap * 3;
   display: block;
   width: 84px;
   height: 84px;
+  /* SVG 自带留白：底部 4/37 的静区，用负外边距收掉，让说明文字贴近二维码 */
+  margin-bottom: -6px;
   border-radius: 4px;
 }
 
@@ -267,6 +269,11 @@ $four-col-min: $col-width * 3 + $last-col-width + $col-gap * 3;
   line-height: 14px;
   letter-spacing: 0.01em;
   white-space: nowrap;
+}
+
+/* 中文的字面比英文高，稍微留一点上间距，别贴着二维码 */
+.qrCaption:lang(zh) {
+  margin-top: 2px;
 }
 
 /* 右侧两行：群名在上、群号在下，整体与二维码垂直居中 */

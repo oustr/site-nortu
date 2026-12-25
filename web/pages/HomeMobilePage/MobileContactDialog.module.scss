@@ -116,7 +116,7 @@
 .section + .section {
   margin-top: u(16);
   padding-top: u(14);
-  border-top: 1px dashed t.$line-strong;
+  border-top: u(2) dashed t.$line-strong;
 }
 
 .sectionTitle {
@@ -243,7 +243,7 @@
   flex: none;
   flex-direction: column;
   align-items: center;
-  gap: u(6);
+  gap: 0;
   padding: u(6) u(6) u(5);
   border-radius: u(10);
   background: t.$paper;
@@ -253,6 +253,8 @@
   display: block;
   width: u(76);
   height: u(76);
+  /* SVG 自带留白：底部 4/37 的静区，用负外边距收掉，让说明文字贴近二维码 */
+  margin-bottom: u(-6);
   border-radius: u(4);
 }
 
@@ -261,7 +263,13 @@
   font-size: u(11);
   line-height: u(14);
   letter-spacing: 0.01em;
-  white-space: nowrap;
+  white-space: pre-line;
+  text-align: center;
+}
+
+/* 中文的字面比英文高，稍微留一点上间距，别贴着二维码 */
+.qrCaption:lang(zh) {
+  margin-top: u(2);
 }
 
 .groupInfo {
