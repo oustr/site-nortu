@@ -15,6 +15,21 @@
     />
     <title>Nortu 自由语</title>
     <!--
+      预加载全站字体 Nozu Sans：@font-face 声明的字体要等页面真正用到文字时
+      浏览器才开始下载，而本站在 JS 挂载后才渲染首屏，顺序就变成
+      「JS 下载 → React 挂载 → 才发字体请求 → 先用后备字体画一遍 → 字体到了再切」。
+      在 head 里提前 preload，字体与 JS / CSS 并行下载，首屏渲染时已经就绪；
+      font 请求走 CORS 模式，所以必须带 crossorigin，否则会重复下载一次。
+      路径写成源文件路径，Vite 会在构建时替换成带 hash 的产物地址。
+    -->
+    <link
+      rel="preload"
+      href="/web/assets/fonts/Nozu Sans for Nortu 1.002.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <!--
       favicon 用自由语标记：浅色模式用深色 logo（favicon-light.svg），
       深色模式用浅色 logo（favicon-dark.svg）。
       Safari 不支持 link 上的 media 属性，所以统一由下面的脚本按系统主题切换；
