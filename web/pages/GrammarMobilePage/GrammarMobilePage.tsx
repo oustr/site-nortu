@@ -138,9 +138,7 @@ const GrammarMobilePage = () => {
                     <code className={styles.code}>web/assets/grammar/</code>
                     {"，刷新后就会出现在左边。"}
                   </p>
-                  <p className={styles.emptyFile}>
-                    自由语语法 — xxx.nobject.json
-                  </p>
+                  <p className={styles.emptyFile}>xxx.nobject</p>
                 </div>
               )}
             </div>

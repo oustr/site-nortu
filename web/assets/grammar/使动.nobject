@@ -1,0 +1,100 @@
+#text 以“◣"r"◥”结尾的◣675◥可以加◣5191◥变成“使……”，比如：
+#syntanode [v][一个害怕的怪物(怪物自己害怕)]
+#syntanode.0 [v] ◣3062◥
+#syntanode.1 [n*]
+#syntanode.1.0 [o] ◣1422◥
+#syntanode.1.1 [n*] ◣4654◥
+#syntanode [n][使(人)害怕的怪物]
+#syntanode.0 [v]
+#syntanode.0.0 [v*] ◣3062◥
+#syntanode.0.1 [u] ◣5191◥
+#syntanode.1 [n*]
+#syntanode.1.0 [o] ◣1422◥
+#syntanode.1.1 [n*] ◣4654◥
+#text 这里◣5191◥是一个◣4778◥，是形容◣675◥的，最终◣307◥整体仍然是◣675◥。
+#text 
+#text 注意，有的◣675◥意思只有“自己做什么”：
+#text ◣4986,1314,3062◥：我害怕
+#text ◣4986,3062◥：害怕我
+#text ◣4986,307◥：使我害怕
+#text ◣3062,4986◥：感到害怕的我
+#text ◣307,4986◥：让人害怕的我
+#text 但有的◣675◥有两种用法，有的情况是“自己做什么”（A），有的情况下是“让什么做什么”（B），这取决于是用的什么形式（同样的形式在各种语境里意思是一样的，不会出现同样的形式在不同语境有不同意思），比如：
+#text ◣4986,1314,3588◥：我（让自己）藏起来——A
+#text ◣4986,3588◥：把我藏起来——B
+#text ◣3588,4986◥：躲藏的我——A
+#text ◣4863,4986◥：把其他什么藏起来的我——B
+#text 因此上面两类◣675◥在是否加◣5191◥上是略有区别的
+#text 
+#text 此外，◣3734◥也可以做到类似的事情，前面可以加◣3138◥或者◣675◥，比如：
+#syntanode [v][我心情好]
+#syntanode.0 [n] ◣4986◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [o] ◣2590◥
+#syntanode [v][花朵让(人)心情好]
+#syntanode.0 [n] ◣3081◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [o]
+#syntanode.2.0 [o] ◣2590◥
+#syntanode.2.1 [z] ◣3734◥
+#syntanode [n][令(人)害怕的怪物]
+#syntanode.0 [o]
+#syntanode.0.0 [v] ◣3062◥
+#syntanode.0.1 [z] ◣3734◥
+#syntanode.1 [n*]
+#syntanode.1.0 [o] ◣1422◥
+#syntanode.1.1 [n*] ◣4654◥
+#text 这里◣3734◥是一个◣1080◥，最后会把整体变成◣3138◥。
+#text 
+#text ◣1557◥，前面可以接◣4288◥、◣675◥、◣3138◥，意思上类似英语中的“-ize”或者中文的“xx化”，比如：
+#syntanode [n][使(人)变成丧尸的物质]
+#syntanode.0 [v][丧尸化]
+#syntanode.0.0 [n] ◣4013◥
+#syntanode.0.1 [c] ◣1557◥
+#syntanode.1 [n*] ◣3869◥
+#syntanode [n][让(人)害怕的怪物]
+#syntanode.0 [v]
+#syntanode.0.0 [v] ◣3062◥
+#syntanode.0.1 [c] ◣1557◥
+#syntanode.1 [n*]
+#syntanode.1.0 [o] ◣1422◥
+#syntanode.1.1 [n*] ◣4654◥
+#syntanode [v][这花是让(人)心情好的]
+#syntanode.0 [n]
+#syntanode.0.0 [o] ◣4528◥
+#syntanode.0.1 [n*] ◣3081◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [v*]
+#syntanode.2.0 [o] ◣2590◥
+#syntanode.2.1 [z] ◣1557◥
+#text 这里◣1557◥是一个◣1080◥，最后会把整体变成◣675◥。
+#text 
+#text 以上三种的语义有一些微妙的区别。
+#text ◣3062,5191,1422,4654◥：这个◣4654◥客观效果上是让人◣3062◥的。
+#text ◣3062,3734,1422,4654◥：◣3062,3734◥是这个◣4654◥的一个特质、一个◣3138◥。
+#text ◣3062,1557,1422,4654◥：这个◣4654◥就是用来让(人)◣3062◥的。
+#text 
+#text 此外，“使得怎样/使得做什么”也不一定要涉及这样的语法，可以像这样：
+#syntanode [v][叫我早点睡觉]
+#syntanode.0 [v*][叫我/让我]
+#syntanode.0.0 [n] ◣4986◥
+#syntanode.0.1 [v*] ◣3965◥
+#syntanode.1 [u][(从句)睡得早]
+#syntanode.1.0 [c] ◣933◥
+#syntanode.1.1 [o]
+#syntanode.1.1.0 [v] ◣1928◥
+#syntanode.1.1.1 [o*] ◣2375◥
+#syntanode [n][把我搞累的一个活儿]
+#syntanode.0 [v][使我变累]
+#syntanode.0.0 [n] ◣4986◥
+#syntanode.0.1 [c] ◣2620◥
+#syntanode.0.2 [o] ◣3051◥
+#syntanode.0.3 [v*] ◣3181◥
+#syntanode.1 [n*]
+#syntanode.1.0 [o] ◣1422◥
+#syntanode.1.1 [n*] ◣4373◥
+#syntanode [n][(让人)成为高手的训练]
+#syntanode.0 [v]
+#syntanode.0.0 [n] ◣1424◥
+#syntanode.0.1 [v*] ◣3293◥
+#syntanode.1 [n*] ◣308◥

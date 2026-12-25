@@ -1,0 +1,40 @@
+#text 人称词直接放在◣4288◥前面可以表示“的”（◣4986,1081◥，我的手机），属于人称词的特殊用法，可见《自由语语法 — 人称 这 那》
+#text 下面三种则是更通用的
+#text 
+#text 第一种◣"xxx",4590◥：xxx这样的
+#syntanode [n][电子游戏般的梦]
+#syntanode.0 [o]
+#syntanode.0.0 [n] ◣3484◥
+#syntanode.0.1 [z] ◣4590◥
+#syntanode.1 [n*] ◣3621◥
+#text 这里◣3484◥本身是◣4288◥，被◣4590◥一带，整块变成◣3138◥，去修饰后面的◣3621◥。
+#text ◣4590◥也常用于把下面这种◣4778◥变成◣3138◥：
+#syntanode [n][来自别的星球的你]
+#syntanode.0 [o]
+#syntanode.0.0 [u]
+#syntanode.0.0.0 [n]
+#syntanode.0.0.0.0 [o] ◣1336◥
+#syntanode.0.0.0.1 [n*] ◣4023◥
+#syntanode.0.0.1 [z] ◣2195◥
+#syntanode.0.1 [z] ◣4590◥
+#syntanode.1 [n*] ◣4633◥
+#text 这里◣1336,4023,2195◥是◣4778◥（来自别的星球的），补上◣4590◥之后才是◣3138◥，才能挂到◣4633◥前面。
+#text 
+#text 第二种◣"xxx",3015◥，通常缩写为◣"xxx",3759◥：属于xxx的
+#syntanode [n][我们队伍的旗帜]
+#syntanode.0 [o]
+#syntanode.0.0 [n]
+#syntanode.0.0.0 [n] ◣3655◥
+#syntanode.0.0.1 [n*] ◣4301◥
+#syntanode.0.1 [z] ◣3759◥
+#syntanode.1 [n*] ◣3546◥
+#text 注意，不需要到处都用◣3015◥，用得太多并不够“自然”，一般是必须要强调拥有/属于关系的时候才加上，比如◣3574,1032◥就不需要说成◣3574,3759,1032◥
+#text 
+#text 第三种◣207,"xxx"◥：属于xxx的。但方向反过来，它修饰自己前面的那个◣4288◥，类似英语的of
+#syntanode [n][我们队伍的旗帜]
+#syntanode.0 [n*] ◣3546◥
+#syntanode.1 [o]
+#syntanode.1.0 [z] ◣207◥
+#syntanode.1.1 [n]
+#syntanode.1.1.0 [n] ◣3655◥
+#syntanode.1.1.1 [n*] ◣4301◥

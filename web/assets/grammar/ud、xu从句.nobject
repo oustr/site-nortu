@@ -1,0 +1,105 @@
+#text 从句整体放在后面，则在开头带一个◣1930◥（缩写◣933◥）：
+#syntanode [v][我知道你知道]
+#syntanode.0 [n] ◣4986◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [v*][知道你知道]
+#syntanode.2.0 [v*] ◣3550◥
+#syntanode.2.1 [n]
+#syntanode.2.1.0 [c] ◣933◥
+#syntanode.2.1.1 [v][你知道]
+#syntanode.2.1.1.0 [n] ◣4633◥
+#syntanode.2.1.1.1 [c] ◣1314◥
+#syntanode.2.1.1.2 [v*] ◣3550◥
+#text 从句整体放在前面，则在结尾带一个◣3014◥：
+#syntanode [v][我知道你知道]
+#syntanode.0 [n]
+#syntanode.0.0 [v][你知道]
+#syntanode.0.0.0 [n] ◣4633◥
+#syntanode.0.0.1 [c] ◣1314◥
+#syntanode.0.0.2 [v*] ◣3550◥
+#syntanode.0.1 [c] ◣3014◥
+#syntanode.1 [n] ◣4986◥
+#syntanode.2 [c] ◣1314◥
+#syntanode.3 [v*] ◣3550◥
+#text 这种从句整体是◣4288◥（比如上面的◣1930,4633,1314,3550◥或◣4633,1314,3550,3014◥），或者特殊情况下（比如为了形容◣3138◥）而变成◣4778◥（比如下面的◣1930,4633,1314,759,2919,391,3603◥）
+#syntanode [v][我很高兴你能理解这个句子]
+#syntanode.0 [n] ◣4986◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [o]
+#syntanode.2.0 [o*] ◣1706◥
+#syntanode.2.1 [u]
+#syntanode.2.1.0 [n]
+#syntanode.2.1.0.0 [c] ◣933◥
+#syntanode.2.1.0.1 [v] ◣4633,1314,759,2919,391,3603◥
+#text 
+#text 英语中“主语从句”对应到自由语：
+#text 首先，在自由语里不一定是从句，有可能是◣2157◥结构（详见《自由语语法 — ◣2157◥》；后面也有可能有这种情况，后续不再赘述）：
+#syntanode [v][the person you love loves you too]
+#syntanode.0 [n]
+#syntanode.0.0 [o][你所爱的]
+#syntanode.0.0.0 [n] ◣4633◥
+#syntanode.0.0.1 [c] ◣3771◥
+#syntanode.0.0.2 [v] ◣184◥
+#syntanode.0.1 [n*] ◣1◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [v*] ◣4633,184,2137◥
+#text 而用从句的话，则大致是：
+#text ◣"xxxx",3014,1314,4288,-111,675,-111,3138◥
+#syntanode [v][“ta是否知道”，这一点这是未知的]
+#syntanode.0 [n]
+#syntanode.0.0 [v] ◣2212,1314,3550,656◥
+#syntanode.0.1 [c] ◣3014◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [o] ◣3550,918,3024◥
+#text ◣3138,4069,933,"xxxx"◥
+#syntanode [v][“ta是否知道”，这一点这是未知的]
+#syntanode.0 [o] ◣3550,918,3024◥
+#syntanode.1 [c] ◣4069◥
+#syntanode.2 [n]
+#syntanode.2.0 [c] ◣933◥
+#syntanode.2.1 [v] ◣2212,1314,3550,656◥
+#text 
+#text 英语中“宾语从句”对应到自由语：
+#text ◣2120,1314,675,-111,3138,933,"xxxx"◥
+#syntanode [v][我很疑惑为什么会这样]
+#syntanode.0 [n] ◣4986◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [o]
+#syntanode.2.0 [o*] ◣5282◥
+#syntanode.2.1 [u]
+#syntanode.2.1.0 [n]
+#syntanode.2.1.0.0 [c] ◣933◥
+#syntanode.2.1.0.1 [v][为什么会这样] ◣1155,5264◥
+#syntanode [v][我希望你能来]
+#syntanode.0 [n] ◣4986◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [v*]
+#syntanode.2.0 [v*] ◣2286◥
+#syntanode.2.1 [n]
+#syntanode.2.1.0 [c] ◣933◥
+#syntanode.2.1.1 [v] ◣4633,1314,3398◥
+#text ◣"xxxx",3014,2120,1314,675,-111,3138◥
+#syntanode [v][我很疑惑为什么会这样]
+#syntanode.0 [u]
+#syntanode.0.0 [n]
+#syntanode.0.0.0 [v] ◣1155,5264◥
+#syntanode.0.0.1 [c] ◣3014◥
+#syntanode.1 [n] ◣4986◥
+#syntanode.2 [c] ◣1314◥
+#syntanode.3 [o] ◣5282◥
+#syntanode [v][我希望你能来]
+#syntanode.0 [n]
+#syntanode.0.0 [v] ◣4633,1314,3398◥
+#syntanode.0.1 [c] ◣3014◥
+#syntanode.1 [n] ◣4986◥
+#syntanode.2 [c] ◣1314◥
+#syntanode.3 [v*] ◣2286◥
+#text 
+#text 英语中“表语从句”对应到自由语：
+#text ◣2120,4513,933,"xxxx"◥
+#syntanode [v][数学，即如何折磨大脑]
+#syntanode.0 [n] ◣804◥
+#syntanode.1 [c] ◣4513◥
+#syntanode.2 [n]
+#syntanode.2.0 [c] ◣933◥
+#syntanode.2.1 [v] ◣2127,2109,1770◥

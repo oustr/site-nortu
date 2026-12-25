@@ -1,0 +1,54 @@
+#text 自由语是主宾谓（SOV）的结构
+#syntanode [v][我喜欢西瓜]
+#syntanode.0 [n] ◣4986◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [v*]
+#syntanode.2.0 [n] ◣3661◥
+#syntanode.2.1 [v*] ◣726◥
+#text 主语后面有◣4513◥（缩写◣1314◥），宾语后面没有，以此下列情况得以区分到底◣675◥前面是主语还是宾语
+#syntanode [v][猫喜欢(猫是主语)]
+#syntanode.0 [n] ◣2878◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [v*] ◣726◥
+#syntanode [v][喜欢猫(猫是宾语)]
+#syntanode.0 [n] ◣2878◥
+#syntanode.1 [v*] ◣726◥
+#text 而如果想要用◣675◥形容◣4288◥，则会是这样
+#syntanode [n][喜欢的猫(猫是去喜欢的主体)]
+#syntanode.0 [v] ◣726◥
+#syntanode.1 [n*] ◣2878◥
+#syntanode [n][喜欢的猫(猫是被喜欢的对象)]
+#syntanode.0 [o]
+#syntanode.0.0 [v] ◣726◥
+#syntanode.0.1 [c] ◣3771◥
+#syntanode.1 [n*] ◣2878◥
+#text ◣2157◥大致可以理解为“用于非句子的◣4513◥”，具体用法见《自由语语法 — ◣2157◥》
+#text 
+#text 自由语中可以用“◣1043◥”将◣675◥变成被动
+#syntanode [v][我正在看]
+#syntanode.0 [n] ◣4986◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [v*]
+#syntanode.2.0 [v*] ◣4762◥
+#syntanode.2.1 [u] ◣2124◥
+#syntanode [v][我正在被看]
+#syntanode.0 [n] ◣4986◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [v*]
+#syntanode.2.0 [v*]
+#syntanode.2.0.0 [v*] ◣4762◥
+#syntanode.2.0.1 [u] ◣1043◥
+#syntanode.2.1 [u] ◣2124◥
+#text 这里有一个常见的缩写是◣918◥相当于◣1043,4636◥，比如：
+#syntanode [n][被喜欢的猫]
+#syntanode.0 [o]
+#syntanode.0.0 [v] ◣726◥
+#syntanode.0.1 [c] ◣918◥
+#syntanode.1 [n*] ◣2878◥
+#text 相当于◣726,1043,4636,2878◥（当然，一般不会这么表述，略有些奇怪）。同时注意，只有“◣"r"◥”结尾的◣675◥可以加◣918◥。
+#text 此外，也可以这样来表示主被动（或者动作的主体/受体）：
+#text ◣726,2120◥：喜欢方
+#text ◣726,1319◥：被喜欢方
+#text ◣726,2017◥：喜欢者
+#text ◣726,3951◥：被喜欢者
+#text 其中，◣2120◥和◣1319◥是一切情况通用的，而◣2017◥和◣3951◥是属于◣1◥范畴的。

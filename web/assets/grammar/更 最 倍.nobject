@@ -1,0 +1,78 @@
+#text ◣4288◥、◣675◥、◣3138◥、◣4778◥后面都可以加◣5053◥或◣1165◥
+#syntanode [v][更加自由语(方式)地思考]
+#syntanode.0 [u]
+#syntanode.0.0 [o*]
+#syntanode.0.0.0 [n] ◣1193◥
+#syntanode.0.0.1 [c] ◣5053◥
+#syntanode.0.1 [u] ◣1205◥
+#syntanode.1 [v*] ◣4205◥
+#syntanode [v][最喜欢当前这个游戏]
+#syntanode.0 [v*]
+#syntanode.0.0 [n]
+#syntanode.0.0.0 [o] ◣759◥
+#syntanode.0.0.1 [n*] ◣3484◥
+#syntanode.0.1 [v*] ◣726◥
+#syntanode.1 [u] ◣1165◥
+#syntanode [n][最好的运动]
+#syntanode.0 [o]
+#syntanode.0.0 [o*] ◣2479◥
+#syntanode.0.1 [u] ◣1165◥
+#syntanode.1 [n*] ◣2724◥
+#syntanode [v][更仔细地看下吧]
+#syntanode.0 [v*]
+#syntanode.0.0 [v*] ◣4762◥
+#syntanode.0.1 [u][更好好地/更仔细地]
+#syntanode.0.1.0 [u*] ◣378◥
+#syntanode.0.1.1 [u] ◣5053◥
+#syntanode.1 [u] ◣3236◥
+#text 
+#text 表达“相比什么更加”，可以用◣343◥，比如：
+#syntanode [c][自由语比英语(更)简单]
+#syntanode.0 [n] ◣1193◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [o]
+#syntanode.2.0 [o*]
+#syntanode.2.0.0 [u]
+#syntanode.2.0.0.0 [n] ◣1801◥
+#syntanode.2.0.0.1 [z] ◣5279◥
+#syntanode.2.0.1 [o*] ◣3360◥
+#syntanode.2.1 [u] ◣-115,5053,-116◥
+#text 有◣343◥的情况下，有没有◣5053◥都是可以的。
+#text 
+#text 有且仅有以下词本身内置了◣5053◥：
+#text ◣3171◥即◣2479,5053◥
+#text ◣1058◥即◣3437,5053◥
+#text ◣4457◥即◣2605,5053◥
+#text ◣5079◥即◣3888,5053◥
+#text 
+#text 表达“什么中最为”，以下都可以：
+#syntanode [v][这些人中ta是最忙的]
+#syntanode.0 [u]
+#syntanode.0.0 [n] ◣4528,1,662◥
+#syntanode.0.1 [c] ◣4571◥
+#syntanode.1 [n] ◣2212◥
+#syntanode.2 [c] ◣1314◥
+#syntanode.3 [o]
+#syntanode.3.0 [o] ◣756◥
+#syntanode.3.1 [u] ◣1165◥
+#syntanode [c][用户中最有意愿的]
+#syntanode.0 [o*]
+#syntanode.0.0 [u]
+#syntanode.0.0.0 [n] ◣315◥
+#syntanode.0.0.1 [z] ◣4251◥
+#syntanode.0.1 [o*] ◣1479◥
+#syntanode.1 [u] ◣1165◥
+#syntanode [o][所有语言中最简单的]
+#syntanode.0 [o*]
+#syntanode.0.0 [u]
+#syntanode.0.0.0 [n] ◣3163,5298◥
+#syntanode.0.0.1 [z] ◣1205◥
+#syntanode.0.1 [o*] ◣3360◥
+#syntanode.1 [u] ◣1165◥
+#text 上述如果没有◣1165◥，但仍然处于多个元素之中的话，表示“在这之中算怎样的，但并不一定是最怎样的”，比如：
+#text ◣3163,5298,1205,3360◥即“所有语言当中算简单的”（不难，但是不一定是最简单的）
+#text 
+#text 表达倍数：
+#text ◣759,443,1314,1336,1205,3126,105,580◥：这个土豆是其他土豆的两倍大
+#text ◣759,443,1314,1336,1205,3126,2167,580◥：这个土豆是其他土豆的两倍大
+#text ◣759,443,1314,1336,1205,3126,2167,557◥：这个土豆比其他土豆小一倍/是其他土豆的二分之一大

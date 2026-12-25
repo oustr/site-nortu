@@ -1,0 +1,39 @@
+#text ◣2157◥本质是“非句子的◣4513◥”
+#text ◣4513◥是用于句子的，比如◣4986,1314,726◥
+#text 但是，如果要表达“Xxx是我喜欢的游戏”则需要这样表达：
+#syntanode [v][Xxx是我喜欢的游戏]
+#syntanode.0 [n] ◣"Xxx"◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [n][我喜欢的游戏]
+#syntanode.2.0 [o][我喜欢的]
+#syntanode.2.0.0 [n] ◣4986◥
+#syntanode.2.0.1 [c] ◣3771◥
+#syntanode.2.0.2 [v] ◣726◥
+#syntanode.2.1 [n*] ◣3484◥
+#text 这里可以理解为，◣4986,1314,726◥为了要用来修饰◣3484◥，把◣4513◥变成了◣2157◥。
+#text 接下来，我们去掉这里的◣4986◥。只剩下◣726◥后，如果还想用◣726◥来形容◣3484◥，则需要像这样：
+#syntanode [v][喜欢的游戏是Xxx]
+#syntanode.0 [n] ◣"Xxx"◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [n][(某人)喜欢的游戏]
+#syntanode.2.0 [o][(某人)喜欢的]
+#syntanode.2.0.0 [v] ◣726◥
+#syntanode.2.0.1 [c] ◣3771◥
+#syntanode.2.1 [n*] ◣3484◥
+#text 需要注意的是，◣726,3771,3484◥（“喜欢的游戏”）和◣726,918,3484◥（“被喜欢的游戏”）稍微有一些意思上的区别，而◣726,3484◥（“游戏”成了喜欢的主语）这种表述是错误的。
+#text 而◣4986,3771,726◥和◣726,3771◥后面并不必须接着被形容的成分，像下面这样用也是可以的：
+#syntanode [v][Xxx是我喜欢的]
+#syntanode.0 [n] ◣"Xxx"◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [o][我喜欢的]
+#syntanode.2.0 [n] ◣4986◥
+#syntanode.2.1 [c] ◣3771◥
+#syntanode.2.2 [v] ◣726◥
+#syntanode [v][Xxx是(某人)喜欢的]
+#syntanode.0 [o][喜欢的]
+#syntanode.0.0 [v] ◣726◥
+#syntanode.0.1 [c] ◣3771◥
+#syntanode.1 [c] ◣4069◥
+#syntanode.2 [n] ◣"Xxx"◥
+#text 当然，语法上成立，不等于用起来顺口，一般就用最直白、最不绕弯子的就可以了：
+#text ◣4986,1314,"Xxx",726◥

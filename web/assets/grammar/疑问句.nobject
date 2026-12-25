@@ -1,0 +1,187 @@
+#text 问“是否”（即一般疑问句），句首直接加◣4907◥，后面的内容就和正常的句子一样：
+#syntanode [c][你知道吗] ◣4907,4633,1314,3550,-104◥
+#syntanode.0 [u] ◣4907◥
+#syntanode.1 [v*]
+#syntanode.1.0 [n] ◣4633◥
+#syntanode.1.1 [c] ◣1314◥
+#syntanode.1.2 [v*] ◣3550◥
+#text 不用◣4907◥也可以带疑问语气，但意思就不再是要确切地问“是否”：
+#text ◣4633,1314,3550,-104◥：你知道？（表达意外；或者稍微表达不确定，希望对方明确肯定一下）
+#text 
+#text 特殊疑问句，特殊疑问词放在句首：
+#syntanode [c][你叫什么名字？] ◣2288,1314,4633,487,-104◥
+#syntanode.0 [n] ◣2288◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [n]
+#syntanode.2.0 [o] ◣4633◥
+#syntanode.2.1 [n*] ◣487◥
+#syntanode [c][你喜欢什么？] ◣2288,4633,1314,726,-104◥
+#syntanode.0 [n] ◣2288◥
+#syntanode.1 [n] ◣4633◥
+#syntanode.2 [c] ◣1314◥
+#syntanode.3 [v*] ◣726◥
+#text 上图这里“正常”的顺序是◣4633,1314,-108,2288,-109,726◥，但由于是特殊疑问词，所以要放到句首
+#syntanode [c][你打算讲什么？] ◣2288,4633,1314,1751,140,-104◥
+#syntanode.0 [n] ◣2288◥
+#syntanode.1 [n] ◣4633◥
+#syntanode.2 [c] ◣1314◥
+#syntanode.3 [v*]
+#syntanode.3.0 [v*] ◣1751◥
+#syntanode.3.1 [u] ◣140◥
+#text 同理，上图“正常”顺序是◣4633,1314,-108,2288,-109,1751,140◥
+#text 
+#text ◣4288◥性质的特殊疑问词：◣2288◥、◣1442◥、◣2802◥、◣2508◥（这些都是可以加◣662◥变成复数的）
+#text ◣3138◥性质的特殊疑问词：◣2630◥
+#text ◣4778◥性质的特殊疑问词：◣2127◥、◣1155◥
+#text 
+#text ◣2288◥的各种例子：
+#syntanode [c][乘坐什么(交通工具)回家？] ◣2288,3430,1205,1527,1528,-104◥
+#syntanode.0 [u]
+#syntanode.0.0 [v]
+#syntanode.0.0.0 [n] ◣2288◥
+#syntanode.0.0.1 [v*] ◣3430◥
+#syntanode.0.1 [z] ◣1205◥
+#syntanode.1 [v*]
+#syntanode.1.0 [n] ◣1527◥
+#syntanode.1.1 [v*] ◣1528◥
+#syntanode [c][从什么变成什么？] ◣2288,2620,2288,1323,-104◥
+#syntanode.0 [n] ◣2288◥
+#syntanode.1 [c] ◣2620◥
+#syntanode.2 [n] ◣2288◥
+#syntanode.3 [v*] ◣1323◥
+#syntanode [c][这么做的目的是什么？]
+#syntanode.0 [u][什么目的地]
+#syntanode.0.0 [n]
+#syntanode.0.0.0 [n] ◣2288◥
+#syntanode.0.0.1 [n*] ◣1333◥
+#syntanode.0.1 [z] ◣1205◥
+#syntanode.1 [v*][做这样的事情]
+#syntanode.1.0 [n][这样的事情]
+#syntanode.1.0.0 [o] ◣5264◥
+#syntanode.1.1 [v*] ◣138◥
+#syntanode [v][这些是什么？] ◣2288,1314,2391,-104◥
+#syntanode.0 [n] ◣2288◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [n] ◣2391◥
+#syntanode [c][哪些是已知的？] ◣2288,662,1314,3550,918,-104◥
+#syntanode.0 [n]
+#syntanode.0.0 [n] ◣2288◥
+#syntanode.0.1 [c] ◣662◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [o]
+#syntanode.2.0 [v] ◣3550◥
+#syntanode.2.1 [c] ◣918◥
+#text 
+#text ◣1442◥的各种例子：
+#syntanode [v][你住在哪里？] ◣1442,4633,1314,4724,-104◥
+#syntanode.0 [n] ◣1442◥
+#syntanode.1 [n] ◣4633◥
+#syntanode.2 [c] ◣1314◥
+#syntanode.3 [v] ◣4724◥
+#text （“正常”顺序：◣4633,1314,-108,1442,-109,4724◥）
+#syntanode [v][你在哪里看的这个视频？] ◣1442,4571,4633,1314,4528,32,4762,-104◥
+#syntanode.0 [u]
+#syntanode.0.0 [n] ◣1442◥
+#syntanode.0.1 [z] ◣4571◥
+#syntanode.1 [n] ◣4633◥
+#syntanode.2 [c] ◣1314◥
+#syntanode.3 [v*]
+#syntanode.3.0 [n]
+#syntanode.3.0.0 [o] ◣4528◥
+#syntanode.3.0.1 [n*] ◣32◥
+#syntanode.3.1 [v*] ◣4762◥
+#syntanode [v][你从哪里来？] ◣1442,2195,4069,4633,-104◥
+#syntanode.0 [o][来自哪里的]
+#syntanode.0.0 [u]
+#syntanode.0.0.0 [n] ◣1442◥
+#syntanode.0.0.1 [z] ◣2195◥
+#syntanode.1 [c] ◣4069◥
+#syntanode.2 [n] ◣4633◥
+#text 
+#text ◣2802◥的各种例子：
+#syntanode [v][选哪个呢？] ◣2802,3921,-104◥
+#syntanode.0 [n] ◣2802◥
+#syntanode.1 [v*] ◣3921◥
+#syntanode [v][哪个数字是正确的呢？] ◣2802,3066,1314,4882,-104◥
+#syntanode.0 [n]
+#syntanode.0.0 [n] ◣2802◥
+#syntanode.0.1 [n*] ◣3066◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [o] ◣4882◥
+#syntanode [v][你什么时候起床？] ◣2802,1665,4571,4633,1314,2275,-104◥
+#syntanode.0 [u]
+#syntanode.0.0 [n][什么时间点]
+#syntanode.0.0.0 [n] ◣2802◥
+#syntanode.0.0.1 [n*] ◣1665◥
+#syntanode.0.1 [z] ◣4571◥
+#syntanode.1 [n] ◣4633◥
+#syntanode.2 [c] ◣1314◥
+#syntanode.3 [v*] ◣2275◥
+#syntanode [v][你什么时间段睡觉？] ◣2802,111,4571,4633,1314,1928,-104◥
+#syntanode.0 [u]
+#syntanode.0.0 [n][什么时间段]
+#syntanode.0.0.0 [n] ◣2802◥
+#syntanode.0.0.1 [n*] ◣111◥
+#syntanode.0.1 [z] ◣4571◥
+#syntanode.1 [n] ◣4633◥
+#syntanode.2 [c] ◣1314◥
+#syntanode.3 [v*] ◣1928◥
+#text 
+#text 注意，◣2802,"xxx"◥和◣2288,"xxx"◥有一些语义上的微妙区别。
+#text ◣2802,"xxx"◥的不同◣"xxx"◥之间是有较强的共性的，是在某个可知的大范围里的，比如◣2802,3066◥、◣2802,1665◥、◣2802,111◥。
+#text 而◣2288,"xxx"◥的不同◣"xxx"◥是有很大差别的，比如◣2288,1333◥、◣2288,2706◥。
+#text 因此，像◣2802,426◥就意味着普通地问具体是日历里哪一天/几号，而◣2288,426◥则更倾向于问是哪种特殊类型的日子。
+#text （注意，自由语里◣2288,426◥没有“星期几”的意思，星期几的话用◣2802,803◥）
+#text 
+#text ◣2508◥的各种例子：
+#syntanode [u][和谁一起？] ◣2508,4307,-104◥
+#syntanode.0 [n] ◣2508◥
+#syntanode.1 [z] ◣4307◥
+#syntanode [v][你爱谁？] ◣2508,4633,1314,184,-104◥
+#syntanode.0 [n] ◣2508◥
+#syntanode.1 [n] ◣4633◥
+#syntanode.2 [c] ◣1314◥
+#syntanode.3 [v*] ◣184◥
+#text 
+#text ◣2630◥的各种例子：
+#syntanode [v][你喜欢怎样的面包？] ◣2630,4805,4633,1314,726,-104◥
+#syntanode.0 [n]
+#syntanode.0.0 [o] ◣2630◥
+#syntanode.0.1 [n*] ◣4805◥
+#syntanode.1 [n] ◣4633◥
+#syntanode.2 [c] ◣1314◥
+#syntanode.3 [v*] ◣726◥
+#syntanode [v][这部手机怎么样？]
+#syntanode.0 [o] ◣2630◥
+#syntanode.1 [c] ◣4069◥
+#syntanode.2 [n]
+#syntanode.2.0 [n] ◣2917◥
+#syntanode.2.1 [n*] ◣1081◥
+#text 
+#text ◣2127◥的各种例子：
+#syntanode [v][怎么做这样的面包呢？] ◣2127,5264,4805,1721,-104◥
+#syntanode.0 [u] ◣2127◥
+#syntanode.1 [v*]
+#syntanode.1.0 [n]
+#syntanode.1.0.0 [o] ◣5264◥
+#syntanode.1.0.1 [n*] ◣4805◥
+#syntanode.1.1 [v*] ◣1721◥
+#syntanode [v][怎么去那里？] ◣2127,1036,1528,-104◥
+#syntanode.0 [u] ◣2127◥
+#syntanode.1 [v*]
+#syntanode.1.0 [n] ◣1036◥
+#syntanode.1.1 [v*] ◣1528◥
+#text 
+#text ◣1155◥的各种例子：
+#syntanode [v][你怎么好像不开心？] ◣1155,4633,1314,58,-104◥
+#syntanode.0 [u] ◣1155◥
+#syntanode.1 [n] ◣4633◥
+#syntanode.2 [c] ◣1314◥
+#syntanode.3 [o] ◣58◥
+#syntanode [v][为什么这样解决呢？] ◣1155,5264,1205,2627,-104◥
+#syntanode.0 [u] ◣1155◥
+#syntanode.1 [v*]
+#syntanode.1.0 [u]
+#syntanode.1.0.0 [o] ◣5264◥
+#syntanode.1.0.1 [z] ◣1205◥
+#syntanode.1.1 [v*] ◣2627◥

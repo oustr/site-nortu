@@ -1,22 +1,23 @@
 /**
- * 语法稿的数据来源：`web/assets/grammar/*.nobject.json`。
+ * 语法稿的数据来源：`web/assets/grammar/*.nobject`。
  *
- * 放稿子的方式就一条：把 `自由语语法 — xxx.nobject.json` **原样**放进
+ * 放稿子的方式就一条：把 `xxx.nobject`（行式格式，一行一块）**原样**放进
  * `web/assets/grammar/`，刷新页面就多一张卡。
- * 文件名不用改、内容不用动——卡片标题就是从文件名里剥掉「自由语语法 — 」和
- * `.nobject.json` 后缀得来的。
+ * 文件名不用改、内容不用动——卡片标题就是文件名去掉 `.nobject` 后缀得来的。
  *
- * 用 `import.meta.glob` 在构建时一次性收进来（eager + default）：文件跟着 bundle 走，
- * 没有运行时请求，也就不存在「路径写错就整页空白」的问题。
+ * 用 `import.meta.glob` 在构建时以 `?raw` 一次性收进来（eager + default）：
+ * 原文跟着 bundle 走，读取时用 `grammar.parser.ts` 解析成块，没有运行时请求，
+ * 也就不存在「路径写错就整页空白」的问题。
  *
  * 一份稿子都没放时，页面显示一条空态提示（见 GrammarDesktopPage），不会报错。
  */
-import type { Block, NobjectFile } from "./grammar.type";
+import { parseGrammarFile } from "./grammar.parser";
+import type { Block } from "./grammar.type";
 
 export interface GrammarDoc {
   /** 文件路径，用作列表 key（同一篇稿子只可能有一个文件） */
   key: string;
-  /** 篇目名：文件名去掉前缀与后缀 */
+  /** 篇目名：文件名去掉 `.nobject` 后缀 */
   title: string;
   blocks: Block[];
 }
@@ -27,10 +28,11 @@ export interface GrammarGroup {
   docs: GrammarDoc[];
 }
 
-const modules = import.meta.glob("../../assets/grammar/*.nobject.json", {
+const modules = import.meta.glob("../../assets/grammar/*.nobject", {
   eager: true,
+  query: "?raw",
   import: "default",
-}) as Record<string, unknown>;
+}) as Record<string, string>;
 
 /**
  * 篇目的分组与顺序：左列按这里的标题分段，段内次序照 `topics` 排。
@@ -70,33 +72,13 @@ const GROUPS: { title: string; topics: string[] }[] = [
 /** 表里没收录的稿子统一归到这一段 */
 const FALLBACK_GROUP_TITLE = "其他";
 
-const TITLE_PREFIX = /^自由语语法\s*[—–-]\s*/;
-const FILE_SUFFIX = /\.nobject\.json$/i;
+const FILE_SUFFIX = /\.nobject$/i;
 
-/** `.../自由语语法 — 使动.nobject.json` → `使动` */
+/** `.../使动.nobject` → `使动` */
 const topicOfPath = (path: string): string => {
   const name = path.slice(path.lastIndexOf("/") + 1);
-  return name.replace(FILE_SUFFIX, "").replace(TITLE_PREFIX, "").trim();
+  return name.replace(FILE_SUFFIX, "").trim();
 };
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null;
-
-/** 只认 `{ type: "nobject", data: { blocks: [...] } }` 这个信封 */
-const isNobjectFile = (value: unknown): value is NobjectFile =>
-  isRecord(value) &&
-  value.type === "nobject" &&
-  isRecord(value.data) &&
-  Array.isArray(value.data.blocks);
-
-const KNOWN_BLOCK_TYPES = new Set(["text", "nortu", "syntanode"]);
-
-/** 块这一层只校验类型与 data 存在：再往下是稿件落盘时写好的，可信 */
-const isBlock = (value: unknown): value is Block =>
-  isRecord(value) &&
-  typeof value.type === "string" &&
-  KNOWN_BLOCK_TYPES.has(value.type) &&
-  isRecord(value.data);
 
 /** 篇标题 → 它该落在哪一段的第几位 */
 const positionOf = new Map<string, { group: number; index: number }>();
@@ -107,13 +89,14 @@ GROUPS.forEach((group, groupIndex) => {
 });
 
 const allDocs: GrammarDoc[] = Object.entries(modules).flatMap(
-  ([path, value]): GrammarDoc[] => {
-    if (!isNobjectFile(value)) return [];
+  ([path, source]): GrammarDoc[] => {
+    const parsed = parseGrammarFile(source);
+    if (!parsed.ok) {
+      console.error(`[grammar] ${path} 解析失败：${parsed.error}`);
+      return [];
+    }
 
-    const blocks = value.data.blocks.filter(isBlock);
-    if (blocks.length === 0) return [];
-
-    return [{ key: path, title: topicOfPath(path), blocks }];
+    return [{ key: path, title: topicOfPath(path), blocks: parsed.blocks }];
   },
 );
 

@@ -1,0 +1,82 @@
+#text 自由语里，按连接的对象有多大，连接词分三档。
+#text 连接两个◣188◥：◣3157◥（并且）、◣2696◥（或者）、◣4711◥（而，两者对立、相反）。
+#syntanode [n][我和TA]
+#syntanode.0 [n] ◣4986◥
+#syntanode.1 [x] ◣3157◥
+#syntanode.2 [n] ◣2212◥
+#syntanode [o][好吃或者昂贵的]
+#syntanode.0 [o] ◣4430◥
+#syntanode.1 [x] ◣2696◥
+#syntanode.2 [o] ◣1266◥
+#syntanode [n][美味却昂贵的蛋糕]
+#syntanode.0 [o][美味却昂贵的]
+#syntanode.0.0 [o] ◣4430◥
+#syntanode.0.1 [x] ◣4711◥
+#syntanode.0.2 [o] ◣1266◥
+#syntanode.1 [n*] ◣4335◥
+#text 连接两个不含◣4513◥/◣4639◥/◣3320◥的语块：◣892◥（并且）、◣3732◥（或者）、◣1361◥（而）。
+#syntanode [v][喜欢很多，却买不起]
+#syntanode.0 [v][喜欢很多]
+#syntanode.0.0 [n] ◣2605◥
+#syntanode.0.1 [v*] ◣726◥
+#syntanode.1 [x] ◣1361◥
+#syntanode.2 [v][买不起]
+#syntanode.2.0 [v] ◣2733◥
+#syntanode.2.1 [v*] ◣1670◥
+#text 连接两个有可能含◣4513◥/◣4639◥/◣3320◥的语块（为了方便指代，这种我们叫它“分句”）：用◣3157,5316◥、◣2696,5316◥、◣4711,5316◥；不想分辨到底用哪个的话可以直接用通用的◣3147◥。
+#syntanode [][我很多都喜欢，但买不起]
+#syntanode.0 []
+#syntanode.0.0 [n] ◣4986◥
+#syntanode.0.1 [c] ◣1314◥
+#syntanode.0.2 [v*]
+#syntanode.0.2.0 [n] ◣2605◥
+#syntanode.0.2.1 [v*] ◣726◥
+#syntanode.1 [x] ◣3147◥
+#syntanode.2 []
+#syntanode.2.0 [v] ◣2733◥
+#syntanode.2.1 [v*] ◣1670◥
+#text 
+#text ◣4892◥、◣2589◥、◣3137◥、◣2730◥、◣5228◥、◣1522◥、◣1329◥、◣3347◥等连接词一般来说有三种形式。以◣4892◥为例：
+#text 分句◣4892◥分句：因为后面，所以前面。
+#syntanode [][TA很不开心，因为失败了]
+#syntanode.0 [v]
+#syntanode.0.0 [n] ◣2212◥
+#syntanode.0.1 [c] ◣1314◥
+#syntanode.0.2 [o]
+#syntanode.0.2.0 [o*] ◣58◥
+#syntanode.0.2.1 [u] ◣1733◥
+#syntanode.1 [x] ◣4892◥
+#syntanode.2 [o]
+#syntanode.2.0 [o*] ◣2562◥
+#syntanode.2.1 [u] ◣4636◥
+#text 分句◣4892,1100◥分句：因为前面，所以后面。
+#syntanode [][因为失败了，所以TA很不开心]
+#syntanode.0 [o]
+#syntanode.0.0 [o*] ◣2562◥
+#syntanode.0.1 [u] ◣4636◥
+#syntanode.1 [x] ◣4892,1100◥
+#syntanode.2 [v]
+#syntanode.2.0 [n] ◣2212◥
+#syntanode.2.1 [c] ◣1314◥
+#syntanode.2.2 [o]
+#syntanode.2.2.0 [o*] ◣58◥
+#syntanode.2.2.1 [u] ◣1733◥
+#text ◣"xxx",4892,4571◥：因为xxx。这里◣4892,4571◥是◣1080◥，和前面的◣4288◥一起组成◣4778◥，修饰后面的部分。
+#syntanode [o][因为你而开心]
+#syntanode.0 [u][因为你]
+#syntanode.0.0 [n] ◣4633◥
+#syntanode.0.1 [z] ◣4892,4571◥
+#syntanode.1 [o*] ◣1706◥
+#text 当然，能这么用不意味着常用，比如几乎不会有◣2730,1100◥这种奇怪的用法
+#text 此外，有时候可能加上◣1972◥、◣2640◥等来形容这些连接词，比如（注意下面这些例子里这些词所加的位置）：
+#text ◣4892,2640,4986,1314,726◥：只是因为我喜欢
+#text ◣3902,5228,2640,1100,3603,140◥：试试就会了
+#text ◣21,1329,1972,4571,4590,3764◥：只有人类除外的世界
+#text 
+#text ◣358◥连接两个分句，表示逻辑或时间上的先后。
+#syntanode [][把蛋准备好后生火]
+#syntanode.0 [v]
+#syntanode.0.0 [n] ◣3246,662◥
+#syntanode.0.1 [v*] ◣4484◥
+#syntanode.1 [x] ◣358◥
+#syntanode.2 [v] ◣1777◥

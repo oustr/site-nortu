@@ -1,7 +1,7 @@
 /**
  * 语法页：顶一条带导航的深色页头，下面左边一列篇目卡，右边把选中的那篇摊成成品正文。
  *
- * 稿子的来源见 `grammar.data.ts`：把 `*.nobject.json` 原样放进
+ * 稿子的来源见 `grammar.data.ts`：把 `*.nobject` 原样放进
  * `web/assets/grammar/` 就会自动变成一张卡，标题由文件名推出来，
  * 分组与顺序则由那张表里的 `GROUPS` 定。
  * 这里只管交互（选哪篇、切篇时把正文滚回顶部）与版面，渲染细节分别在
@@ -142,9 +142,7 @@ const GrammarDesktopPage = () => {
                     <code className={styles.code}>web/assets/grammar/</code>
                     {"，刷新后就会出现在左边。"}
                   </p>
-                  <p className={styles.emptyFile}>
-                    自由语语法 — xxx.nobject.json
-                  </p>
+                  <p className={styles.emptyFile}>xxx.nobject</p>
                 </div>
               )}
             </main>

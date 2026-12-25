@@ -1,0 +1,116 @@
+#text ◣-117,675,-118◥
+#text 什么也不加，就是所谓“一般现在时”
+#syntanode [v][我知道那个]
+#syntanode.0 [n] ◣4986◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [v*]
+#syntanode.2.0 [n] ◣5260◥
+#syntanode.2.1 [v*] ◣3550◥
+#syntanode [v][我很想知道呢]
+#syntanode.0 [n] ◣4986◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [v*]
+#syntanode.2.0 [v*] ◣1022◥
+#syntanode.2.1 [u] ◣1733◥
+#syntanode.3 [c] ◣78◥
+#text ◣-117,675,-118,2124◥
+#text 所谓“进行时”
+#syntanode [v][ta在睡觉]
+#syntanode.0 [n] ◣2212◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [v*]
+#syntanode.2.0 [v*] ◣1928◥
+#syntanode.2.1 [u] ◣2124◥
+#syntanode [v][我在打游戏]
+#syntanode.0 [n] ◣4986◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [v*]
+#syntanode.2.0 [v*] ◣3530◥
+#syntanode.2.1 [u] ◣2124◥
+#text ◣-117,675,-118,140◥
+#text 接下来要做什么/打算做什么，be going to do；◣140◥比后面要说到的◣4686◥一般要更常用、更自然一些
+#syntanode [c][我要睡了]
+#syntanode.0 [n] ◣4986◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [v*]
+#syntanode.2.0 [v*] ◣1928◥
+#syntanode.2.1 [u] ◣140◥
+#text ◣-117,675,-118,4686◥
+#text 将要做什么，强调是在未来而非现在
+#syntanode [n][终将离去的飞鸟]
+#syntanode.0 [v]
+#syntanode.0.0 [v] ◣5103◥
+#syntanode.0.1 [u] ◣4686◥
+#syntanode.1 [n]
+#syntanode.1.0 [o] ◣4528◥
+#syntanode.1.1 [n] ◣3901◥
+#syntanode [v][我们将会重逢]
+#syntanode.0 [n] ◣3655◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [v*]
+#syntanode.2.0 [v*]
+#syntanode.2.0.0 [v*] ◣2849◥
+#syntanode.2.0.1 [u] ◣267◥
+#syntanode.2.1 [u] ◣4686◥
+#text ◣-117,675,-118,4636◥
+#text 做了什么/have done/怎么怎么了
+#syntanode [v][(已经)做了]
+#syntanode.0 [v*] ◣138◥
+#syntanode.1 [u] ◣4636◥
+#text ◣-117,675,-118,4668◥
+#text 之前/以前做什么
+#syntanode [v][我之前在看电影]
+#syntanode.0 [n] ◣4986◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [v*]
+#syntanode.2.0 [v*]
+#syntanode.2.0.0 [n] ◣3747◥
+#syntanode.2.0.1 [v*] ◣4762◥
+#syntanode.2.1 [u] ◣4668◥
+#syntanode [v][曾经爱过ta(现在不爱了)]
+#syntanode.0 [v*]
+#syntanode.0.0 [n] ◣2212◥
+#syntanode.0.1 [v*] ◣184◥
+#syntanode.1 [u] ◣4668◥
+#text ◣-117,675,-118,1654◥
+#text 不，表示否定
+#syntanode [v][我什么也不知道]
+#syntanode.0 [n] ◣4986◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [v*]
+#syntanode.2.0 [v*]
+#syntanode.2.0.0 [n] ◣3163◥
+#syntanode.2.0.1 [v*] ◣3550◥
+#syntanode.2.1 [u] ◣1654◥
+#text 上述这些是可以多个组合的，比如：
+#syntanode [v][先前在吃饭]
+#syntanode.0 [v*]
+#syntanode.0.0 [v*] ◣2049◥
+#syntanode.0.1 [u] ◣2124◥
+#syntanode.1 [u] ◣4668◥
+#syntanode [][本来打算买的，但是...] ◣2733,140,4668,-101,2730,-119◥
+#syntanode.0 [v]
+#syntanode.0.0 [v*]
+#syntanode.0.0.0 [v*] ◣2733◥
+#syntanode.0.0.1 [c] ◣140◥
+#syntanode.0.1 [u] ◣4668◥
+#syntanode.1 [c] ◣2730◥
+#syntanode [v][我以后也不会信的]
+#syntanode.0 [n] ◣4986◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [v*]
+#syntanode.2.0 [v*]
+#syntanode.2.0.0 [v*] ◣1701◥
+#syntanode.2.0.1 [u] ◣4686◥
+#syntanode.2.1 [u] ◣1654◥
+#text 注意，讲到这里，所有这些例子只是说◣2124◥、◣140◥等可以和◣675◥一起用，但不意味着必须和◣675◥一起用，比如：
+#syntanode [v][花正芬芳，也终枯萎]
+#syntanode.0 [n][正芬芳的花]
+#syntanode.0.0 [o]
+#syntanode.0.0.0 [o*] ◣2971◥
+#syntanode.0.0.1 [u] ◣2124◥
+#syntanode.0.1 [n*] ◣3081◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [o]
+#syntanode.2.0 [o*] ◣2276◥
+#syntanode.2.1 [u] ◣140◥

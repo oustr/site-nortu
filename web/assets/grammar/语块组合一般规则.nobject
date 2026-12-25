@@ -1,0 +1,109 @@
+#text 注意，这里说的是一般性的规则，并不意味着可以到处直接套用
+#text 
+#syntanode [] ◣4288◥
+#syntanode.0 [] ◣4288◥
+#syntanode.1 [*] ◣4288◥
+#syntanode [n][手机号码]
+#syntanode.0 [n] ◣1081◥
+#syntanode.1 [n*] ◣3066◥
+#text 
+#syntanode [] ◣4288◥
+#syntanode.0 [] ◣675◥
+#syntanode.1 [*] ◣4288◥
+#syntanode [n][飞鸟]
+#syntanode.0 [v] ◣1957◥
+#syntanode.1 [n*] ◣3901◥
+#text 
+#syntanode [] ◣675◥
+#syntanode.0 [] ◣4288◥
+#syntanode.1 [*] ◣675◥
+#syntanode [v][喝水]
+#syntanode.0 [n] ◣3507◥
+#syntanode.1 [v*] ◣3095◥
+#text 
+#syntanode [] ◣675◥
+#syntanode.0 [] ◣675◥
+#syntanode.1 [*] ◣675◥
+#syntanode [v][喜欢睡觉]
+#syntanode.0 [v] ◣1928◥
+#syntanode.1 [v*] ◣726◥
+#text 
+#syntanode [] ◣4288◥
+#syntanode.0 [] ◣3138◥
+#syntanode.1 [*] ◣4288◥
+#syntanode [n][热水]
+#syntanode.0 [o] ◣713◥
+#syntanode.1 [n*] ◣3507◥
+#text 
+#syntanode [] ◣3138◥
+#syntanode.0 [] ◣4288◥
+#syntanode.1 [*] ◣3138◥
+#syntanode [o][运气好]
+#syntanode.0 [n] ◣596◥
+#syntanode.1 [o*] ◣2479◥
+#text 
+#syntanode [] ◣3138◥
+#syntanode.0 [] ◣675◥
+#syntanode.1 [*] ◣3138◥
+#syntanode [o][跑得快]
+#syntanode.0 [v] ◣4828◥
+#syntanode.1 [o*] ◣3380◥
+#text 注意，这里整个语块本质是◣3138◥，核心是◣3380◥。如果想要表达“快速地跑”（核心是◣675◥），那么可以如下：
+#syntanode []
+#syntanode.0 [] ◣4778◥
+#syntanode.0.0 [] ◣3138◥
+#syntanode.0.1 [z] ◣1205◥
+#syntanode.1 [] ◣675◥
+#syntanode [v][快速地跑]
+#syntanode.0 [u]
+#syntanode.0.0 [o] ◣3380◥
+#syntanode.0.1 [z] ◣1205◥
+#syntanode.1 [v*] ◣4828◥
+#text 
+#text ◣3138◥+◣675◥的情况分为两种
+#text 一种是比较直接的：
+#syntanode [] ◣675◥
+#syntanode.0 [] ◣3138◥
+#syntanode.1 [*] ◣675◥
+#syntanode [v][感觉奇怪]
+#syntanode.0 [o] ◣4369◥
+#syntanode.1 [v*] ◣4811◥
+#text 另一种，◣3138◥实际上会转为◣4288◥（写法上不变，意思发生变化），然后如同◣4288◥+◣675◥的组合一样
+#syntanode [v][讲奇怪的内容]
+#syntanode.0 [n][奇怪的事物]
+#syntanode.0.0 [o] ◣4369◥
+#syntanode.1 [v*] ◣1751◥
+#text 
+#syntanode [] ◣3138◥
+#syntanode.0 [] ◣3138◥
+#syntanode.1 [] ◣3138◥
+#syntanode [o][晴朗而美好的]
+#syntanode.0 [o] ◣4176◥
+#syntanode.1 [o] ◣3325◥
+#text 注意，这里两个◣3138◥之间地位是平等的，不存在谁修饰谁、谁是核心的情况
+#text 
+#syntanode [] ◣4288◥
+#syntanode.0 [*] ◣4288◥
+#syntanode.1 [] ◣4778◥
+#syntanode [v][我只爱你]
+#syntanode.0 [n] ◣4986◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [v*]
+#syntanode.2.0 [n][唯有你/只有你]
+#syntanode.2.0.0 [n*] ◣4633◥
+#syntanode.2.0.1 [u] ◣1972◥
+#syntanode.2.1 [v*] ◣184◥
+#text 
+#syntanode [] ◣675◥
+#syntanode.0 [*] ◣675◥
+#syntanode.1 [] ◣4778◥
+#syntanode [v][好好吃饭]
+#syntanode.0 [v*] ◣3970◥
+#syntanode.1 [u] ◣378◥
+#text 
+#syntanode [] ◣3138◥
+#syntanode.0 [*] ◣3138◥
+#syntanode.1 [] ◣4778◥
+#syntanode [o][很简单]
+#syntanode.0 [o*] ◣3360◥
+#syntanode.1 [u] ◣1733◥

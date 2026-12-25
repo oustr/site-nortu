@@ -1,0 +1,23 @@
+#text ◣3138,4069,4288,-112,675◥（◣4069◥即◣3320◥的缩写），相当于◣4288,-112,675,1314,3138◥
+#syntanode [v][这个问题很奇怪]
+#syntanode.0 [o] ◣4369◥
+#syntanode.1 [c] ◣4069◥
+#syntanode.2 [n]
+#syntanode.2.0 [o] ◣759◥
+#syntanode.2.1 [n*] ◣3555◥
+#text 相当于◣759,3555,1314,4369◥
+#syntanode [v][全部搞定是不可能的]
+#syntanode.0 [o] ◣4975◥
+#syntanode.1 [c] ◣4069◥
+#syntanode.2 [n]
+#syntanode.2.0 [v]
+#syntanode.2.0.0 [n] ◣3163◥
+#syntanode.2.0.1 [v*] ◣2764◥
+#text 相当于◣3163,2764,1314,4975◥
+#syntanode [v][令人震惊的是ta居然逃了]
+#syntanode.0 [o] ◣4912,3734◥
+#syntanode.1 [c] ◣4069◥
+#syntanode.2 [n]
+#syntanode.2.0 [c] ◣933◥
+#syntanode.2.1 [v] ◣2212,1314,1668,4636◥
+#text 相当于◣2212,1314,1668,4636,3014,1314,4912,3734◥

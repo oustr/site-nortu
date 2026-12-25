@@ -1,0 +1,69 @@
+#text ◣3603◥专门指自身有什么能力；◣1670◥则是自身没有什么能力
+#syntanode [v][我会自由语]
+#syntanode.0 [n] ◣4986◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [v*]
+#syntanode.2.0 [n] ◣1193◥
+#syntanode.2.1 [v*] ◣3603◥
+#syntanode [v][我做不到/我不会]
+#syntanode.0 [n] ◣4986◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [v*] ◣1670◥
+#text ◣4775◥指是有可能性的；◣4975◥则是没有可能性
+#syntanode [v][你能进去/你可以进去]
+#syntanode.0 [n] ◣4633◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [o]
+#syntanode.2.0 [v] ◣304◥
+#syntanode.2.1 [o*] ◣4775◥
+#syntanode [v][你过不去的/你没法过去]
+#syntanode.0 [n] ◣4633◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [o]
+#syntanode.2.0 [v] ◣4726◥
+#syntanode.2.1 [o*] ◣4975◥
+#text ◣1802◥、◣1802,918◥即(被)允许的；◣3173◥、◣4895◥、◣4895,918◥则是(被)禁止的
+#syntanode [v][你是被允许进入的]
+#syntanode.0 [n] ◣4633◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [o]
+#syntanode.2.0 [v]
+#syntanode.2.0.0 [v] ◣304◥
+#syntanode.2.0.1 [v*] ◣1802◥
+#syntanode.2.1 [c] ◣918◥
+#syntanode [v][你是被禁止进入的]
+#syntanode.0 [n] ◣4633◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [o]
+#syntanode.2.0 [v]
+#syntanode.2.0.0 [v] ◣304◥
+#syntanode.2.0.1 [v*] ◣4895◥
+#syntanode.2.1 [c] ◣918◥
+#text ◣3949◥即有资格的
+#syntanode [v][你有资格进入]
+#syntanode.0 [n] ◣4633◥
+#syntanode.1 [c] ◣1314◥
+#syntanode.2 [o]
+#syntanode.2.0 [v] ◣304◥
+#syntanode.2.1 [o*] ◣3949◥
+#text 上述这些根据具体语境来使用。
+#text 
+#text 语境1
+#text ◣4907,4986,1314,304,4775,-104◥：我能进去吗？
+#text ◣540,-101,3398,1861,-103◥：当然，欢迎！
+#text ◣1054,-119,3949,1,1972,1314,4775◥：不好意思，只有有资格的人才可以进去
+#text 
+#text 语境2
+#text ◣1801,3495,3603,1,1314,1568,4298,1670,4775◥：会写英语的人可能不会说英语
+#text 
+#text 语境3
+#text ◣5126,-101,4236,2873,2818,297,2930,-119◥：求求了，给我借点钱吧……
+#text ◣4975,-102,4986,1314,297,358,4633,1314,1588,115,4975,2137,-102◥：没门，借了你也不会还
+#text 
+#text 语境4
+#text ◣2613,4307,4590,1972,1802◥：只允许有票的
+#text ◣2613,2021,1205,304,1314,280◥：禁止无票入场/进入/上车
+#text 
+#text 语境5
+#text ◣4907,4986,1314,3902,4775,-104◥：我能试试吗？
+#text ◣3173,-103,981,3878◥：不要！非常危险
