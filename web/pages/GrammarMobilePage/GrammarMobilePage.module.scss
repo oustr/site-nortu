@@ -66,7 +66,7 @@ $header-ink-2: t.$ink-dark-2;
 /* 标题行：顶栏下面唯一一行，整行可点，点开左侧篇目列；与页头按钮一样平时不画底 */
 .titleRow {
   /* 左内距 + 按钮内距 = logo 左缘（12 + (30 - 28) / 2 = 13），文字起笔与 logo 对齐 */
-  padding: u(4) u(12) u(8) u(5);
+  padding: u(5) u(12) u(5) u(5);
   background: $board-bg;
 }
 
