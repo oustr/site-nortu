@@ -565,6 +565,11 @@ $panel-gap: 16px;
   overflow-wrap: anywhere;
 }
 
+/* 墓碑行（已删除词条）的词形：颜色压浅一档，表明它只是存档 */
+.wordFormDeleted {
+  color: t.$ink-3;
+}
+
 /* 词性小标签：按基线对齐会往下沉一截，改成在这一行里居中，再往下压 1px 对齐视觉中线 */
 .wordType {
   position: relative;

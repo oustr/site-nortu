@@ -16,19 +16,23 @@
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import DefinitionText from "../../components/DefinitionText/DefinitionText.tsx";
+import DetailText from "../../components/DetailText/DetailText.tsx";
 import Popover from "../../components/Popover/Popover.tsx";
 import styles from "./GrammarDesktopPage.module.scss";
 import { useGrammarMobile } from "./grammarMobile";
-import type { WordEntry } from "../../data/vocabulary.ts";
+import { definitionSegmentsOf } from "../../data/definition.ts";
+import type { Vocabulary, WordEntry } from "../../data/vocabulary.ts";
 
 interface GrammarWordTokenProps {
   /** 这一格命中的词条 */
   ddi: WordEntry;
   /** 屏幕上这一格的字（与邻格共用的 `'` 已经并回来） */
   text: string;
+  /** 词条所在的词表：解析等价释义与详情里的 Nortu 语块用 */
+  vocabulary: Vocabulary;
 }
 
-const GrammarWordToken = ({ ddi, text }: GrammarWordTokenProps) => {
+const GrammarWordToken = ({ ddi, text, vocabulary }: GrammarWordTokenProps) => {
   const mobile = useGrammarMobile();
   const anchorRef = useRef<HTMLButtonElement>(null);
   /** 最后一次按下时用的指针类型：`click` 自己不带这个信息，只能由 pointerdown 记下来 */
@@ -38,7 +42,8 @@ const GrammarWordToken = ({ ddi, text }: GrammarWordTokenProps) => {
 
   const open = hovered || pinned;
 
-  const definition = ddi.definition.trim();
+  const hasDefinition =
+    definitionSegmentsOf(ddi.definition, vocabulary).length > 0;
   const detail = ddi.detail.trim();
 
   /**
@@ -136,9 +141,12 @@ const GrammarWordToken = ({ ddi, text }: GrammarWordTokenProps) => {
                 </div>
               )}
 
-              {definition ? (
+              {hasDefinition ? (
                 <div className={styles.wordDefinition}>
-                  <DefinitionText text={definition} />
+                  <DefinitionText
+                    text={ddi.definition}
+                    vocabulary={vocabulary}
+                  />
                 </div>
               ) : (
                 <div className={`${styles.wordDefinition} ${styles.wordEmpty}`}>
@@ -146,7 +154,11 @@ const GrammarWordToken = ({ ddi, text }: GrammarWordTokenProps) => {
                 </div>
               )}
 
-              {detail && <div className={styles.wordDetail}>{detail}</div>}
+              {detail && (
+                <div className={styles.wordDetail}>
+                  <DetailText text={detail} vocabulary={vocabulary} />
+                </div>
+              )}
             </div>
           </div>
         )}

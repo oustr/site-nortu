@@ -7,8 +7,15 @@
  * - 过滤：词性先过（多选，落在其中任一即可），再在开启的范围里取或
  *   （词形 / 释义 / 注解任一中命中即可）。
  * - 词性允许「一个都没选」：那不是「不筛」，而是没有词性通过，整页空掉。
+ * - 输入框里精确写 `#id` 时按 id 直查（含已删除墓碑行），不走上面的文本筛选。
  */
+import { definitionItemsOf } from "../../data/definition.ts";
+import { DETAIL_SEGMENT_TYPE, parseDetail } from "../../data/detail.ts";
 import type { Vocabulary, WordEntry } from "../../data/vocabulary.ts";
+import {
+  cellsOfTokens,
+  displayTextOfCells,
+} from "../GrammarDesktopPage/grammar.tokens.ts";
 
 /** 搜索范围：匹配文本的三个开关（词形 / 释义 / 注解）+ 前缀 / 后缀 */
 export interface VocabularyScopeFlags {
@@ -34,9 +41,23 @@ export const DEFAULT_SCOPE_FLAGS: VocabularyScopeFlags = {
 export interface VocabularyRow {
   item: WordEntry;
   word: string;
-  meaning: string;
+  /** 释义按项归一化后的列表（每个本意 / 关键词一项，等价释义还会展开被引用词条） */
+  meaning: string[];
   usage: string;
 }
+
+/** 详情富文本 → 纯文本：语块按当前词表摊开，普通文本原样（供「注解」范围搜索） */
+export const detailPlainTextOf = (
+  detail: string,
+  vocabulary: Vocabulary,
+): string =>
+  parseDetail(detail)
+    .map((segment) =>
+      segment.type === DETAIL_SEGMENT_TYPE.NORTU
+        ? displayTextOfCells(cellsOfTokens(segment.tokens, vocabulary))
+        : segment.text,
+    )
+    .join("");
 
 /** 搜索归一化（见文件头）；逐字符同长，原文与归一化串的位置可以互相换算 */
 export const normalizeVocabularyText = (text: string): string =>
@@ -45,18 +66,37 @@ export const normalizeVocabularyText = (text: string): string =>
     .replace(/\u0131/g, "i")
     .replace(/\u0292/g, "j");
 
+/** 单个词条 → 索引行 */
+export const buildVocabularyRow = (
+  item: WordEntry,
+  vocabulary: Vocabulary,
+): VocabularyRow => ({
+  item,
+  word: normalizeVocabularyText(item.rendered),
+  meaning: definitionItemsOf(item.definition, vocabulary).map(
+    normalizeVocabularyText,
+  ),
+  usage: normalizeVocabularyText(detailPlainTextOf(item.detail, vocabulary)),
+});
+
 /** 词表 → 按 id 升序的索引行 */
 export const buildVocabularyRows = (
   vocabulary: Vocabulary,
 ): VocabularyRow[] =>
   Array.from(vocabulary.values())
     .sort((a, b) => a.id - b.id)
-    .map((item) => ({
-      item,
-      word: normalizeVocabularyText(item.rendered),
-      meaning: normalizeVocabularyText(item.definition),
-      usage: normalizeVocabularyText(item.detail),
-    }));
+    .map((item) => buildVocabularyRow(item, vocabulary));
+
+/**
+ * 搜索框里是否精确写了 `#id`（如 `#1061`）：是则返回 id，否则返回 null。
+ * 用于按 id 直查词条（墓碑行不在普通索引里，只能靠这条路径查出来）。
+ */
+export const parseExactIdQuery = (query: string): number | null => {
+  const match = /^#(\d+)$/.exec(query.trim());
+  if (!match) return null;
+  const id = Number(match[1]);
+  return Number.isSafeInteger(id) ? id : null;
+};
 
 /**
  * 空检索时随机抽 `count` 条（不足就全给）。
@@ -106,7 +146,7 @@ export const filterVocabularyRows = (
 
     return (
       (flags.searchInWord && hit(row.word)) ||
-      (flags.searchInMeaning && hit(row.meaning)) ||
+      (flags.searchInMeaning && row.meaning.some(hit)) ||
       (flags.searchInUsage && hit(row.usage))
     );
   });

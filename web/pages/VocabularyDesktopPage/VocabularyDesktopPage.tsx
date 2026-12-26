@@ -46,6 +46,8 @@ import {
   DEFAULT_VOCABULARY_VERSION,
   getVocabularyVersion,
   loadVocabulary,
+  tombstoneToWordEntry,
+  useTombstones,
   useVocabulary,
   vocabularyVersionTag,
 } from "../../data/vocabulary.ts";
@@ -54,10 +56,12 @@ import VocabularySymbolDialog from "./VocabularySymbolDialog.tsx";
 import VocabularyVersionDialog from "./VocabularyVersionDialog.tsx";
 import VocabularyWordCard from "./VocabularyWordCard.tsx";
 import {
+  buildVocabularyRow,
   buildVocabularyRows,
   DEFAULT_SCOPE_FLAGS,
   filterVocabularyRows,
   normalizeVocabularyText,
+  parseExactIdQuery,
   pickRandomVocabularyRows,
 } from "./vocabulary.search.ts";
 import type { VocabularyScopeFlags } from "./vocabulary.search.ts";
@@ -91,6 +95,8 @@ const VocabularyDesktopPage = () => {
   );
   const version = getVocabularyVersion(versionId);
   const vocabulary = useVocabulary(versionId);
+  /** 已删除墓碑表：只供 `#id` 精确搜索展示 */
+  const tombstones = useTombstones(versionId);
   /** 版本弹窗开着没有：版本卡只负责打开它，切换都在弹窗里做 */
   const [versionDialogOpen, setVersionDialogOpen] = useState(false);
   /** 符号表弹窗开着没有 */
@@ -120,22 +126,41 @@ const VocabularyDesktopPage = () => {
   /** 已归一化的关键词；空串 = 没在搜 */
   const needle = normalizeVocabularyText(query.trim());
 
+  /** 输入框里精确写 `#id` 时直查：正常词条与已删除墓碑行都认，不受范围 / 词性筛选影响 */
+  const exactId = parseExactIdQuery(query);
+  const exactRow = useMemo(() => {
+    if (exactId === null) return null;
+
+    const live = vocabulary.get(exactId);
+    if (live) return buildVocabularyRow(live, vocabulary);
+
+    const tombstone = tombstones.get(exactId);
+    return tombstone
+      ? buildVocabularyRow(tombstoneToWordEntry(tombstone), vocabulary)
+      : null;
+  }, [exactId, vocabulary, tombstones]);
+
   const filtered = useMemo(
-    () => filterVocabularyRows(rows, needle, flags, types),
-    [rows, needle, flags, types],
+    () =>
+      exactId !== null
+        ? exactRow
+          ? [exactRow]
+          : []
+        : filterVocabularyRows(rows, needle, flags, types),
+    [exactId, exactRow, rows, needle, flags, types],
   );
 
   /*
    * 没在搜索时给一屏随机样本：词表按 id 排，不抽的话每次进页看到的都是同一个开头。
    * 抽样跟着 `filtered` 缓存，只在筛选条件变化时重掷——若每渲染一次都抽，
-   * 追加下一批时前面看过的卡片会莫名换位。
+   * 追加下一批时前面看过的卡片会莫名换位。`#id` 精确搜索固定只给那一条。
    */
   const matches = useMemo(
     () =>
-      needle === ""
+      exactId === null && needle === ""
         ? pickRandomVocabularyRows(filtered, RANDOM_SIZE)
         : filtered,
-    [filtered, needle],
+    [filtered, needle, exactId],
   );
 
   const total = matches.length;
@@ -460,6 +485,7 @@ const VocabularyDesktopPage = () => {
                     key={row.item.id}
                     item={row.item}
                     needle={needle}
+                    vocabulary={vocabulary}
                   />
                 ))}
 

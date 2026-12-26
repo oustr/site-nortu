@@ -20,19 +20,28 @@ import {
   syntaSegmentsOf,
 } from "./grammar.tokens";
 import { useVocabulary } from "../../data/vocabulary.ts";
+import type { Vocabulary } from "../../data/vocabulary.ts";
 import type { NortuToken, Segment, Syntanode } from "./grammar.type";
 import GrammarWordToken from "./GrammarWordToken";
 
 /** 空语块 / 空节点的占位词：一个字都没有时用它撑住卡片 */
 export const CHIP_LABEL = "ungn";
 
-/** 一枚语块的正文形态：一格一格摊开，格与格之间的空格落在格**外面** */
+/**
+ * 一枚语块的正文形态：一格一格摊开，格与格之间的空格落在格**外面**。
+ *
+ * 默认查全站当前词表（语法页）；词汇表卡片的详情里传当前选中的那一版词表，
+ * 语块里的 id 才会按那一版解析。
+ */
 export const RenderChip = ({
   tokens,
+  vocabulary: vocabularyOverride,
 }: {
   tokens: readonly NortuToken[];
+  vocabulary?: Vocabulary;
 }) => {
-  const vocabulary = useVocabulary();
+  const latestVocabulary = useVocabulary();
+  const vocabulary = vocabularyOverride ?? latestVocabulary;
   const cells = useMemo(
     () => cellsOfTokens(tokens, vocabulary),
     [tokens, vocabulary],
@@ -53,6 +62,7 @@ export const RenderChip = ({
               <GrammarWordToken
                 ddi={cell.ddi}
                 text={renderedTextOfCell(index, cells)}
+                vocabulary={vocabulary}
               />
               {space ? " " : ""}
             </Fragment>

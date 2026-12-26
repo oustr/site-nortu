@@ -10,6 +10,13 @@
  * 每行只取渲染与词条卡用得到的字段：`rendered`（词形）、`type`（类型字母）、
  * `pronunciation`（读音）、`definition`（释义）、`detail`（用法块）。
  *
+ * - `definition` 有两种形态：字符串（标签格式 `本意;本意;;关键词`，见 `definition.ts`）
+ *   或等价数组（`[已发布 id, ...]`）；
+ * - `detail` 是富文本：普通文本（可含换行）+ `◣tokens◥` 语块（见 `detail.ts`）；
+ * - 已删除词条的墓碑行只有 `id` / `lastRendered` / `deleteReason`，不进入词表查表
+ *   （Scriptor 引用已删 id 的语块仍按未收录 `#id` 占位），另收进墓碑表；
+ *   词汇表页可以通过搜索框里精确写 `#id` 查出来。
+ *
  * 拉取 / 解析 / 分发用一个模块级的小 store（`useSyncExternalStore`）：
  * 语法页里可能同时有几十枚语块，词汇表页则要一次摊开几千条，各自按版本订阅同一份结果，
  * 拉到之后一起换字。
@@ -17,6 +24,7 @@
  * 未就绪时按「未收录」处理（`#id` 占位），就绪后自动重渲染。
  */
 import { useSyncExternalStore } from "react";
+import type { DefinitionToken, WordDefinition } from "./definition.ts";
 import latestUrl from "../assets/downloads/nortu-vocabulary.jsonl?url";
 import v20261221Url from "../assets/downloads/nortu-vocabulary-20261221.jsonl?url";
 import v20261106Url from "../assets/downloads/nortu-vocabulary-20261106.jsonl?url";
@@ -32,14 +40,44 @@ export interface WordEntry {
   type?: string;
   /** 读音（不带斜杠，卡片自己补 `/…/`） */
   pronunciation?: string;
-  /** 释义 */
-  definition: string;
-  /** 用法 / 备注：卡片里那块浅底小方块，保留换行 */
+  /** 释义：标签格式字符串，或等价数组（数组里的数字是已发布 id） */
+  definition: WordDefinition;
+  /** 用法 / 备注：富文本（普通文本 + 可选的 `◣tokens◥` 语块），保留换行 */
   detail: string;
+  /** 是否由已删除墓碑行转成（仅词汇表 `#id` 精确搜索时的展示用） */
+  deleted?: boolean;
+  /** 删除原因（仅墓碑行；与 detail 同一套富文本格式） */
+  deleteReason?: string;
 }
 
 /** 词表：词条 id → 词条 */
 export type Vocabulary = ReadonlyMap<number, WordEntry>;
+
+/** 已删除词条的墓碑行（只留对外三个字段） */
+export interface TombstoneEntry {
+  id: number;
+  /** 删除前夕的词形 */
+  lastRendered: string;
+  /** 删除原因：与 detail 同一套富文本（`◣tokens◥` 里是已发布 id） */
+  deleteReason: string;
+}
+
+/** 墓碑表：词条 id → 墓碑行 */
+export type TombstoneMap = ReadonlyMap<number, TombstoneEntry>;
+
+/**
+ * 墓碑行 → 词条卡可用的展示形状：词形用 `lastRendered`，
+ * 删除原因单独放 `deleteReason`（卡片按 `deleted` 走墓碑版式）。
+ */
+export const tombstoneToWordEntry = (tombstone: TombstoneEntry): WordEntry => ({
+  id: tombstone.id,
+  entry: tombstone.lastRendered,
+  rendered: tombstone.lastRendered,
+  definition: "",
+  detail: "",
+  deleted: true,
+  deleteReason: tombstone.deleteReason,
+});
 
 /** 版本标识：`latest` 是随开发更新的那一份，其余是定稿快照的日期号 */
 export type VocabularyVersionId = "latest" | "20261221" | "20261106";
@@ -119,18 +157,44 @@ export const vocabularyVersionTag = (version: VocabularyVersion): string => {
 /** JSONL 里一行的最小字段集（其余字段渲染用不到） */
 interface VocabularyLine {
   id: number;
-  entry: string;
+  entry?: string | DefinitionToken[];
   rendered?: string;
   type?: string;
   pronunciation?: string;
-  definition?: string;
+  definition?: WordDefinition;
   detail?: string;
+  /** 墓碑行（已删除词条）才有 */
+  deleteReason?: string;
+  lastRendered?: string;
 }
 
+/** 释义字段只留合法形态：字符串原样；数组丢掉非整数 / 非字符串的脏段 */
+const parseDefinitionValue = (value: unknown): WordDefinition => {
+  if (typeof value === "string") return value;
+  if (!Array.isArray(value)) return "";
+
+  const segments: DefinitionToken[] = [];
+  for (const segment of value) {
+    if (typeof segment === "string") {
+      segments.push(segment);
+    } else if (typeof segment === "number" && Number.isInteger(segment)) {
+      segments.push(segment);
+    }
+  }
+  return segments;
+};
+
 const EMPTY: Vocabulary = new Map();
+const EMPTY_TOMBSTONES: TombstoneMap = new Map();
+
+/** 一个版本解析后的结果：正常词表 + 墓碑表 */
+interface LoadedVocabulary {
+  vocabulary: Vocabulary;
+  tombstones: TombstoneMap;
+}
 
 /** 已就绪的版本：拉过的留在里面，来回切不再重新请求 */
-const loaded = new Map<VocabularyVersionId, Vocabulary>();
+const loaded = new Map<VocabularyVersionId, LoadedVocabulary>();
 /** 正在拉的请求：同一版本复用同一趟 */
 const inflight = new Map<VocabularyVersionId, Promise<void>>();
 const listeners = new Set<() => void>();
@@ -144,11 +208,18 @@ const emit = () => {
  * 调用方按「未收录」处理。
  */
 export const vocabularyOf = (id: VocabularyVersionId): Vocabulary =>
-  loaded.get(id) ?? EMPTY;
+  loaded.get(id)?.vocabulary ?? EMPTY;
+
+/** 某个版本当前的墓碑行；同样在词表拉取就绪后一起可用 */
+export const tombstonesOf = (id: VocabularyVersionId): TombstoneMap =>
+  loaded.get(id)?.tombstones ?? EMPTY_TOMBSTONES;
 
 /** 一行坏数据不值得整页报错：跳过这一行，其余照常查表 */
-const parseVocabulary = (text: string): Map<number, WordEntry> => {
-  const map = new Map<number, WordEntry>();
+const parseVocabulary = (
+  text: string,
+): { vocabulary: Map<number, WordEntry>; tombstones: Map<number, TombstoneEntry> } => {
+  const vocabulary = new Map<number, WordEntry>();
+  const tombstones = new Map<number, TombstoneEntry>();
 
   for (const line of text.split(/\r?\n/)) {
     const trimmed = line.trim();
@@ -158,23 +229,50 @@ const parseVocabulary = (text: string): Map<number, WordEntry> => {
       const item = JSON.parse(trimmed) as VocabularyLine;
       if (!Number.isInteger(item.id)) continue;
 
-      const rendered = item.rendered || item.entry || String(item.id);
+      // 已删除词条的墓碑行只有 id / lastRendered / deleteReason：不进词表查表，
+      // 另放墓碑表，供搜索框里 `#id` 精确查找时展示
+      if (typeof item.deleteReason === "string") {
+        tombstones.set(item.id, {
+          id: item.id,
+          lastRendered:
+            typeof item.lastRendered === "string" && item.lastRendered !== ""
+              ? item.lastRendered
+              : String(item.id),
+          deleteReason: item.deleteReason,
+        });
+        continue;
+      }
 
-      map.set(item.id, {
+      const entryText =
+        typeof item.entry === "string" && item.entry !== ""
+          ? item.entry
+          : "";
+      const rendered =
+        (typeof item.rendered === "string" && item.rendered) ||
+        entryText ||
+        String(item.id);
+
+      vocabulary.set(item.id, {
         id: item.id,
-        entry: item.entry || rendered,
+        entry: entryText || rendered,
         rendered,
-        type: item.type || undefined,
-        pronunciation: item.pronunciation || undefined,
-        definition: item.definition ?? "",
-        detail: item.detail ?? "",
+        type:
+          typeof item.type === "string" && item.type !== ""
+            ? item.type
+            : undefined,
+        pronunciation:
+          typeof item.pronunciation === "string" && item.pronunciation !== ""
+            ? item.pronunciation
+            : undefined,
+        definition: parseDefinitionValue(item.definition),
+        detail: typeof item.detail === "string" ? item.detail : "",
       });
     } catch {
       // 跳过坏了的那一行
     }
   }
 
-  return map;
+  return { vocabulary, tombstones };
 };
 
 /** 拉取并解析某个版本的整份词表（幂等：已就绪直接返回，进行中复用同一趟请求） */
@@ -219,3 +317,9 @@ const subscribe = (listener: () => void): (() => void) => {
 export const useVocabulary = (
   id: VocabularyVersionId = DEFAULT_VOCABULARY_VERSION,
 ): Vocabulary => useSyncExternalStore(subscribe, () => vocabularyOf(id));
+
+/** 组件里读某个版本的墓碑表：与词表一起就绪、一起触发重渲染 */
+export const useTombstones = (
+  id: VocabularyVersionId = DEFAULT_VOCABULARY_VERSION,
+): TombstoneMap =>
+  useSyncExternalStore(subscribe, () => tombstonesOf(id));

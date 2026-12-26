@@ -42,14 +42,18 @@ import {
   DEFAULT_VOCABULARY_VERSION,
   getVocabularyVersion,
   loadVocabulary,
+  tombstoneToWordEntry,
+  useTombstones,
   useVocabulary,
 } from "../../data/vocabulary.ts";
 import type { VocabularyVersionId } from "../../data/vocabulary.ts";
 import {
+  buildVocabularyRow,
   buildVocabularyRows,
   DEFAULT_SCOPE_FLAGS,
   filterVocabularyRows,
   normalizeVocabularyText,
+  parseExactIdQuery,
   pickRandomVocabularyRows,
 } from "../VocabularyDesktopPage/vocabulary.search.ts";
 import type { VocabularyScopeFlags } from "../VocabularyDesktopPage/vocabulary.search.ts";
@@ -79,6 +83,8 @@ const VocabularyMobilePage = () => {
   );
   const version = getVocabularyVersion(versionId);
   const vocabulary = useVocabulary(versionId);
+  /** 已删除墓碑表：只供 `#id` 精确搜索展示 */
+  const tombstones = useTombstones(versionId);
 
   const [versionDialogOpen, setVersionDialogOpen] = useState(false);
   const [symbolDialogOpen, setSymbolDialogOpen] = useState(false);
@@ -117,17 +123,36 @@ const VocabularyMobilePage = () => {
   const rows = useMemo(() => buildVocabularyRows(vocabulary), [vocabulary]);
   const needle = normalizeVocabularyText(query.trim());
 
+  /** 输入框里精确写 `#id` 时直查：正常词条与已删除墓碑行都认，不受范围 / 词性筛选影响 */
+  const exactId = parseExactIdQuery(query);
+  const exactRow = useMemo(() => {
+    if (exactId === null) return null;
+
+    const live = vocabulary.get(exactId);
+    if (live) return buildVocabularyRow(live, vocabulary);
+
+    const tombstone = tombstones.get(exactId);
+    return tombstone
+      ? buildVocabularyRow(tombstoneToWordEntry(tombstone), vocabulary)
+      : null;
+  }, [exactId, vocabulary, tombstones]);
+
   const filtered = useMemo(
-    () => filterVocabularyRows(rows, needle, flags, types),
-    [rows, needle, flags, types],
+    () =>
+      exactId !== null
+        ? exactRow
+          ? [exactRow]
+          : []
+        : filterVocabularyRows(rows, needle, flags, types),
+    [exactId, exactRow, rows, needle, flags, types],
   );
 
   const matches = useMemo(
     () =>
-      needle === ""
+      exactId === null && needle === ""
         ? pickRandomVocabularyRows(filtered, RANDOM_SIZE)
         : filtered,
-    [filtered, needle],
+    [filtered, needle, exactId],
   );
 
   const total = matches.length;
@@ -438,6 +463,7 @@ const VocabularyMobilePage = () => {
                         key={row.item.id}
                         item={row.item}
                         needle={needle}
+                        vocabulary={vocabulary}
                       />
                     ))}
                   </div>

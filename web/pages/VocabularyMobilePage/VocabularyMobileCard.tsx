@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import DefinitionText from "../../components/DefinitionText/DefinitionText.tsx";
-import type { WordEntry } from "../../data/vocabulary.ts";
+import DetailRichText from "../../components/DetailText/DetailRichText.tsx";
+import { definitionSegmentsOf } from "../../data/definition.ts";
+import type { Vocabulary, WordEntry } from "../../data/vocabulary.ts";
 import { normalizeVocabularyText } from "../VocabularyDesktopPage/vocabulary.search.ts";
 import styles from "./VocabularyMobileCard.module.scss";
 
@@ -36,41 +38,69 @@ interface VocabularyMobileCardProps {
   item: WordEntry;
   /** 已归一化的搜索串；空串表示没在搜，整张卡都不高亮 */
   needle: string;
+  /** 当前版本的词表：解析等价释义与详情语块用 */
+  vocabulary: Vocabulary;
 }
 
 /** 移动端词条卡：与桌面版同一份字段，长度全部走单位长度 */
-const VocabularyMobileCard = ({ item, needle }: VocabularyMobileCardProps) => {
-  const definition = item.definition.trim();
-  const detail = item.detail.trim();
+const VocabularyMobileCard = ({
+  item,
+  needle,
+  vocabulary,
+}: VocabularyMobileCardProps) => {
+  /** 墓碑行（`#id` 精确搜索出来的已删除词条）：只展示词形、已删除标签与删除原因 */
+  const isDeleted = item.deleted === true;
+  const hasDefinition =
+    !isDeleted && definitionSegmentsOf(item.definition, vocabulary).length > 0;
+  const detail = (isDeleted ? (item.deleteReason ?? "") : item.detail).trim();
 
   return (
     <article className={styles.card}>
       <header className={styles.wordHead}>
-        <h3 className={styles.wordForm}>{highlight(item.rendered, needle)}</h3>
+        <h3
+          className={`${styles.wordForm} ${
+            isDeleted ? styles.wordFormDeleted : ""
+          }`.trim()}
+        >
+          {highlight(item.rendered, needle)}
+        </h3>
 
-        {item.type && <span className={styles.wordType}>{item.type}</span>}
+        {isDeleted ? (
+          <span className={styles.wordType}>已删除</span>
+        ) : (
+          item.type && <span className={styles.wordType}>{item.type}</span>
+        )}
 
         <span className={styles.wordId}>#{item.id}</span>
       </header>
 
       <div className={styles.wordBody}>
-        {item.pronunciation && (
+        {!isDeleted && item.pronunciation && (
           <p className={styles.wordPronunciation}>/{item.pronunciation}/</p>
         )}
 
-        <p className={styles.wordDefinition}>
-          {definition ? (
-            <DefinitionText
-              text={definition}
-              renderText={(value) => highlight(value, needle)}
-            />
-          ) : (
-            <span className={styles.wordEmpty}>空置词条</span>
-          )}
-        </p>
+        {!isDeleted && (
+          <p className={styles.wordDefinition}>
+            {hasDefinition ? (
+              <DefinitionText
+                text={item.definition}
+                vocabulary={vocabulary}
+                renderText={(value) => highlight(value, needle)}
+              />
+            ) : (
+              <span className={styles.wordEmpty}>空置词条</span>
+            )}
+          </p>
+        )}
 
         {detail && (
-          <p className={styles.wordDetail}>{highlight(detail, needle)}</p>
+          <p className={styles.wordDetail}>
+            <DetailRichText
+              text={detail}
+              vocabulary={vocabulary}
+              highlight={(value) => highlight(value, needle)}
+            />
+          </p>
         )}
       </div>
     </article>
