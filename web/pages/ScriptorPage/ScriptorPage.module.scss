@@ -1,0 +1,636 @@
+@use "../../styles/tokens" as t;
+
+/*
+ * 打字机页：沿用语法页的版面骨架（深色页头 + 点阵底 + 居中一列滚动），
+ * 内容是一张白卡，里面竖排三步：原始纯文本 → 分词配置 → 语块化内容。
+ * 尺寸全部写死 px（桌面页，全站 min-width: 1000px）。
+ */
+
+$column-width: 800px;
+$sheet-width: 720px;
+$sheet-radius: 16px;
+
+.page {
+  position: relative;
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  flex-direction: column;
+  background-color: t.$paper;
+  color: t.$ink-1;
+  overflow: hidden;
+}
+
+/* 滚动区：页头固定，内容在它下面自己滚 */
+.body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+
+.track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: $column-width;
+  min-height: 100%;
+  padding: 20px 0 72px;
+}
+
+.sheet {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: $sheet-width;
+  padding: 24px;
+  border-radius: $sheet-radius;
+  background-color: t.$surface;
+}
+
+.sheetHead {
+  flex: none;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid t.$line;
+}
+
+.sheetTitle {
+  margin: 0;
+  color: t.$ink-1;
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: 0.02em;
+  -webkit-text-stroke: 0.4px currentColor;
+}
+
+.sheetNote {
+  margin: 4px 0 0;
+  color: t.$ink-3;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* ── 三步 ──────────────────────────────────────────────────────────────── */
+
+.chipBodyInner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 一步：一张更浅的小卡片，序号 + 标题 + 右侧小字 / 操作 */
+.chipStep {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid t.$line;
+  border-radius: 10px;
+  background-color: t.$paper;
+}
+
+.chipStepHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 20px;
+}
+
+.chipStepIndex {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: t.$line-strong;
+  color: t.$ink-3;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.chipStepTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: t.$ink-2;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* 第一步的输入格式切换：纯文本 / N文本 */
+.chipModeGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid t.$line-strong;
+  border-radius: 7px;
+  background-color: t.$surface;
+}
+
+.chipModeOption {
+  height: 24px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 5px;
+  background-color: transparent;
+  color: t.$ink-3;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 120ms,
+    color 120ms;
+
+  &:hover {
+    color: t.$ink-1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-3;
+    outline-offset: 2px;
+  }
+
+  &[aria-pressed="true"] {
+    background-color: t.$surface-dark;
+    color: t.$ink-dark-1;
+  }
+}
+
+/* 右侧小字：统计 / 写法提示 */
+.chipStepHint {
+  margin-left: auto;
+  color: t.$ink-4;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 未收录那一截见红：和第三步里的红框一个意思 */
+.chipStepWarn {
+  color: #b42318;
+}
+
+/* 输入框：两步都用这一份 */
+.chipTextarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 120px;
+  padding: 10px 12px;
+  border: 1px solid t.$line-strong;
+  border-radius: 8px;
+  background-color: t.$surface;
+  color: t.$ink-1;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 26px;
+  outline: none;
+  resize: vertical;
+
+  &:focus {
+    border-color: t.$ink-4;
+  }
+
+  &:disabled {
+    color: t.$ink-4;
+    cursor: default;
+  }
+
+  &::placeholder {
+    color: t.$ink-4;
+  }
+}
+
+/* N文本解析失败时的提示 */
+.chipInputError {
+  margin: 0;
+  color: #b42318;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/*
+ * 两步之间的操作（拆解 / 语块化）：按钮靠左，夹在上下两张卡中间。
+ * 上沿咬住上面那张卡，下面还有卡（data-linked）时下沿也咬上去，
+ * 成为两卡之间的一截桥；那时底色翻浅、只留左右两条竖边。
+ */
+.chipActions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: -10px;
+  padding-left: 13px;
+
+  &[data-linked] {
+    margin-bottom: -10px;
+  }
+}
+
+.chipActions .chipPrimary {
+  padding-left: 8px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  transition: none;
+}
+
+.chipActions[data-linked] .chipPrimary {
+  border: 1px solid t.$line-strong;
+  border-top: 0;
+  border-bottom: 0;
+  border-radius: 0;
+  background-color: t.$paper;
+  color: t.$ink-2;
+
+  &:hover {
+    background-color: t.$line;
+  }
+
+  &:active {
+    background-color: t.$line-strong;
+  }
+
+  &:disabled {
+    border-color: t.$ink-5;
+    background-color: t.$ink-5;
+    color: t.$paper;
+  }
+}
+
+/* 标题行右边那组操作（第二步的两枚插入按钮） */
+.chipStepActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+/* 插入记号的小按钮：比主按钮矮一档、浅一档 */
+.chipGhost {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid t.$line-strong;
+  border-radius: 5px;
+  background-color: t.$surface;
+  color: t.$ink-2;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 120ms,
+    border-color 120ms;
+
+  &:hover {
+    border-color: t.$ink-4;
+    background-color: t.$line;
+  }
+
+  &:active {
+    background-color: t.$line-strong;
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-3;
+    outline-offset: 2px;
+  }
+}
+
+/* 步骤里的主按钮：深灰底浅字 */
+.chipPrimary {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 7px;
+  background-color: t.$surface-dark;
+  color: t.$ink-dark-1;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms;
+
+  &:hover {
+    background-color: t.$surface-dark-hover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-3;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    background-color: t.$ink-5;
+    color: t.$paper;
+    cursor: default;
+  }
+}
+
+.chipPrimaryIcon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* ── 第三步：语块化内容 ────────────────────────────────────────────────── */
+
+/* 一格一枚小方块，缝由 `hasSpaceBehind` 决定（有 data-space 才补） */
+.chipCells {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 11px 13px;
+  border: 1px solid t.$line;
+  border-radius: 8px;
+  background-color: t.$surface;
+  row-gap: 4px;
+}
+
+.chipCell {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  padding: 0 3px;
+  border: 1px solid t.$line-strong;
+  border-radius: 4px;
+  background-color: t.$paper;
+  color: t.$ink-2;
+  font-size: 16px;
+  line-height: 26px;
+  white-space: pre;
+
+  &[data-space] {
+    margin-right: 6px;
+  }
+
+  /* 分隔符：也画框，底色比词深一档 */
+  &[data-tone="symbol"] {
+    border-color: t.$line-strong;
+    background-color: t.$line-strong;
+    color: t.$ink-3;
+  }
+
+  /* 字面量：虚线框，和「查过表的词」一眼分开 */
+  &[data-tone="literal"] {
+    border-style: dashed;
+    background-color: transparent;
+  }
+
+  &[data-tone="missing"] {
+    border-color: #e7b4ae;
+    background-color: #fdf1f0;
+    color: #b42318;
+  }
+
+  /* 词格可点（hover / 点按弹词条卡）：卡片开着时压深一档 */
+  &[data-open] {
+    border-color: t.$ink-4;
+    background-color: t.$line-strong;
+    color: t.$ink-1;
+  }
+}
+
+button.chipCell {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button.chipCell:hover {
+    border-color: t.$ink-4;
+    background-color: t.$line-strong;
+    color: t.$ink-1;
+  }
+}
+
+/*
+ * 两格共用一个「'」的写法（`o'` + `'d`）：画成一枚方块，
+ * 里侧两道竖虚线把「左词 │ ' │ 右词」分开。
+ */
+.chipCellMerged {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid t.$line-strong;
+  border-radius: 4px;
+  background-color: t.$paper;
+  color: t.$ink-2;
+  font-size: 16px;
+  line-height: 26px;
+  white-space: pre;
+
+  &[data-space] {
+    margin-right: 6px;
+  }
+}
+
+.chipCellMergedPart {
+  display: inline-flex;
+  flex: none;
+  align-self: stretch;
+  align-items: center;
+  padding: 0 3px;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  white-space: pre;
+  cursor: pointer;
+
+  &[data-open] {
+    background-color: t.$line-strong;
+    color: t.$ink-1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chipCellMergedPart:hover {
+    background-color: t.$line-strong;
+    color: t.$ink-1;
+  }
+}
+
+.chipCellSharedMark {
+  display: inline-flex;
+  flex: none;
+  align-self: stretch;
+  align-items: center;
+  padding: 0 1px;
+  border-right: 1px dashed t.$line-strong;
+  border-left: 1px dashed t.$line-strong;
+  color: t.$ink-3;
+}
+
+.chipCellMerged:has(.chipCellMergedPart[data-open]) {
+  border-color: t.$ink-4;
+
+  .chipCellSharedMark {
+    background-color: t.$line-strong;
+    color: t.$ink-1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chipCellMerged:has(.chipCellMergedPart:hover) {
+    border-color: t.$ink-4;
+
+    .chipCellSharedMark {
+      background-color: t.$line-strong;
+      color: t.$ink-1;
+    }
+  }
+}
+
+/* 第三步语块下面的 ◣...◥ 白块：文本在左、复制按钮贴右，单行时两者同一水平线 */
+.chipMarkBlock {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid t.$line;
+  border-radius: 8px;
+  background-color: t.$surface;
+}
+
+.chipMarkText {
+  flex: 1;
+  min-width: 0;
+  color: t.$ink-1;
+  font-size: 14px;
+  line-height: 24px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 白块里的 token：鼠标保持默认指针；上方语块 hover 时给它加下划线 */
+.chipMarkToken {
+  cursor: default;
+}
+
+.chipMarkToken[data-active] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* ── 词条卡片（Popover portal 到 body，样式随这个模块走） ─────────────── */
+
+.wordCard {
+  box-sizing: border-box;
+  max-width: 270px;
+  padding: 8px 10px 10px;
+  border: 1px solid t.$line-strong;
+  border-radius: 10px;
+  background-color: t.$surface;
+  box-shadow: 0 8px 24px rgba(19, 19, 19, 0.14);
+  pointer-events: none;
+}
+
+.wordHead {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.wordForm {
+  min-width: 0;
+  color: t.$ink-1;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 19px;
+  letter-spacing: 0.05em;
+  overflow-wrap: anywhere;
+}
+
+.wordType {
+  flex: none;
+  align-self: center;
+  padding: 0 5px;
+  border-radius: 3px;
+  background-color: t.$paper;
+  color: t.$ink-3;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.wordId {
+  flex: none;
+  margin-left: auto;
+  color: t.$ink-5;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wordBody {
+  margin-top: 2px;
+  padding-left: 10px;
+}
+
+.wordPronunciation {
+  color: t.$ink-4;
+  font-size: 11.5px;
+  line-height: 15px;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.wordDefinition {
+  color: t.$ink-2;
+  font-size: 12.5px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.wordEmpty {
+  color: t.$ink-4;
+  font-style: italic;
+}
+
+.wordDetail {
+  margin-top: 3px;
+  margin-left: -3px;
+  padding: 3px;
+  border-radius: 3px;
+  background-color: t.$paper;
+  color: t.$ink-3;
+  font-size: 11.5px;
+  line-height: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

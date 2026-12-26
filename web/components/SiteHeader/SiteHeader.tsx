@@ -22,6 +22,7 @@ const NAV_ITEMS = [
   { label: "首页", to: "/" },
   { label: "词汇表", to: "/vocabulary" },
   { label: "语法", to: "/grammar" },
+  { label: "打字机", to: "/scriptor" },
 ];
 
 const SiteHeader = () => {

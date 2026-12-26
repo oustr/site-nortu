@@ -30,6 +30,9 @@ const VocabularyDesktopPage = lazy(
 const VocabularyMobilePage = lazy(
   () => import("./pages/VocabularyMobilePage/VocabularyMobilePage.tsx")
 );
+const ScriptorPage = lazy(
+  () => import("./pages/ScriptorPage/ScriptorPage.tsx")
+);
 
 /**
  * 站点挂在 GitHub Pages 项目页 /nortu/ 下：构建时 base 是 /nortu/，dev/preview 是 /。
@@ -116,6 +119,7 @@ const AppViewport = () => {
                 )
               }
             />
+            <Route path="/scriptor" element={<ScriptorPage />} />
             <Route path="/test" element={<TestPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
