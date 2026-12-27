@@ -88,11 +88,7 @@ const RANDOM_SIZE = 100;
 /** 词性：本体词表里的 `type` 字母只有这五种 */
 const TYPE_OPTIONS = ["c", "n", "v", "o", "u"] as const;
 
-/** `p`（短语）只出现在模组词域里：勾了模组词域才多出这一枚筛选项 */
-type TypeOption = (typeof TYPE_OPTIONS)[number] | "p";
-
-const BASE_TYPE_OPTIONS: readonly TypeOption[] = TYPE_OPTIONS;
-const MOD_TYPE_OPTIONS: readonly TypeOption[] = [...TYPE_OPTIONS, "p"];
+type TypeOption = (typeof TYPE_OPTIONS)[number];
 
 /** 搜索范围那三枚标签 */
 const SCOPE_ITEMS: readonly {
@@ -166,14 +162,6 @@ const VocabularyDesktopPage = () => {
     });
   }, [selectedDomainIds]);
 
-  const hasModDomains = selectedDomainIds.some((id) => id !== BASE_DOMAIN_ID);
-  /** 词性筛选项：勾了模组词域才把 `p`（短语）放进来 */
-  const typeOptions = hasModDomains ? MOD_TYPE_OPTIONS : BASE_TYPE_OPTIONS;
-  /** 当前实际生效的词性（取消勾选模组词域后残留的 `p` 不算数） */
-  const activeTypes = useMemo(
-    () => types.filter((type) => typeOptions.includes(type)),
-    [types, typeOptions],
-  );
   const domainSelectionKey = selectedDomainIds.join(",");
 
   /** 索引行：词表就绪后只归一化一次，后面每次敲字只做 `includes` */
@@ -204,8 +192,8 @@ const VocabularyDesktopPage = () => {
         ? exactRow
           ? [exactRow]
           : []
-        : filterVocabularyRows(rows, needle, flags, activeTypes),
-    [exactId, exactRow, rows, needle, flags, activeTypes],
+        : filterVocabularyRows(rows, needle, flags, types),
+    [exactId, exactRow, rows, needle, flags, types],
   );
 
   /*
@@ -241,7 +229,7 @@ const VocabularyDesktopPage = () => {
     flags.searchInWord,
     flags.searchInMeaning,
     flags.searchInUsage,
-    activeTypes,
+    types,
   ]);
 
   /* 滑到离底还有 400px 时再放一批进来，补满这一屏 */
@@ -275,25 +263,24 @@ const VocabularyDesktopPage = () => {
     );
   }, []);
 
-  /** 「全部」是派生值：当前可用的词性全亮时它才亮；点它则在「全选 / 全不选」之间来回 */
-  const allTypesSelected = activeTypes.length === typeOptions.length;
+  /** 「全部」是派生值：五种词性全亮时它才亮；点它则在「全选 / 全不选」之间来回 */
+  const allTypesSelected = types.length === TYPE_OPTIONS.length;
   const toggleAllTypes = useCallback(() => {
-    setTypes((prev) => {
-      const active = prev.filter((type) => typeOptions.includes(type));
-      return active.length === typeOptions.length ? [] : [...typeOptions];
-    });
-  }, [typeOptions]);
+    setTypes((prev) =>
+      prev.length === TYPE_OPTIONS.length ? [] : [...TYPE_OPTIONS],
+    );
+  }, []);
 
   /** 重置：关键词、搜索范围、词性一起回到初值，右列滚回顶部 */
   const resetFilters = useCallback(() => {
     setQuery("");
     setFlags(DEFAULT_SCOPE_FLAGS);
-    setTypes([...typeOptions]);
+    setTypes([...TYPE_OPTIONS]);
     setShown(PAGE_SIZE);
 
     const viewport = listRef.current?.scrollElement();
     if (viewport) viewport.scrollTop = 0;
-  }, [typeOptions]);
+  }, []);
 
   const clearQuery = useCallback(() => {
     setQuery("");
@@ -328,24 +315,7 @@ const VocabularyDesktopPage = () => {
       /* 至少保留一个词域：把最后一个也取消时不生效 */
       if (next.length === 0) return;
 
-      const hadModDomains = selectedDomainIds.some(
-        (id) => id !== BASE_DOMAIN_ID,
-      );
-      const hasModDomainsNext = next.some((id) => id !== BASE_DOMAIN_ID);
       setSelectedDomainIds(next);
-
-      /*
-       * 勾上第一个模组词域 / 取消最后一个模组词域时，`p`（短语）这枚词性跟着出现 / 收走：
-       * 出现时默认选中，保持「全部」全亮、短语也能搜到。
-       */
-      if (hadModDomains !== hasModDomainsNext) {
-        setTypes((prev) => {
-          if (hasModDomainsNext) {
-            return prev.includes("p") ? prev : [...prev, "p"];
-          }
-          return prev.filter((type) => type !== "p");
-        });
-      }
     },
     [selectedDomainIds],
   );
@@ -559,12 +529,12 @@ const VocabularyDesktopPage = () => {
                   全部
                 </button>
 
-                {typeOptions.map((type) => (
+                {TYPE_OPTIONS.map((type) => (
                   <button
                     key={type}
                     type="button"
                     className={styles.chip}
-                    aria-pressed={activeTypes.includes(type)}
+                    aria-pressed={types.includes(type)}
                     onClick={() => toggleType(type)}
                   >
                     {type.toUpperCase()}

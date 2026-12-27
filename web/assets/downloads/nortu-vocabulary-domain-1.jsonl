@@ -1,8 +1,8 @@
 {"id":1.1,"entry":"nosto","type":"n","pronunciation":"no s to","definition":"自由语的创造者，音译为“诺思拓”;;","detail":"就是人名 Nosto；表示自由语的创造者时，首字母可大写也可不大写。","rendered":"nosto"}
-{"id":2.1,"entry":"ıunozt et","type":"p","pronunciation":"yu no ze e de","definition":"早上好;;","detail":"ıunozt（早上）＋ et。","rendered":"ıunozt et"}
-{"id":3.1,"entry":"onzt et","type":"p","pronunciation":"ong ze e de","definition":"中午好;;","detail":"onzt（中午）＋ et。","rendered":"onzt et"}
-{"id":4.1,"entry":"uovzt et","type":"p","pronunciation":"wo vu ze e de","definition":"下午好;;","detail":"uovzt（下午）＋ et。","rendered":"uovzt et"}
-{"id":5.1,"entry":"nust et","type":"p","pronunciation":"na se e de","definition":"晚上好;;","detail":"nust（夜晚）＋ et。","rendered":"nust et"}
+{"id":2.1,"entry":"ıunozt et","type":"c","pronunciation":"yu no ze e de","definition":"早上好;;","detail":"ıunozt（早上）＋ et。","rendered":"ıunozt et"}
+{"id":3.1,"entry":"onzt et","type":"c","pronunciation":"ong ze e de","definition":"中午好;;","detail":"onzt（中午）＋ et。","rendered":"onzt et"}
+{"id":4.1,"entry":"uovzt et","type":"c","pronunciation":"wo vu ze e de","definition":"下午好;;","detail":"uovzt（下午）＋ et。","rendered":"uovzt et"}
+{"id":5.1,"entry":"nust et","type":"c","pronunciation":"na se e de","definition":"晚上好;;","detail":"nust（夜晚）＋ et。","rendered":"nust et"}
 {"id":6.1,"entry":"Nosto","type":"n","pronunciation":"no s to","definition":"人名：诺思拓（自由语的创造者）;;","detail":"自由语的创造者，音译为“诺思拓”；就是人名 Nosto，表示自由语的创造者时首字母可大写也可不大写。","rendered":"Nosto"}
 {"id":7.1,"entry":"Osıo","type":"n","pronunciation":"o sho","definition":"人名：奥硕;;","detail":"译名奥硕。专名首字母大写，源于 osıo“粒团（完整的粒）”。","rendered":"Osıo"}
 {"id":8.1,"entry":"Urvo","type":"n","pronunciation":"a ru vo","definition":"人名：阿露沃;;","detail":"译名阿露沃。专名首字母大写，源于 urvo“鱼”。","rendered":"Urvo"}
@@ -29,7 +29,7 @@
 {"id":29.1,"entry":"nurxog","type":"n","pronunciation":"na ru xo ge","definition":"饼（统称）;;","detail":"扁平的面食都算：薄饼、煎饼、馅饼、派、披萨等，米饼也算。词源：nurxo（扁平块）＋ -xog（面食，见 ouıxog 面食）；由此构成 pızu-nurxog（披萨饼）。教材新造词 j13。","rendered":"nurxog"}
 {"id":30.1,"entry":"pızu-nurxog","type":"n","pronunciation":"pı za na ru xo ge","definition":"披萨饼;;","detail":"不一定是意大利披萨，表面有食材的厚饼都算，例如榴莲披萨。词源：nurxog（饼）＋ 前修饰 pızu。读 /pı za na ru xo ge/，x 按规则读 /x/。教材专有词 j15。","rendered":"pızu-nurxog"}
 {"id":31.1,"entry":"Italıa","type":"n","pronunciation":"ı ta lı a","definition":"意大利（国名）;;","detail":"国名专名，首字母大写。与 ousou（各种面）组成 Italıa ousou 意大利面条。教材专有词 j14。","rendered":"Italıa"}
-{"id":32.1,"entry":"Italıa ousou","type":"p","pronunciation":"ı ta lı a o u su","definition":"意大利面条;;","detail":"Italıa（意大利）＋ ousou（各种面）。ousou 是面条类的统称，按形状区分；例：oh! Italıa ousou zur! 噢！有意大利面！教材专有词 j16。","rendered":"Italıa ousou"}
+{"id":32.1,"entry":"Italıa ousou","type":"c","pronunciation":"ı ta lı a o u su","definition":"意大利面条;;","detail":"Italıa（意大利）＋ ousou（各种面）。ousou 是面条类的统称，按形状区分；例：oh! Italıa ousou zur! 噢！有意大利面！教材专有词 j16。","rendered":"Italıa ousou"}
 {"id":33.1,"entry":"oxs","type":"c","pronunciation":"o xu s","definition":"它们；这些；那些（ox 的复数，少用）;;","detail":"ox ＋ 复数 s，含义抽象、日常少用；加 's 读 /o xu sae/。教材专有词 j19。","rendered":"oxs"}
 {"id":34.1,"entry":"ıunozt uoct","type":"n","pronunciation":"yu no ze wo ce","definition":"早餐;;","detail":"ıunozt（早上）＋ uoct（一顿饭）：早上的一顿。早餐里常有奶等喝的，说“吃早餐”用 nonr：no's ıunozt uoct nonr su. 我吃过早餐了。","rendered":"ıunozt uoct"}
 {"id":35.1,"entry":"onzt uoct","type":"n","pronunciation":"ong ze wo ce","definition":"午餐；中饭;;","detail":"onzt（中午）＋ uoct：中午的一顿。用 nonr：zo's onzt uoct nonr sun. 他正在吃午餐。","rendered":"onzt uoct"}

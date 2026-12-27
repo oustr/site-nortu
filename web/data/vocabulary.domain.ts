@@ -4,7 +4,7 @@
  * - 第一个词域是「自由语本体」（`BASE_DOMAIN_ID`），数据仍走 `vocabulary.ts`
  *   的版本词表，这里只登记它的名字，不重复拉取。
  * - 其余词域每个一份 `nortu-vocabulary-domain-<词域id>.jsonl`，每行字段与本体词表相同；
- *   `id` 是 `词条id.词域id` 正浮点数（如 `1.1`），`type` 还可能是 `p`（短语）。
+ *   `id` 是 `词条id.词域id` 正浮点数（如 `1.1`），`type` 与本体词表同一套字母（`c` / `n` / `v` / `o` / `u`）。
  * - **全站默认只用官方本体词**：`vocabulary.ts` 的 `useVocabulary` 不碰这里；
  *   只有词汇表页勾选了某个词域后，才把对应词域的词表合并进词汇表的检索与渲染。
  * - 拉取 / 解析 / 分发同样用模块级 store（`useSyncExternalStore`）：勾到哪个词域才拉哪个，
