@@ -50,12 +50,17 @@ const VocabularyMobileCard = ({
 }: VocabularyMobileCardProps) => {
   /** 墓碑行（`#id` 精确搜索出来的已删除词条）：只展示词形、已删除标签与删除原因 */
   const isDeleted = item.deleted === true;
+  const domainId = item.domainId;
   const hasDefinition =
     !isDeleted && definitionSegmentsOf(item.definition, vocabulary).length > 0;
   const detail = (isDeleted ? (item.deleteReason ?? "") : item.detail).trim();
 
   return (
-    <article className={styles.card}>
+    <article
+      className={`${styles.card} ${
+        domainId !== undefined ? styles.cardDomain : ""
+      }`.trim()}
+    >
       <header className={styles.wordHead}>
         <h3
           className={`${styles.wordForm} ${
@@ -64,6 +69,12 @@ const VocabularyMobileCard = ({
         >
           {highlight(item.rendered, needle)}
         </h3>
+
+        {domainId !== undefined && (
+          <span className={styles.domainBadge} aria-label={`词域 ${domainId}`}>
+            {domainId}
+          </span>
+        )}
 
         {isDeleted ? (
           <span className={styles.wordType}>已删除</span>

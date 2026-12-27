@@ -1,0 +1,222 @@
+@use "../../styles/tokens" as t;
+
+/*
+ * 下载确认弹窗：只读列出要下的版本与词域（沿用版本 / 词域弹窗的浅灰实底行）；
+ * 选了多个词域时，词域标题行右边才出现「合并为一个文件」开关；
+ * 最底下是结果文件名与一枚深色下载按钮。
+ */
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sectionLabel {
+  margin: 0;
+  color: t.$ink-4;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.08em;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 只读摘要行：与版本 / 词域弹窗的行同款浅灰实底，不做悬停 */
+.summaryRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background-color: t.$paper;
+  color: t.$ink-1;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+}
+
+.optionLabel {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 版本状态标签：与版本弹窗同一形态（开发中 = 虚线，其余 = 实底灰块） */
+.tag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background-color: t.$line-strong;
+  color: t.$ink-2;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+
+  &[data-channel="dev"] {
+    border-color: t.$ink-4;
+    border-style: dashed;
+    background-color: transparent;
+    color: t.$ink-3;
+  }
+}
+
+/* 词域编号标签：与词域弹窗同一形态 */
+.domainTag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background-color: t.$line-strong;
+  color: t.$ink-2;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+/* 「合并为一个文件」开关：小字 + 滑轨，默认关（各词域分文件） */
+.mergeToggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: t.$ink-3;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: color 160ms;
+
+  &:hover {
+    color: t.$ink-1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-3;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+.switchTrack {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 18px;
+  padding: 2px;
+  border-radius: 999px;
+  background-color: t.$line-strong;
+  transition: background-color 160ms;
+
+  &[data-on="true"] {
+    background-color: t.$ink-1;
+  }
+}
+
+.switchThumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: t.$surface;
+  box-shadow: 0 1px 2px rgba(19, 19, 19, 0.24);
+  transition: transform 160ms;
+
+  .switchTrack[data-on="true"] & {
+    transform: translateX(14px);
+  }
+}
+
+/* 底部：将下载的文件名、错误提示、主下载按钮 */
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.result {
+  margin: 0;
+  color: t.$ink-3;
+  font-size: 12.5px;
+  line-height: 18px;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  margin: 0;
+  color: t.$ink-2;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.confirm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background-color: t.$ink-1;
+  color: t.$surface;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition:
+    background-color 160ms,
+    opacity 160ms;
+
+  &:hover {
+    background-color: #2a2a2a;
+  }
+
+  &:active {
+    background-color: #000000;
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-3;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}

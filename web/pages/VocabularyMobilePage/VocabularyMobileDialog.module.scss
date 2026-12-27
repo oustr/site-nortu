@@ -98,6 +98,8 @@
   font-size: u(12.5);
   line-height: u(19);
   letter-spacing: 0.01em;
+  /* 副标题按传入的换行分段显示 */
+  white-space: pre-line;
 }
 
 .body {

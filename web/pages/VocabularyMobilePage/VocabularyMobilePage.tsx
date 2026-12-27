@@ -5,7 +5,9 @@
  * 顶栏黑色区域：
  *   1. 品牌 logo（不带 Nortu）+ 首页 / 词汇表 / 语法 + 右侧菜单按钮；
  *      菜单点开是下拉浮窗，一行排开：移动版、字符转换、联系方式；
- *   2. 左边版本切换条（只露版本名），右边重置 / 下载 jsonl；
+ *   2. 左边版本切换条（只露版本名）+ 挨在右边的「词域」按钮，右边重置 / 下载 jsonl；
+ *      点「词域」弹窗勾选要搜的词域（官方本体 + 各模组词域，至少选一个）；
+ *      点「jsonl」弹出下载确认弹窗，列出要下的版本与词域，多个词域时可选择合并为一个文件；
  *   3. 带左右前缀 / 后缀开关的搜索框；
  *   4. 两套筛选项（匹配文本 + 语块类型）放在一起。
  *
@@ -46,7 +48,12 @@ import {
   useTombstones,
   useVocabulary,
 } from "../../data/vocabulary.ts";
-import type { VocabularyVersionId } from "../../data/vocabulary.ts";
+import type { Vocabulary, VocabularyVersionId } from "../../data/vocabulary.ts";
+import {
+  BASE_DOMAIN_ID,
+  loadDomainVocabulary,
+  useDomainVocabulary,
+} from "../../data/vocabulary.domain.ts";
 import {
   buildVocabularyRow,
   buildVocabularyRows,
@@ -58,6 +65,8 @@ import {
 } from "../VocabularyDesktopPage/vocabulary.search.ts";
 import type { VocabularyScopeFlags } from "../VocabularyDesktopPage/vocabulary.search.ts";
 import VocabularyMobileCard from "./VocabularyMobileCard.tsx";
+import VocabularyMobileDomainDialog from "./VocabularyMobileDomainDialog.tsx";
+import VocabularyMobileDownloadDialog from "./VocabularyMobileDownloadDialog.tsx";
 import VocabularyMobileSymbolDialog from "./VocabularyMobileSymbolDialog.tsx";
 import VocabularyMobileVersionDialog from "./VocabularyMobileVersionDialog.tsx";
 import styles from "./VocabularyMobilePage.module.scss";
@@ -66,7 +75,12 @@ const PAGE_SIZE = 50;
 const RANDOM_SIZE = 100;
 
 const TYPE_OPTIONS = ["c", "n", "v", "o", "u"] as const;
-type TypeOption = (typeof TYPE_OPTIONS)[number];
+
+/** `p`（短语）只出现在模组词域里：勾了模组词域才多出这一枚筛选项 */
+type TypeOption = (typeof TYPE_OPTIONS)[number] | "p";
+
+const BASE_TYPE_OPTIONS: readonly TypeOption[] = TYPE_OPTIONS;
+const MOD_TYPE_OPTIONS: readonly TypeOption[] = [...TYPE_OPTIONS, "p"];
 
 const SCOPE_ITEMS: readonly {
   flag: keyof VocabularyScopeFlags;
@@ -82,11 +96,32 @@ const VocabularyMobilePage = () => {
     DEFAULT_VOCABULARY_VERSION,
   );
   const version = getVocabularyVersion(versionId);
-  const vocabulary = useVocabulary(versionId);
-  /** 已删除墓碑表：只供 `#id` 精确搜索展示 */
+  /** 官方本体词表：全站默认那份，词域弹窗里的「自由语本体」就是它 */
+  const baseVocabulary = useVocabulary(versionId);
+  /** 已勾选的词域编号：默认只勾官方本体，至少保留一个 */
+  const [selectedDomainIds, setSelectedDomainIds] = useState<number[]>([
+    BASE_DOMAIN_ID,
+  ]);
+  const domainVocabulary = useDomainVocabulary(selectedDomainIds);
+  const baseDomainSelected = selectedDomainIds.includes(BASE_DOMAIN_ID);
+  /** 卡片渲染 / 释义引用用的查词表：本体 + 勾选且已加载完的模组词域 */
+  const lookupVocabulary = useMemo<Vocabulary>(() => {
+    if (domainVocabulary.size === 0) return baseVocabulary;
+    const merged = new Map(baseVocabulary);
+    domainVocabulary.forEach((entry, id) => merged.set(id, entry));
+    return merged;
+  }, [baseVocabulary, domainVocabulary]);
+  /** 词汇表实际检索的词表：只取已勾选的词域 */
+  const vocabulary = useMemo<Vocabulary>(
+    () => (baseDomainSelected ? lookupVocabulary : domainVocabulary),
+    [baseDomainSelected, lookupVocabulary, domainVocabulary],
+  );
+  /** 已删除墓碑表：只供本体 `#id` 精确搜索展示 */
   const tombstones = useTombstones(versionId);
 
   const [versionDialogOpen, setVersionDialogOpen] = useState(false);
+  const [domainDialogOpen, setDomainDialogOpen] = useState(false);
+  const [downloadDialogOpen, setDownloadDialogOpen] = useState(false);
   const [symbolDialogOpen, setSymbolDialogOpen] = useState(false);
 
   const nortuZogi = useNortuZogi();
@@ -120,6 +155,23 @@ const VocabularyMobilePage = () => {
     void loadVocabulary(versionId);
   }, [versionId]);
 
+  /** 勾到哪个模组词域才拉哪个词表；拉过的留在缓存里（本体无需拉） */
+  useEffect(() => {
+    selectedDomainIds.forEach((domainId) => {
+      void loadDomainVocabulary(domainId);
+    });
+  }, [selectedDomainIds]);
+
+  const hasModDomains = selectedDomainIds.some((id) => id !== BASE_DOMAIN_ID);
+  /** 词性筛选项：勾了模组词域才把 `p`（短语）放进来 */
+  const typeOptions = hasModDomains ? MOD_TYPE_OPTIONS : BASE_TYPE_OPTIONS;
+  /** 当前实际生效的词性（取消勾选模组词域后残留的 `p` 不算数） */
+  const activeTypes = useMemo(
+    () => types.filter((type) => typeOptions.includes(type)),
+    [types, typeOptions],
+  );
+  const domainSelectionKey = selectedDomainIds.join(",");
+
   const rows = useMemo(() => buildVocabularyRows(vocabulary), [vocabulary]);
   const needle = normalizeVocabularyText(query.trim());
 
@@ -129,13 +181,15 @@ const VocabularyMobilePage = () => {
     if (exactId === null) return null;
 
     const live = vocabulary.get(exactId);
-    if (live) return buildVocabularyRow(live, vocabulary);
+    if (live) return buildVocabularyRow(live, lookupVocabulary);
 
+    /* 墓碑行属于官方本体：官方本体没勾选时不搜出来 */
+    if (!baseDomainSelected) return null;
     const tombstone = tombstones.get(exactId);
     return tombstone
-      ? buildVocabularyRow(tombstoneToWordEntry(tombstone), vocabulary)
+      ? buildVocabularyRow(tombstoneToWordEntry(tombstone), lookupVocabulary)
       : null;
-  }, [exactId, vocabulary, tombstones]);
+  }, [exactId, vocabulary, lookupVocabulary, tombstones, baseDomainSelected]);
 
   const filtered = useMemo(
     () =>
@@ -143,8 +197,8 @@ const VocabularyMobilePage = () => {
         ? exactRow
           ? [exactRow]
           : []
-        : filterVocabularyRows(rows, needle, flags, types),
-    [exactId, exactRow, rows, needle, flags, types],
+        : filterVocabularyRows(rows, needle, flags, activeTypes),
+    [exactId, exactRow, rows, needle, flags, activeTypes],
   );
 
   const matches = useMemo(
@@ -164,13 +218,14 @@ const VocabularyMobilePage = () => {
     if (viewport) viewport.scrollTop = 0;
   }, [
     versionId,
+    domainSelectionKey,
     needle,
     flags.startsWith,
     flags.endsWith,
     flags.searchInWord,
     flags.searchInMeaning,
     flags.searchInUsage,
-    types,
+    activeTypes,
   ]);
 
   useEffect(() => {
@@ -203,22 +258,23 @@ const VocabularyMobilePage = () => {
     );
   }, []);
 
-  const allTypesSelected = types.length === TYPE_OPTIONS.length;
+  const allTypesSelected = activeTypes.length === typeOptions.length;
   const toggleAllTypes = useCallback(() => {
-    setTypes((prev) =>
-      prev.length === TYPE_OPTIONS.length ? [] : [...TYPE_OPTIONS],
-    );
-  }, []);
+    setTypes((prev) => {
+      const active = prev.filter((type) => typeOptions.includes(type));
+      return active.length === typeOptions.length ? [] : [...typeOptions];
+    });
+  }, [typeOptions]);
 
   const resetFilters = useCallback(() => {
     setQuery("");
     setFlags(DEFAULT_SCOPE_FLAGS);
-    setTypes([...TYPE_OPTIONS]);
+    setTypes([...typeOptions]);
     setShown(PAGE_SIZE);
 
     const viewport = listRef.current?.scrollElement();
     if (viewport) viewport.scrollTop = 0;
-  }, []);
+  }, [typeOptions]);
 
   const clearQuery = useCallback(() => {
     setQuery("");
@@ -233,6 +289,45 @@ const VocabularyMobilePage = () => {
 
   const openSymbolDialog = useCallback(() => setSymbolDialogOpen(true), []);
   const closeSymbolDialog = useCallback(() => setSymbolDialogOpen(false), []);
+
+  /** 词域按钮只负责开弹窗，勾选都在弹窗里做（实时生效） */
+  const openDomainDialog = useCallback(() => setDomainDialogOpen(true), []);
+  const closeDomainDialog = useCallback(() => setDomainDialogOpen(false), []);
+  /** 下载按钮只负责开确认弹窗，真正存盘在弹窗里确认后触发 */
+  const openDownloadDialog = useCallback(() => setDownloadDialogOpen(true), []);
+  const closeDownloadDialog = useCallback(
+    () => setDownloadDialogOpen(false),
+    [],
+  );
+  const toggleDomain = useCallback(
+    (domainId: number) => {
+      const next = selectedDomainIds.includes(domainId)
+        ? selectedDomainIds.filter((id) => id !== domainId)
+        : [...selectedDomainIds, domainId];
+      /* 至少保留一个词域：把最后一个也取消时不生效 */
+      if (next.length === 0) return;
+
+      const hadModDomains = selectedDomainIds.some(
+        (id) => id !== BASE_DOMAIN_ID,
+      );
+      const hasModDomainsNext = next.some((id) => id !== BASE_DOMAIN_ID);
+      setSelectedDomainIds(next);
+
+      /*
+       * 勾上第一个模组词域 / 取消最后一个模组词域时，`p`（短语）这枚词性跟着出现 / 收走：
+       * 出现时默认选中，保持「全部」全亮、短语也能搜到。
+       */
+      if (hadModDomains !== hasModDomainsNext) {
+        setTypes((prev) => {
+          if (hasModDomainsNext) {
+            return prev.includes("p") ? prev : [...prev, "p"];
+          }
+          return prev.filter((type) => type !== "p");
+        });
+      }
+    },
+    [selectedDomainIds],
+  );
 
   const selectVersion = useCallback((id: VocabularyVersionId) => {
     setVersionId(id);
@@ -257,7 +352,7 @@ const VocabularyMobilePage = () => {
     convertKeyDown(event, query, setQuery);
   };
 
-  const loading = vocabulary.size === 0;
+  const loading = baseVocabulary.size === 0;
 
   return (
     <div className={styles.page}>
@@ -265,24 +360,37 @@ const VocabularyMobilePage = () => {
         <MobileHeader convertAriaLabel="字符转换：ij 转为 ıʒ（影响词汇表搜索），也可按 Tab 切换">
           {/* 下方几条控件放在 #3b3b3b 的深灰底上，顶栏第一行仍是 #333333 */}
           <div className={styles.controls}>
-            {/* 第一行：左边版本切换条，右边重置 + 下载 jsonl */}
+            {/* 第一行：左边版本切换条 + 「词域」按钮，右边重置 + 下载 jsonl */}
             <div className={styles.toolbar}>
-            <button
-              type="button"
-              className={styles.versionCard}
-              onClick={openVersionDialog}
-              aria-haspopup="dialog"
-              aria-expanded={versionDialogOpen}
-              aria-label={`词表版本 ${version.label}，点击切换版本`}
-            >
-              <span className={styles.versionText}>
-                版本：{version.label}
-              </span>
-              <RiArrowLeftRightFill
-                className={styles.versionSwap}
-                aria-hidden="true"
-              />
-            </button>
+            <div className={styles.toolbarMain}>
+              <button
+                type="button"
+                className={styles.versionCard}
+                onClick={openVersionDialog}
+                aria-haspopup="dialog"
+                aria-expanded={versionDialogOpen}
+                aria-label={`词表版本 ${version.label}，点击切换版本`}
+              >
+                <span className={styles.versionText}>
+                  版本：{version.label}
+                </span>
+                <RiArrowLeftRightFill
+                  className={styles.versionSwap}
+                  aria-hidden="true"
+                />
+              </button>
+
+              <button
+                type="button"
+                className={styles.domainCard}
+                onClick={openDomainDialog}
+                aria-haspopup="dialog"
+                aria-expanded={domainDialogOpen}
+                aria-label="选择词汇表词域"
+              >
+                词域
+              </button>
+            </div>
 
             <div className={styles.toolbarActions}>
               <button
@@ -292,17 +400,19 @@ const VocabularyMobilePage = () => {
               >
                 重置
               </button>
-              <a
+              <button
+                type="button"
                 className={`${styles.headButton} ${styles.downloadButton}`}
-                href={version.url}
-                download={version.downloadName}
+                onClick={openDownloadDialog}
+                aria-haspopup="dialog"
+                aria-expanded={downloadDialogOpen}
               >
                 <RiDownloadLine
                   className={styles.iconDownload}
                   aria-hidden="true"
                 />
                 jsonl
-              </a>
+              </button>
             </div>
           </div>
 
@@ -426,12 +536,12 @@ const VocabularyMobilePage = () => {
                 全部
               </button>
 
-              {TYPE_OPTIONS.map((type) => (
+              {typeOptions.map((type) => (
                 <button
                   key={type}
                   type="button"
                   className={styles.chip}
-                  aria-pressed={types.includes(type)}
+                  aria-pressed={activeTypes.includes(type)}
                   onClick={() => toggleType(type)}
                 >
                   {type.toUpperCase()}
@@ -463,7 +573,7 @@ const VocabularyMobilePage = () => {
                         key={row.item.id}
                         item={row.item}
                         needle={needle}
-                        vocabulary={vocabulary}
+                        vocabulary={lookupVocabulary}
                       />
                     ))}
                   </div>
@@ -509,6 +619,20 @@ const VocabularyMobilePage = () => {
         )}
         {symbolDialogOpen && (
           <VocabularyMobileSymbolDialog onClose={closeSymbolDialog} />
+        )}
+        {domainDialogOpen && (
+          <VocabularyMobileDomainDialog
+            selectedDomainIds={selectedDomainIds}
+            onToggle={toggleDomain}
+            onClose={closeDomainDialog}
+          />
+        )}
+        {downloadDialogOpen && (
+          <VocabularyMobileDownloadDialog
+            versionId={versionId}
+            selectedDomainIds={selectedDomainIds}
+            onClose={closeDownloadDialog}
+          />
         )}
       </div>
     </div>

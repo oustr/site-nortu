@@ -48,6 +48,8 @@ export interface WordEntry {
   deleted?: boolean;
   /** 删除原因（仅墓碑行；与 detail 同一套富文本格式） */
   deleteReason?: string;
+  /** 所属词域编号（仅非本体词域的词；本体词没有这个字段，全站查表也只读本体词表） */
+  domainId?: number;
 }
 
 /** 词表：词条 id → 词条 */
@@ -155,7 +157,7 @@ export const vocabularyVersionTag = (version: VocabularyVersion): string => {
 };
 
 /** JSONL 里一行的最小字段集（其余字段渲染用不到） */
-interface VocabularyLine {
+export interface VocabularyLine {
   id: number;
   entry?: string | DefinitionToken[];
   rendered?: string;
@@ -214,6 +216,41 @@ export const vocabularyOf = (id: VocabularyVersionId): Vocabulary =>
 export const tombstonesOf = (id: VocabularyVersionId): TombstoneMap =>
   loaded.get(id)?.tombstones ?? EMPTY_TOMBSTONES;
 
+/**
+ * 一行普通词条（非墓碑）→ WordEntry；词域词传 `domainId` 标上所属词域。
+ * 字段按同一套宽容口径归一化：缺省 / 脏字段回退到安全值，坏行返回 null。
+ */
+export const parseWordEntryLine = (
+  item: VocabularyLine,
+  domainId?: number,
+): WordEntry | null => {
+  if (typeof item.id !== "number" || !Number.isFinite(item.id)) return null;
+
+  const entryText =
+    typeof item.entry === "string" && item.entry !== "" ? item.entry : "";
+  const rendered =
+    (typeof item.rendered === "string" && item.rendered) ||
+    entryText ||
+    String(item.id);
+
+  return {
+    id: item.id,
+    entry: entryText || rendered,
+    rendered,
+    type:
+      typeof item.type === "string" && item.type !== ""
+        ? item.type
+        : undefined,
+    pronunciation:
+      typeof item.pronunciation === "string" && item.pronunciation !== ""
+        ? item.pronunciation
+        : undefined,
+    definition: parseDefinitionValue(item.definition),
+    detail: typeof item.detail === "string" ? item.detail : "",
+    ...(domainId !== undefined ? { domainId } : {}),
+  };
+};
+
 /** 一行坏数据不值得整页报错：跳过这一行，其余照常查表 */
 const parseVocabulary = (
   text: string,
@@ -243,30 +280,8 @@ const parseVocabulary = (
         continue;
       }
 
-      const entryText =
-        typeof item.entry === "string" && item.entry !== ""
-          ? item.entry
-          : "";
-      const rendered =
-        (typeof item.rendered === "string" && item.rendered) ||
-        entryText ||
-        String(item.id);
-
-      vocabulary.set(item.id, {
-        id: item.id,
-        entry: entryText || rendered,
-        rendered,
-        type:
-          typeof item.type === "string" && item.type !== ""
-            ? item.type
-            : undefined,
-        pronunciation:
-          typeof item.pronunciation === "string" && item.pronunciation !== ""
-            ? item.pronunciation
-            : undefined,
-        definition: parseDefinitionValue(item.definition),
-        detail: typeof item.detail === "string" ? item.detail : "",
-      });
+      const entry = parseWordEntryLine(item);
+      if (entry) vocabulary.set(entry.id, entry);
     } catch {
       // 跳过坏了的那一行
     }

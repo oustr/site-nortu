@@ -57,13 +57,21 @@ $header-ink-2: t.$ink-dark-2;
   background: $board-bg;
 }
 
-/* 第一行：左边版本切换条，右边重置 / 下载 jsonl */
+/* 第一行：左边版本切换条 + 「词域」按钮，右边重置 / 下载 jsonl */
 .toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: u(8);
   padding: 0 u(12) u(10);
+}
+
+/* 左边一组：版本切换条挨着「词域」按钮 */
+.toolbarMain {
+  display: flex;
+  align-items: center;
+  gap: u(8);
+  min-width: 0;
 }
 
 .toolbarActions {
@@ -176,6 +184,46 @@ $header-ink-2: t.$ink-dark-2;
   height: u(15);
   color: t.$ink-dark-3;
   transition: color 160ms;
+}
+
+/* 词域按钮：贴版本按钮右边，同一套深底描边外观，只写「词域」两个字。 */
+.domainCard {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: u(32);
+  padding: 0 u(10);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: u(9);
+  background-color: rgba(255, 255, 255, 0.06);
+  color: $header-ink-1;
+  font-family: inherit;
+  font-size: u(13);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 160ms,
+    border-color 160ms;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.26);
+      background-color: rgba(255, 255, 255, 0.11);
+    }
+  }
+
+  &:active {
+    background-color: rgba(255, 255, 255, 0.16);
+  }
+
+  &:focus-visible {
+    outline: u(2) solid $header-ink-2;
+    outline-offset: u(2);
+  }
 }
 
 /* 第四行：搜索框 */

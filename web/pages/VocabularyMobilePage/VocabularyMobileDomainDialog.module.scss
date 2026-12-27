@@ -1,0 +1,95 @@
+@use "../../styles/tokens" as t;
+
+/*
+ * 移动版词域列表：一个词域一行，行内左边词域名 + 编号标签，选中那行挂对勾。
+ */
+
+@function u($n) {
+  @return calc(var(--unit-length) * #{$n});
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: u(8);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: u(8);
+  box-sizing: border-box;
+  width: 100%;
+  padding: u(11) u(12);
+  border: 1px solid transparent;
+  border-radius: u(10);
+  background-color: t.$paper;
+  color: t.$ink-1;
+  font-family: inherit;
+  font-size: u(15);
+  line-height: u(22);
+  letter-spacing: 0.02em;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 180ms,
+    border-color 160ms;
+
+  &:hover {
+    background-color: t.$line;
+  }
+
+  &[data-selected="true"] {
+    border-color: t.$ink-5;
+    background-color: #e0e0e0;
+
+    &:hover {
+      background-color: #d9d9d9;
+    }
+
+    .domainTag {
+      background-color: t.$surface;
+    }
+  }
+
+  /* 只剩这一个已选词域：不能再取消 */
+  &[aria-disabled="true"] {
+    cursor: default;
+
+    &:hover {
+      background-color: #e0e0e0;
+    }
+  }
+
+  &:focus-visible {
+    outline: u(2) solid t.$ink-3;
+    outline-offset: u(2);
+  }
+}
+
+.optionLabel {
+  flex: none;
+  white-space: nowrap;
+}
+
+.domainTag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: u(20);
+  padding: 0 u(7);
+  border-radius: u(6);
+  background-color: t.$line-strong;
+  color: t.$ink-2;
+  font-size: u(12);
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+.check {
+  flex: none;
+  width: u(16);
+  height: u(16);
+  margin-left: auto;
+  color: t.$ink-3;
+}

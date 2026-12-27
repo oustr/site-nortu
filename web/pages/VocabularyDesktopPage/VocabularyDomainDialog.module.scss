@@ -1,0 +1,97 @@
+@use "../../styles/tokens" as t;
+
+/*
+ * 词域弹窗：整页压暗一层，正中一块白卡。
+ * 卡里一个词域一行——浅灰底的行，左边词域名 + 编号标签，选中那行挂对勾。
+ */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/*
+ * 一行词域：整行都是按钮，样式与版本弹窗的行保持一致——
+ * 浅灰实底、内距 14 / 16、悬停压深一档；选中那行多一道描边，右端再挂一枚对勾。
+ */
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background-color: t.$paper;
+  color: t.$ink-1;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 180ms,
+    border-color 160ms;
+
+  &:hover {
+    background-color: t.$line;
+  }
+
+  &[data-selected="true"] {
+    border-color: t.$ink-5;
+    background-color: #e0e0e0;
+
+    &:hover {
+      background-color: #d9d9d9;
+    }
+
+    .domainTag {
+      background-color: t.$surface;
+    }
+  }
+
+  /* 只剩这一个已选词域：不能再取消，悬停也不压深 */
+  &[aria-disabled="true"] {
+    cursor: default;
+
+    &:hover {
+      background-color: #e0e0e0;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-3;
+    outline-offset: 2px;
+  }
+}
+
+.optionLabel {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* 词域编号标签：浅底浅灰块，与版本弹窗的状态标签同一量级 */
+.domainTag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background-color: t.$line-strong;
+  color: t.$ink-2;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+/* 对勾：贴右端，比词域名浅一档，只做「当前已勾选」的标记 */
+.check {
+  flex: none;
+  margin-left: auto;
+  color: t.$ink-3;
+}

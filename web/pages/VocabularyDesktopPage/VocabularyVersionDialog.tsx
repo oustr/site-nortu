@@ -36,8 +36,10 @@ const VocabularyVersionDialog = ({
     <Dialog
       open={open}
       onClose={onClose}
-      title="词汇表版本"
-      subtitle="本站（自由语官网）使用beta版词汇表；词汇表预期于每月21号将20号的词汇表固定为一个正式版"
+      title="版本"
+      subtitle={
+        "自由语官网（即本站）使用beta版词汇表\n预期应当在每月21号将20号的词汇表固定为一个正式版"
+      }
       maxWidth={400}
     >
       <div className={styles.list}>

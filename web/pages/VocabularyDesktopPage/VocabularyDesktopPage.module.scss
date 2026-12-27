@@ -5,7 +5,7 @@
  *
  * 筛选板与词条列作为一组在页面里居中：板宽 450、卡片列 430、中间隔 16。
  * 板子本身是圆角深底：第一行「检索词条」+ 右侧「重置 / 下载 jsonl」，
- * 第二行是版本条，下面依次是检索框、匹配文本、语块类型；
+ * 第二行是版本条 + 右边的「词域」按钮，下面依次是检索框、匹配文本、语块类型；
  * 板子下面是一条同色（#3b3b3b）的「符号表」细横条。
  * 卡片列靠列表左侧内距（450 + 16）推出半个组宽，与板子拼起来正好居中。
  */
@@ -125,9 +125,21 @@ $panel-gap: 16px;
 }
 
 /*
+ * 版本行：版本条按内容自适应宽度，右边挨着「词域」按钮，整行靠左排。
+ */
+.versionRow {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/*
  * 版本条：收进筛选板内部，作为「检索词条」标题行下方的第二行。
  * 浅一层白透明度做底 + 细描边，与板内的重置 / 下载按钮同一套交互语言；
  * 左边「版本：…」+ 状态标签，右边切换箭头，整条就是一个按钮。
+ * 宽度按内容自适应（fit-content），不再拉满整行——右边留给「词域」按钮。
  */
 .versionCard {
   display: flex;
@@ -135,7 +147,8 @@ $panel-gap: 16px;
   align-items: center;
   gap: 8px;
   box-sizing: border-box;
-  width: 100%;
+  width: fit-content;
+  max-width: 100%;
   height: 44px;
   padding: 0 12px;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -212,6 +225,46 @@ $panel-gap: 16px;
   margin-left: auto;
   color: t.$ink-dark-3;
   transition: color 160ms;
+}
+
+/* 词域按钮：与版本条同一套深底描边外观，贴着版本条右边，只写「词域」两个字。 */
+.domainCard {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.06);
+  color: t.$ink-dark-1;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background-color 160ms,
+    border-color 160ms;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.26);
+    background-color: rgba(255, 255, 255, 0.11);
+  }
+
+  &:active {
+    background-color: rgba(255, 255, 255, 0.16);
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-dark-2;
+    outline-offset: 2px;
+  }
 }
 
 /* 板子本体：深底圆角，不描边也不投影 */
@@ -302,10 +355,8 @@ $panel-gap: 16px;
   }
 }
 
-/* 下载是链接：去掉默认下划线，图标不参与压缩，与「jsonl」同排居中 */
+/* 下载按钮：图标不参与压缩，与「jsonl」同排居中 */
 .downloadButton {
-  text-decoration: none;
-
   svg {
     flex: none;
   }
@@ -547,6 +598,12 @@ $panel-gap: 16px;
   background-color: t.$surface;
 }
 
+/* 词域词卡：浅灰底 + 细描边，与本体词卡（白底）区分 */
+.wordCardDomain {
+  background-color: #ededed;
+  box-shadow: inset 0 0 0 1px t.$line-strong;
+}
+
 /* 首行：词形 + 词性小标签 + 右侧 #id */
 .wordHead {
   display: flex;
@@ -568,6 +625,26 @@ $panel-gap: 16px;
 /* 墓碑行（已删除词条）的词形：颜色压浅一档，表明它只是存档 */
 .wordFormDeleted {
   color: t.$ink-3;
+}
+
+/* 词域编号：圆角小方块，紧挨词形右边，只在词域词卡上出现 */
+.domainBadge {
+  position: relative;
+  top: 1px;
+  display: inline-flex;
+  flex: none;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background-color: t.$line-strong;
+  color: t.$ink-2;
+  font-size: 12px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 /* 词性小标签：按基线对齐会往下沉一截，改成在这一行里居中，再往下压 1px 对齐视觉中线 */

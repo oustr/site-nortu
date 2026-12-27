@@ -115,6 +115,8 @@
   font-size: 13px;
   line-height: 20px;
   letter-spacing: 0.01em;
+  /* 副标题按传入的换行分段显示 */
+  white-space: pre-line;
 }
 
 /* 内容区：卡片里唯一能滚的一块，吃掉卡头之外的剩余高度 */

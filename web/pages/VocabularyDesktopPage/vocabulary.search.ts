@@ -88,14 +88,14 @@ export const buildVocabularyRows = (
     .map((item) => buildVocabularyRow(item, vocabulary));
 
 /**
- * 搜索框里是否精确写了 `#id`（如 `#1061`）：是则返回 id，否则返回 null。
+ * 搜索框里是否精确写了 `#id`（本体 `#1061` / 模组 `#1.1`）：是则返回 id，否则返回 null。
  * 用于按 id 直查词条（墓碑行不在普通索引里，只能靠这条路径查出来）。
  */
 export const parseExactIdQuery = (query: string): number | null => {
-  const match = /^#(\d+)$/.exec(query.trim());
+  const match = /^#([1-9]\d{0,5}(?:\.\d{0,5}[1-9])?)$/.exec(query.trim());
   if (!match) return null;
   const id = Number(match[1]);
-  return Number.isSafeInteger(id) ? id : null;
+  return Number.isFinite(id) && id > 0 ? id : null;
 };
 
 /**

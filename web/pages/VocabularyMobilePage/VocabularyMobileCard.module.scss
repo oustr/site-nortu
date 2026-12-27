@@ -18,6 +18,13 @@
   box-shadow: 0 #{u(1)} #{u(2)} rgba(19, 19, 19, 0.03);
 }
 
+/* 词域词卡：浅灰底 + 深一档描边，与本体词卡（白底）区分 */
+.cardDomain {
+  border-color: t.$line-strong;
+  background: #ededed;
+  box-shadow: none;
+}
+
 /* 首行：词形 + 词性小标签 + 右侧 #id */
 .wordHead {
   display: flex;
@@ -39,6 +46,26 @@
 /* 墓碑行（已删除词条）的词形：颜色压浅一档，表明它只是存档 */
 .wordFormDeleted {
   color: t.$ink-3;
+}
+
+/* 词域编号：圆角小方块，紧挨词形右边，只在词域词卡上出现 */
+.domainBadge {
+  position: relative;
+  top: u(1);
+  display: inline-flex;
+  flex: none;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  min-width: u(17);
+  height: u(17);
+  padding: 0 u(5);
+  border-radius: u(4);
+  background-color: t.$line-strong;
+  color: t.$ink-2;
+  font-size: u(10.5);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .wordType {

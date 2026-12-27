@@ -8,6 +8,10 @@
  * 筛选板第一行是「检索词条」+ 右侧「重置 / 下载 jsonl」，紧挨着的第二行是版本条：
  * 左边「版本：…」+ 状态标签，右边一枚左右箭头，点一下弹出 `VocabularyVersionDialog`
  * 在里面挑版本（beta ↔ 20261221 ↔ 20261106）；切到哪一版，列表读哪一份词表、「下载 jsonl」也换哪一份。
+ * 点「jsonl」弹出 `VocabularyDownloadDialog` 二次确认：列出要下的版本与词域，
+ * 默认每个词域一个文件，选了多个词域时可在词域行右侧打开「合并为一个文件」。
+ * 版本条按内容自适应宽度，右边挨着一枚「词域」按钮：点开 `VocabularyDomainDialog`
+ * 勾选要搜的词域（官方本体 + 各模组词域，至少选一个；站点其它页面仍只用官方本体词表）。
  *
  * 下面依次是检索框（左右嵌前缀 / 后缀）、
  * 词 / 释义 / 注解（匹配文本）、全部 / C / N / V / O / U（语块类型），竖着排；
@@ -51,7 +55,14 @@ import {
   useVocabulary,
   vocabularyVersionTag,
 } from "../../data/vocabulary.ts";
-import type { VocabularyVersionId } from "../../data/vocabulary.ts";
+import type { Vocabulary, VocabularyVersionId } from "../../data/vocabulary.ts";
+import {
+  BASE_DOMAIN_ID,
+  loadDomainVocabulary,
+  useDomainVocabulary,
+} from "../../data/vocabulary.domain.ts";
+import VocabularyDomainDialog from "./VocabularyDomainDialog.tsx";
+import VocabularyDownloadDialog from "./VocabularyDownloadDialog.tsx";
 import VocabularySymbolDialog from "./VocabularySymbolDialog.tsx";
 import VocabularyVersionDialog from "./VocabularyVersionDialog.tsx";
 import VocabularyWordCard from "./VocabularyWordCard.tsx";
@@ -73,10 +84,14 @@ const PAGE_SIZE = 50;
 /** 没在搜索时随机抽多少条：空检索不是「什么都没有」，而是给一屏样本 */
 const RANDOM_SIZE = 100;
 
-/** 词性：与词表里的 `type` 字母一一对应（数据里只有这五种） */
+/** 词性：本体词表里的 `type` 字母只有这五种 */
 const TYPE_OPTIONS = ["c", "n", "v", "o", "u"] as const;
 
-type TypeOption = (typeof TYPE_OPTIONS)[number];
+/** `p`（短语）只出现在模组词域里：勾了模组词域才多出这一枚筛选项 */
+type TypeOption = (typeof TYPE_OPTIONS)[number] | "p";
+
+const BASE_TYPE_OPTIONS: readonly TypeOption[] = TYPE_OPTIONS;
+const MOD_TYPE_OPTIONS: readonly TypeOption[] = [...TYPE_OPTIONS, "p"];
 
 /** 搜索范围那三枚标签 */
 const SCOPE_ITEMS: readonly {
@@ -94,11 +109,34 @@ const VocabularyDesktopPage = () => {
     DEFAULT_VOCABULARY_VERSION,
   );
   const version = getVocabularyVersion(versionId);
-  const vocabulary = useVocabulary(versionId);
-  /** 已删除墓碑表：只供 `#id` 精确搜索展示 */
+  /** 官方本体词表：全站默认那份，词域弹窗里的「自由语本体」就是它 */
+  const baseVocabulary = useVocabulary(versionId);
+  /** 已勾选的词域编号：默认只勾官方本体，至少保留一个 */
+  const [selectedDomainIds, setSelectedDomainIds] = useState<number[]>([
+    BASE_DOMAIN_ID,
+  ]);
+  const domainVocabulary = useDomainVocabulary(selectedDomainIds);
+  const baseDomainSelected = selectedDomainIds.includes(BASE_DOMAIN_ID);
+  /** 卡片渲染 / 释义引用用的查词表：本体 + 勾选且已加载完的模组词域 */
+  const lookupVocabulary = useMemo<Vocabulary>(() => {
+    if (domainVocabulary.size === 0) return baseVocabulary;
+    const merged = new Map(baseVocabulary);
+    domainVocabulary.forEach((entry, id) => merged.set(id, entry));
+    return merged;
+  }, [baseVocabulary, domainVocabulary]);
+  /** 词汇表实际检索的词表：只取已勾选的词域 */
+  const vocabulary = useMemo<Vocabulary>(
+    () => (baseDomainSelected ? lookupVocabulary : domainVocabulary),
+    [baseDomainSelected, lookupVocabulary, domainVocabulary],
+  );
+  /** 已删除墓碑表：只供本体 `#id` 精确搜索展示 */
   const tombstones = useTombstones(versionId);
   /** 版本弹窗开着没有：版本卡只负责打开它，切换都在弹窗里做 */
   const [versionDialogOpen, setVersionDialogOpen] = useState(false);
+  /** 词域弹窗开着没有 */
+  const [domainDialogOpen, setDomainDialogOpen] = useState(false);
+  /** 下载确认弹窗开着没有 */
+  const [downloadDialogOpen, setDownloadDialogOpen] = useState(false);
   /** 符号表弹窗开着没有 */
   const [symbolDialogOpen, setSymbolDialogOpen] = useState(false);
   const nortuZogi = useNortuZogi();
@@ -120,6 +158,23 @@ const VocabularyDesktopPage = () => {
     void loadVocabulary(versionId);
   }, [versionId]);
 
+  /** 勾到哪个模组词域才拉哪个词表；拉过的留在缓存里（本体无需拉） */
+  useEffect(() => {
+    selectedDomainIds.forEach((domainId) => {
+      void loadDomainVocabulary(domainId);
+    });
+  }, [selectedDomainIds]);
+
+  const hasModDomains = selectedDomainIds.some((id) => id !== BASE_DOMAIN_ID);
+  /** 词性筛选项：勾了模组词域才把 `p`（短语）放进来 */
+  const typeOptions = hasModDomains ? MOD_TYPE_OPTIONS : BASE_TYPE_OPTIONS;
+  /** 当前实际生效的词性（取消勾选模组词域后残留的 `p` 不算数） */
+  const activeTypes = useMemo(
+    () => types.filter((type) => typeOptions.includes(type)),
+    [types, typeOptions],
+  );
+  const domainSelectionKey = selectedDomainIds.join(",");
+
   /** 索引行：词表就绪后只归一化一次，后面每次敲字只做 `includes` */
   const rows = useMemo(() => buildVocabularyRows(vocabulary), [vocabulary]);
 
@@ -132,13 +187,15 @@ const VocabularyDesktopPage = () => {
     if (exactId === null) return null;
 
     const live = vocabulary.get(exactId);
-    if (live) return buildVocabularyRow(live, vocabulary);
+    if (live) return buildVocabularyRow(live, lookupVocabulary);
 
+    /* 墓碑行属于官方本体：官方本体没勾选时不搜出来 */
+    if (!baseDomainSelected) return null;
     const tombstone = tombstones.get(exactId);
     return tombstone
-      ? buildVocabularyRow(tombstoneToWordEntry(tombstone), vocabulary)
+      ? buildVocabularyRow(tombstoneToWordEntry(tombstone), lookupVocabulary)
       : null;
-  }, [exactId, vocabulary, tombstones]);
+  }, [exactId, vocabulary, lookupVocabulary, tombstones, baseDomainSelected]);
 
   const filtered = useMemo(
     () =>
@@ -146,8 +203,8 @@ const VocabularyDesktopPage = () => {
         ? exactRow
           ? [exactRow]
           : []
-        : filterVocabularyRows(rows, needle, flags, types),
-    [exactId, exactRow, rows, needle, flags, types],
+        : filterVocabularyRows(rows, needle, flags, activeTypes),
+    [exactId, exactRow, rows, needle, flags, activeTypes],
   );
 
   /*
@@ -176,13 +233,14 @@ const VocabularyDesktopPage = () => {
     if (viewport) viewport.scrollTop = 0;
   }, [
     versionId,
+    domainSelectionKey,
     needle,
     flags.startsWith,
     flags.endsWith,
     flags.searchInWord,
     flags.searchInMeaning,
     flags.searchInUsage,
-    types,
+    activeTypes,
   ]);
 
   /* 滑到离底还有 400px 时再放一批进来，补满这一屏 */
@@ -216,24 +274,25 @@ const VocabularyDesktopPage = () => {
     );
   }, []);
 
-  /** 「全部」是派生值：五枚全亮时它才亮；点它则在「全选 / 全不选」之间来回 */
-  const allTypesSelected = types.length === TYPE_OPTIONS.length;
+  /** 「全部」是派生值：当前可用的词性全亮时它才亮；点它则在「全选 / 全不选」之间来回 */
+  const allTypesSelected = activeTypes.length === typeOptions.length;
   const toggleAllTypes = useCallback(() => {
-    setTypes((prev) =>
-      prev.length === TYPE_OPTIONS.length ? [] : [...TYPE_OPTIONS],
-    );
-  }, []);
+    setTypes((prev) => {
+      const active = prev.filter((type) => typeOptions.includes(type));
+      return active.length === typeOptions.length ? [] : [...typeOptions];
+    });
+  }, [typeOptions]);
 
   /** 重置：关键词、搜索范围、词性一起回到初值，右列滚回顶部 */
   const resetFilters = useCallback(() => {
     setQuery("");
     setFlags(DEFAULT_SCOPE_FLAGS);
-    setTypes([...TYPE_OPTIONS]);
+    setTypes([...typeOptions]);
     setShown(PAGE_SIZE);
 
     const viewport = listRef.current?.scrollElement();
     if (viewport) viewport.scrollTop = 0;
-  }, []);
+  }, [typeOptions]);
 
   const clearQuery = useCallback(() => {
     setQuery("");
@@ -250,6 +309,45 @@ const VocabularyDesktopPage = () => {
   /** 符号表卡只负责开弹窗 */
   const openSymbolDialog = useCallback(() => setSymbolDialogOpen(true), []);
   const closeSymbolDialog = useCallback(() => setSymbolDialogOpen(false), []);
+
+  /** 词域按钮只负责开弹窗，勾选都在弹窗里做（实时生效） */
+  const openDomainDialog = useCallback(() => setDomainDialogOpen(true), []);
+  const closeDomainDialog = useCallback(() => setDomainDialogOpen(false), []);
+  /** 下载按钮只负责开确认弹窗，真正存盘在弹窗里确认后触发 */
+  const openDownloadDialog = useCallback(() => setDownloadDialogOpen(true), []);
+  const closeDownloadDialog = useCallback(
+    () => setDownloadDialogOpen(false),
+    [],
+  );
+  const toggleDomain = useCallback(
+    (domainId: number) => {
+      const next = selectedDomainIds.includes(domainId)
+        ? selectedDomainIds.filter((id) => id !== domainId)
+        : [...selectedDomainIds, domainId];
+      /* 至少保留一个词域：把最后一个也取消时不生效 */
+      if (next.length === 0) return;
+
+      const hadModDomains = selectedDomainIds.some(
+        (id) => id !== BASE_DOMAIN_ID,
+      );
+      const hasModDomainsNext = next.some((id) => id !== BASE_DOMAIN_ID);
+      setSelectedDomainIds(next);
+
+      /*
+       * 勾上第一个模组词域 / 取消最后一个模组词域时，`p`（短语）这枚词性跟着出现 / 收走：
+       * 出现时默认选中，保持「全部」全亮、短语也能搜到。
+       */
+      if (hadModDomains !== hasModDomainsNext) {
+        setTypes((prev) => {
+          if (hasModDomainsNext) {
+            return prev.includes("p") ? prev : [...prev, "p"];
+          }
+          return prev.filter((type) => type !== "p");
+        });
+      }
+    },
+    [selectedDomainIds],
+  );
 
   /** 弹窗里选中某一版：换数据并关窗；滚动位置与分页由跟着 `versionId` 的 effect 复位 */
   const selectVersion = useCallback((id: VocabularyVersionId) => {
@@ -289,7 +387,7 @@ const VocabularyDesktopPage = () => {
     convertKeyDown(event, query, setQuery);
   };
 
-  const loading = vocabulary.size === 0;
+  const loading = baseVocabulary.size === 0;
 
   return (
     <div className={styles.page}>
@@ -320,40 +418,55 @@ const VocabularyDesktopPage = () => {
                   重置
                 </button>
                 {/*
-                 * 下载：词表本身就是那份 JSONL，直接指静态资源让浏览器存盘，
-                 * 走原生 download，不做 Blob 中转；下的是当前选中版本那一份。
+                 * 下载：点开确认弹窗，确认要下的版本与词域范围、选文件模式后再存盘。
                  */}
-                <a
+                <button
+                  type="button"
                   className={`${styles.headButton} ${styles.downloadButton}`}
-                  href={version.url}
-                  download={version.downloadName}
+                  onClick={openDownloadDialog}
+                  aria-haspopup="dialog"
+                  aria-expanded={downloadDialogOpen}
                 >
-                  <RiDownloadLine size={16} />
+                  <RiDownloadLine size={16} aria-hidden="true" />
                   jsonl
-                </a>
+                </button>
               </div>
             </div>
 
             {/*
-             * 版本条（板内第二行）：「版本：…」+ 状态标签 + 切换箭头。
-             * 整条就是一个按钮——点哪儿都开版本弹窗，切换在弹窗里做。
+             * 版本行（板内第二行）：版本条按内容自适应宽度，右边紧跟一枚「词域」按钮。
+             * 版本条整条就是一个按钮——点哪儿都开版本弹窗，切换在弹窗里做；
+             * 词域按钮只写「词域」两个字，点开弹窗勾选要搜的词域。
              */}
-            <button
-              type="button"
-              className={styles.versionCard}
-              onClick={openVersionDialog}
-              aria-haspopup="dialog"
-              aria-expanded={versionDialogOpen}
-              aria-label={`词表版本 ${version.label}（${vocabularyVersionTag(
-                version,
-              )}），点击切换版本`}
-            >
-              <span className={styles.versionText}>版本：{version.label}</span>
-              <span className={styles.versionTag} data-channel={version.channel}>
-                {vocabularyVersionTag(version)}
-              </span>
-              <RiArrowLeftRightFill className={styles.versionSwap} size={18} />
-            </button>
+            <div className={styles.versionRow}>
+              <button
+                type="button"
+                className={styles.versionCard}
+                onClick={openVersionDialog}
+                aria-haspopup="dialog"
+                aria-expanded={versionDialogOpen}
+                aria-label={`词表版本 ${version.label}（${vocabularyVersionTag(
+                  version,
+                )}），点击切换版本`}
+              >
+                <span className={styles.versionText}>版本：{version.label}</span>
+                <span className={styles.versionTag} data-channel={version.channel}>
+                  {vocabularyVersionTag(version)}
+                </span>
+                <RiArrowLeftRightFill className={styles.versionSwap} size={18} />
+              </button>
+
+              <button
+                type="button"
+                className={styles.domainCard}
+                onClick={openDomainDialog}
+                aria-haspopup="dialog"
+                aria-expanded={domainDialogOpen}
+                aria-label="选择词汇表词域"
+              >
+                词域
+              </button>
+            </div>
 
             {/*
              * 搜索框：浅底胶囊。
@@ -436,12 +549,12 @@ const VocabularyDesktopPage = () => {
                   全部
                 </button>
 
-                {TYPE_OPTIONS.map((type) => (
+                {typeOptions.map((type) => (
                   <button
                     key={type}
                     type="button"
                     className={styles.chip}
-                    aria-pressed={types.includes(type)}
+                    aria-pressed={activeTypes.includes(type)}
                     onClick={() => toggleType(type)}
                   >
                     {type.toUpperCase()}
@@ -485,7 +598,7 @@ const VocabularyDesktopPage = () => {
                     key={row.item.id}
                     item={row.item}
                     needle={needle}
-                    vocabulary={vocabulary}
+                    vocabulary={lookupVocabulary}
                   />
                 ))}
 
@@ -513,6 +626,20 @@ const VocabularyDesktopPage = () => {
       <VocabularySymbolDialog
         open={symbolDialogOpen}
         onClose={closeSymbolDialog}
+      />
+
+      <VocabularyDomainDialog
+        open={domainDialogOpen}
+        selectedDomainIds={selectedDomainIds}
+        onToggle={toggleDomain}
+        onClose={closeDomainDialog}
+      />
+
+      <VocabularyDownloadDialog
+        open={downloadDialogOpen}
+        versionId={versionId}
+        selectedDomainIds={selectedDomainIds}
+        onClose={closeDownloadDialog}
       />
     </div>
   );
