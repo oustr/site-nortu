@@ -79,12 +79,16 @@ export const buildVocabularyRow = (
   usage: normalizeVocabularyText(detailPlainTextOf(item.detail, vocabulary)),
 });
 
-/** 词表 → 按 id 升序的索引行 */
+/** 词表 → 索引行：本体词排前面，模组词域的词排后面；两组内部各自按 id 升序 */
 export const buildVocabularyRows = (
   vocabulary: Vocabulary,
 ): VocabularyRow[] =>
   Array.from(vocabulary.values())
-    .sort((a, b) => a.id - b.id)
+    .sort((a, b) => {
+      const aDomain = a.domainId !== undefined ? 1 : 0;
+      const bDomain = b.domainId !== undefined ? 1 : 0;
+      return aDomain - bDomain || a.id - b.id;
+    })
     .map((item) => buildVocabularyRow(item, vocabulary));
 
 /**
