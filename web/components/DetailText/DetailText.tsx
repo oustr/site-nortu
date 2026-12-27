@@ -1,6 +1,7 @@
 /**
- * 词条详情（detail）的只读展示：解析 `文本 + ◣tokens◥` 富文本，普通文本原样渲染
- * （换行由父级的 `white-space: pre-wrap` 保留），语块按传进来的 `renderNortu` 展开。
+ * 词条详情（detail）的只读展示：解析 `文本 + ◣tokens◥ + ⧄发音⧄` 富文本，普通文本原样渲染
+ * （换行由父级的 `white-space: pre-wrap` 保留），语块按传进来的 `renderNortu` 展开，
+ * 发音块渲染成 `/发音/`。
  *
  * 不传 `renderNortu` 时语块直接摊成纯文本（与语法稿同一套摊法，供词条卡浮层使用）。
  */
@@ -43,6 +44,15 @@ const DetailText = ({
           return (
             <Fragment key={index}>
               {highlight ? highlight(segment.text) : segment.text}
+            </Fragment>
+          );
+        }
+
+        if (segment.type === DETAIL_SEGMENT_TYPE.PRONUNCIATION) {
+          const text = `/${segment.text}/`;
+          return (
+            <Fragment key={index}>
+              {highlight ? highlight(text) : text}
             </Fragment>
           );
         }

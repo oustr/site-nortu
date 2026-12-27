@@ -1,12 +1,14 @@
 /**
- * 词条详情（detail）的富文本格式：普通文本（可含换行 `\n`）+ 行内 Nortu 语块。
+ * 词条详情（detail）的富文本格式：普通文本（可含换行 `\n`）+ 行内 Nortu 语块 + 发音块。
  *
  * 与语法稿 `.nobject` 的语块同一套标记，只是整个详情是一个字符串：
  * - 普通文本：原样存，换行就是真正的 `\n`；
  * - 语块：`◣tokens◥`，里面是 JSON 数组元素的写法：
  *   整数 = 词条**已发布 id**，负数 = 符号预设，字符串 = 字面量。
+ * - 发音块：`⧄内容⧄`，内容与词条 `pronunciation` 字段同一套写法，
+ *   渲染时显示成 `/内容/`。
  *
- * 解析**宽容**：不合法 / 未配对的 `◣...◥` 一律退化成普通文本原样保留，不丢内容、不抛错。
+ * 解析**宽容**：不合法 / 未配对的 `◣...◥` / `⧄...⧄` 一律退化成普通文本原样保留，不丢内容、不抛错。
  */
 
 /** 详情语块的一格：与语法稿 token 同形（正整数 id / 负整数标点预设 / 字符串字面量） */
@@ -15,6 +17,7 @@ export type DetailToken = number | string;
 export const DETAIL_SEGMENT_TYPE = {
   PLAINTEXT: "plaintext",
   NORTU: "nortu",
+  PRONUNCIATION: "pronunciation",
 } as const;
 
 export type DetailSegmentType =
@@ -31,7 +34,16 @@ export interface DetailNortuSegment {
   tokens: DetailToken[];
 }
 
-export type DetailSegment = DetailPlaintextSegment | DetailNortuSegment;
+export interface DetailPronunciationSegment {
+  type: typeof DETAIL_SEGMENT_TYPE.PRONUNCIATION;
+  /** 发音文本（音节间用单个空格分隔），渲染时外包 `/.../` */
+  text: string;
+}
+
+export type DetailSegment =
+  | DetailPlaintextSegment
+  | DetailNortuSegment
+  | DetailPronunciationSegment;
 
 const isDetailToken = (value: unknown): value is DetailToken =>
   typeof value === "number"
@@ -100,6 +112,23 @@ export const parseDetail = (detail: string): DetailSegment[] => {
 
   while (index < detail.length) {
     const char = detail[index];
+
+    if (char === "⧄") {
+      const end = detail.indexOf("⧄", index + 1);
+      if (end === -1) {
+        plain += char;
+        index += 1;
+        continue;
+      }
+
+      flushPlain();
+      segments.push({
+        type: DETAIL_SEGMENT_TYPE.PRONUNCIATION,
+        text: detail.slice(index + 1, end),
+      });
+      index = end + 1;
+      continue;
+    }
 
     if (char !== "◣") {
       plain += char;

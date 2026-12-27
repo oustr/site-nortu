@@ -46,17 +46,21 @@ export interface VocabularyRow {
   usage: string;
 }
 
-/** 详情富文本 → 纯文本：语块按当前词表摊开，普通文本原样（供「注解」范围搜索） */
+/** 详情富文本 → 纯文本：语块按当前词表摊开、发音块按展示形态 `/…/`，普通文本原样（供「注解」范围搜索） */
 export const detailPlainTextOf = (
   detail: string,
   vocabulary: Vocabulary,
 ): string =>
   parseDetail(detail)
-    .map((segment) =>
-      segment.type === DETAIL_SEGMENT_TYPE.NORTU
-        ? displayTextOfCells(cellsOfTokens(segment.tokens, vocabulary))
-        : segment.text,
-    )
+    .map((segment) => {
+      if (segment.type === DETAIL_SEGMENT_TYPE.NORTU) {
+        return displayTextOfCells(cellsOfTokens(segment.tokens, vocabulary));
+      }
+      if (segment.type === DETAIL_SEGMENT_TYPE.PRONUNCIATION) {
+        return `/${segment.text}/`;
+      }
+      return segment.text;
+    })
     .join("");
 
 /** 搜索归一化（见文件头）；逐字符同长，原文与归一化串的位置可以互相换算 */
