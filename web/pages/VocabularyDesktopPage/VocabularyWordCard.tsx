@@ -7,8 +7,7 @@
  * 搜索命中时把命中的那段字包进 `<mark>`——归一化（ı→i、ʒ→j、折叠大小写）
  * 是逐字符 1:1 的，所以归一化串上的位置可以直接拿去切原文。
  *
- * 词域词（`item.domainId` 有值）的卡片底色压一档浅灰，词形右边多挂一枚词域编号小标；
- * 其余字段与本体词条同一套版式。
+ * 词域词（`item.domainId` 有值）的卡片底色压一档浅灰；其余字段与本体词条同一套版式。
  */
 import type { ReactNode } from "react";
 import DefinitionText from "../../components/DefinitionText/DefinitionText.tsx";
@@ -84,12 +83,6 @@ const VocabularyWordCard = ({
         >
           {highlight(item.rendered, needle)}
         </h3>
-
-        {domainId !== undefined && (
-          <span className={styles.domainBadge} aria-label={`词域 ${domainId}`}>
-            {domainId}
-          </span>
-        )}
 
         {isDeleted ? (
           <span className={styles.wordType}>已删除</span>

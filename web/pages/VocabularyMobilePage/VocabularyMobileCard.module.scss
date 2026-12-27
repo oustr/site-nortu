@@ -48,26 +48,6 @@
   color: t.$ink-3;
 }
 
-/* 词域编号：圆角小方块，紧挨词形右边，只在词域词卡上出现 */
-.domainBadge {
-  position: relative;
-  top: u(1);
-  display: inline-flex;
-  flex: none;
-  align-self: center;
-  align-items: center;
-  justify-content: center;
-  min-width: u(17);
-  height: u(17);
-  padding: 0 u(5);
-  border-radius: u(4);
-  background-color: t.$line-strong;
-  color: t.$ink-2;
-  font-size: u(10.5);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
 .wordType {
   position: relative;
   top: u(1);

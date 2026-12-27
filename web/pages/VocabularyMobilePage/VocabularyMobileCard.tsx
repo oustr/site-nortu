@@ -70,12 +70,6 @@ const VocabularyMobileCard = ({
           {highlight(item.rendered, needle)}
         </h3>
 
-        {domainId !== undefined && (
-          <span className={styles.domainBadge} aria-label={`词域 ${domainId}`}>
-            {domainId}
-          </span>
-        )}
-
         {isDeleted ? (
           <span className={styles.wordType}>已删除</span>
         ) : (

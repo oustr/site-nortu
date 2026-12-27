@@ -627,26 +627,6 @@ $panel-gap: 16px;
   color: t.$ink-3;
 }
 
-/* 词域编号：圆角小方块，紧挨词形右边，只在词域词卡上出现 */
-.domainBadge {
-  position: relative;
-  top: 1px;
-  display: inline-flex;
-  flex: none;
-  align-self: center;
-  align-items: center;
-  justify-content: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
-  border-radius: 5px;
-  background-color: t.$line-strong;
-  color: t.$ink-2;
-  font-size: 12px;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
 /* 词性小标签：按基线对齐会往下沉一截，改成在这一行里居中，再往下压 1px 对齐视觉中线 */
 .wordType {
   position: relative;
