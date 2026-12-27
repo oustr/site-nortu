@@ -58,6 +58,7 @@ import {
 import type { Vocabulary, VocabularyVersionId } from "../../data/vocabulary.ts";
 import {
   BASE_DOMAIN_ID,
+  domainAvailableInVersion,
   loadDomainVocabulary,
   useDomainVocabulary,
 } from "../../data/vocabulary.domain.ts";
@@ -349,9 +350,18 @@ const VocabularyDesktopPage = () => {
     [selectedDomainIds],
   );
 
-  /** 弹窗里选中某一版：换数据并关窗；滚动位置与分页由跟着 `versionId` 的 effect 复位 */
+  /**
+   * 弹窗里选中某一版：换数据、收掉那一版里不存在的词域勾选并关窗；
+   * 滚动位置与分页由跟着 `versionId` 的 effect 复位。
+   */
   const selectVersion = useCallback((id: VocabularyVersionId) => {
     setVersionId(id);
+    setSelectedDomainIds((prev) => {
+      const next = prev.filter((domainId) =>
+        domainAvailableInVersion(domainId, id),
+      );
+      return next.length > 0 ? next : [BASE_DOMAIN_ID];
+    });
     setVersionDialogOpen(false);
   }, []);
 
@@ -630,6 +640,7 @@ const VocabularyDesktopPage = () => {
 
       <VocabularyDomainDialog
         open={domainDialogOpen}
+        versionId={versionId}
         selectedDomainIds={selectedDomainIds}
         onToggle={toggleDomain}
         onClose={closeDomainDialog}

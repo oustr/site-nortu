@@ -8,7 +8,11 @@
  */
 import { getVocabularyVersion } from "./vocabulary.ts";
 import type { VocabularyVersionId } from "./vocabulary.ts";
-import { BASE_DOMAIN_ID, VOCABULARY_DOMAINS } from "./vocabulary.domain.ts";
+import {
+  BASE_DOMAIN_ID,
+  VOCABULARY_DOMAINS,
+  domainAvailableInVersion,
+} from "./vocabulary.domain.ts";
 
 /** 一份要单独存盘的 JSONL：存盘文件名 + 静态资源地址 */
 export interface VocabularyDownloadFile {
@@ -44,6 +48,8 @@ export const perDomainDownloadFiles = (
       (item) => item.id === id && item.url,
     );
     if (!domain?.url) continue;
+    /* 这一版词表里没有这个词域就不下（比如正式快照里没有 domain 1） */
+    if (!domainAvailableInVersion(id, versionId)) continue;
 
     files.push({
       name: domain.downloadName ?? FALLBACK_DOMAIN_NAME(id),

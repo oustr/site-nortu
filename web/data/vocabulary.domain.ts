@@ -12,7 +12,12 @@
  */
 import { useSyncExternalStore } from "react";
 import { parseWordEntryLine } from "./vocabulary.ts";
-import type { Vocabulary, VocabularyLine, WordEntry } from "./vocabulary.ts";
+import type {
+  Vocabulary,
+  VocabularyLine,
+  VocabularyVersionId,
+  WordEntry,
+} from "./vocabulary.ts";
 import domain1Url from "../assets/downloads/nortu-vocabulary-domain-1.jsonl?url";
 
 /** 官方本体的词域编号（本体词 id 是正整数，没有小数后缀，单独占 0） */
@@ -24,6 +29,11 @@ export interface VocabularyDomain {
   id: number;
   /** 词域名 */
   name: string;
+  /**
+   * 这个词域出现在哪些词表版本里；不填 = 每一版都有（官方本体就是每版都有）。
+   * 正式快照是旧格式、只含本体词，所以模组词域目前只在 beta（`latest`）里。
+   */
+  versionIds?: readonly VocabularyVersionId[];
   /** 这份 JSONL 的静态资源地址；本体由版本词表提供，这里留空 */
   url?: string;
   /** 存盘文件名（仅模组词域有独立文件；本体跟版本走，用版本自己的存盘名） */
@@ -36,10 +46,31 @@ export const VOCABULARY_DOMAINS: readonly VocabularyDomain[] = [
   {
     id: 1,
     name: "统合教程",
+    versionIds: ["latest"],
     url: domain1Url,
     downloadName: "Nortu Vocabulary Domain 1.jsonl",
   },
 ];
+
+/** 这个词域在不在某一版词表里：本体每版都算，模组词域看登记的版本 */
+export const domainAvailableInVersion = (
+  domainId: number,
+  versionId: VocabularyVersionId,
+): boolean => {
+  if (domainId === BASE_DOMAIN_ID) return true;
+  const domain = VOCABULARY_DOMAINS.find((item) => item.id === domainId);
+  if (!domain) return false;
+  return domain.versionIds === undefined || domain.versionIds.includes(versionId);
+};
+
+/** 某一版词表里可选的词域：本体永远在前，模组词域只在所属版本里出现 */
+export const domainsOfVersion = (
+  versionId: VocabularyVersionId,
+): VocabularyDomain[] =>
+  VOCABULARY_DOMAINS.filter(
+    (domain) =>
+      domain.versionIds === undefined || domain.versionIds.includes(versionId),
+  );
 
 /**
  * 对外词条 id 是否模组词域编号：正的非整数（`词条id.词域id`），

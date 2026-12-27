@@ -51,6 +51,7 @@ import {
 import type { Vocabulary, VocabularyVersionId } from "../../data/vocabulary.ts";
 import {
   BASE_DOMAIN_ID,
+  domainAvailableInVersion,
   loadDomainVocabulary,
   useDomainVocabulary,
 } from "../../data/vocabulary.domain.ts";
@@ -329,8 +330,15 @@ const VocabularyMobilePage = () => {
     [selectedDomainIds],
   );
 
+  /** 切版本时收掉那一版里不存在的词域勾选；一个都不剩就落回官方本体 */
   const selectVersion = useCallback((id: VocabularyVersionId) => {
     setVersionId(id);
+    setSelectedDomainIds((prev) => {
+      const next = prev.filter((domainId) =>
+        domainAvailableInVersion(domainId, id),
+      );
+      return next.length > 0 ? next : [BASE_DOMAIN_ID];
+    });
     setVersionDialogOpen(false);
   }, []);
 
@@ -622,6 +630,7 @@ const VocabularyMobilePage = () => {
         )}
         {domainDialogOpen && (
           <VocabularyMobileDomainDialog
+            versionId={versionId}
             selectedDomainIds={selectedDomainIds}
             onToggle={toggleDomain}
             onClose={closeDomainDialog}

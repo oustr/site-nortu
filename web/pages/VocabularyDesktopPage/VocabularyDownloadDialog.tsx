@@ -16,7 +16,7 @@ import {
 import type { VocabularyVersionId } from "../../data/vocabulary.ts";
 import {
   BASE_DOMAIN_ID,
-  VOCABULARY_DOMAINS,
+  domainsOfVersion,
 } from "../../data/vocabulary.domain.ts";
 import {
   MERGED_DOWNLOAD_NAME,
@@ -51,10 +51,10 @@ const VocabularyDownloadDialog = ({
 
   const selectedDomains = useMemo(
     () =>
-      VOCABULARY_DOMAINS.filter((domain) =>
+      domainsOfVersion(versionId).filter((domain) =>
         selectedDomainIds.includes(domain.id),
       ),
-    [selectedDomainIds],
+    [versionId, selectedDomainIds],
   );
   const files = useMemo(
     () => perDomainDownloadFiles(versionId, selectedDomainIds),
