@@ -121,8 +121,8 @@ export const homeSections: ResourceSection[] = [
   {
     word: "uzgo",
     title: HomeKey.SectionGames,
+    /* 游戏卡不再手动分行，铺满一行四个后自动折到下一行 */
     rows: [
-      /* 第一行：两个「多邻国」 */
       [
         {
           label: { key: HomeKey.CardDuolingoLabel },
@@ -136,9 +136,6 @@ export const homeSections: ResourceSection[] = [
           author: "九列茉芙",
           href: "https://github.com/Myoslatal/language_forge/releases",
         },
-      ],
-      /* 第二行：其余三款 */
-      [
         {
           title: { key: HomeKey.CardGarden },
           author: "酱的不卷",
@@ -155,6 +152,11 @@ export const homeSections: ResourceSection[] = [
           title: { key: HomeKey.CardWordFindTitle },
           author: "酱的不卷",
           href: "https://nortu-word-find.app.workbuddy.host/?sharecode=S2HCBO7P27&shareId=79041b90b0ac4c29a1750288bc9c6209",
+        },
+        {
+          title: { key: HomeKey.CardWordleTitle },
+          author: "酱的不卷",
+          href: "https://nortu-wordle.app.workbuddy.host/?sharecode=OEYO2KWBSU&shareId=0f411ac358d24ba5a53e5e4c361a1e6e",
         },
       ],
     ],

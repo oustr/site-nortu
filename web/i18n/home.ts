@@ -29,6 +29,7 @@ export const enum HomeKey {
   CardPotatoFarmLabel = "cardPotatoFarmLabel",
   CardWordFindLabel = "cardWordFindLabel",
   CardWordFindTitle = "cardWordFindTitle",
+  CardWordleTitle = "cardWordleTitle",
   Aria_SwitchToMobile = "ariaSwitchToMobile",
   Aria_SwitchToDesktop = "ariaSwitchToDesktop",
   Aria_LanguageSwitch = "ariaLanguageSwitch",
@@ -62,6 +63,7 @@ export interface HomePageText {
   [HomeKey.CardPotatoFarmLabel]: string;
   [HomeKey.CardWordFindLabel]: string;
   [HomeKey.CardWordFindTitle]: string;
+  [HomeKey.CardWordleTitle]: string;
   [HomeKey.Aria_SwitchToMobile]: string;
   [HomeKey.Aria_SwitchToDesktop]: string;
   [HomeKey.Aria_LanguageSwitch]: string;
@@ -97,6 +99,7 @@ export const LANG_TO_HOME_PAGE_TEXT_MAP: Record<Lang, HomePageText> = {
     [HomeKey.CardPotatoFarmLabel]: "土豆农场",
     [HomeKey.CardWordFindLabel]: "文字游戏",
     [HomeKey.CardWordFindTitle]: "寻字 · Nortu",
+    [HomeKey.CardWordleTitle]: "自由语 Wordle",
     [HomeKey.Aria_SwitchToMobile]: "切换到移动版",
     [HomeKey.Aria_SwitchToDesktop]: "切换到桌面版",
     [HomeKey.Aria_LanguageSwitch]: "语言切换",
@@ -128,6 +131,7 @@ export const LANG_TO_HOME_PAGE_TEXT_MAP: Record<Lang, HomePageText> = {
     [HomeKey.CardPotatoFarmLabel]: "Potato Farm",
     [HomeKey.CardWordFindLabel]: "Word Game",
     [HomeKey.CardWordFindTitle]: "寻字 · Nortu",
+    [HomeKey.CardWordleTitle]: "Nortu Wordle",
     [HomeKey.Aria_SwitchToMobile]: "Switch to mobile layout",
     [HomeKey.Aria_SwitchToDesktop]: "Switch to desktop layout",
     [HomeKey.Aria_LanguageSwitch]: "Language",

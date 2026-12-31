@@ -348,12 +348,12 @@ $heading-ink: #222222;
 }
 
 /*
- * 一行卡横排，每张等宽（900px 宽下正好四张）；
- * 不满四张时整行居中，不会在右边留一个空位。
+ * 卡片横排，每张固定等宽（900px 宽下正好四张），装满四个自动折到下一行；
+ * 不满一行时整行居中，不会在右边留一个空位。
  */
 .cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, $card-width);
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: $cards-gap;
   width: 100%;
@@ -374,6 +374,8 @@ $heading-ink: #222222;
    * 这个值刚好容下「类别 + 标题 + 作者」三行，标题折两行（无类别）也放得下。
    */
   height: $card-height;
+  flex: none;
+  width: $card-width;
   overflow: hidden;
   padding: 18px 16px 20px;
   border: 1px solid t.$line-dark;
