@@ -3,6 +3,7 @@
  * 排成手机屏的一列：顶栏走移动端页头（菜单里有语言切换），下面一张白卡。
  */
 import { useEffect, useRef } from "react";
+import { RiArrowRightLine } from "@remixicon/react";
 import BackToTop from "../../components/BackToTop/BackToTop.tsx";
 import MobileHeader from "../../components/MobileHeader/MobileHeader.tsx";
 import ScrollArea from "../../components/ScrollArea/ScrollArea.tsx";
@@ -39,7 +40,19 @@ const ScriptorMobilePage = () => {
                   <h2 className={styles.sheetTitle}>
                     {t[ScriptorKey.PageTitle]}
                   </h2>
-                  <p className={styles.sheetNote}>{t[ScriptorKey.PageNote]}</p>
+                  <p className={styles.sheetNote}>
+                    <span>{t[ScriptorKey.PageNoteRaw]}</span>
+                    <RiArrowRightLine
+                      className={styles.sheetNoteArrow}
+                      aria-hidden="true"
+                    />
+                    <span>{t[ScriptorKey.PageNoteTokens]}</span>
+                    <RiArrowRightLine
+                      className={styles.sheetNoteArrow}
+                      aria-hidden="true"
+                    />
+                    <span>{t[ScriptorKey.PageNoteRendered]}</span>
+                  </p>
                 </header>
 
                 <ScriptorEditor mobile />

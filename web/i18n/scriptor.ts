@@ -6,7 +6,9 @@ import type { Lang } from "../language.ts";
  */
 export const enum ScriptorKey {
   PageTitle = "pageTitle",
-  PageNote = "pageNote",
+  PageNoteRaw = "pageNoteRaw",
+  PageNoteTokens = "pageNoteTokens",
+  PageNoteRendered = "pageNoteRendered",
   StepRaw = "stepRaw",
   StepTokens = "stepTokens",
   StepRendered = "stepRendered",
@@ -39,7 +41,9 @@ export const enum ScriptorKey {
 /** 打字机页文案表：每个 key 都必须在每种语言里给出译文，漏写会直接报类型错误 */
 export interface ScriptorPageText {
   [ScriptorKey.PageTitle]: string;
-  [ScriptorKey.PageNote]: string;
+  [ScriptorKey.PageNoteRaw]: string;
+  [ScriptorKey.PageNoteTokens]: string;
+  [ScriptorKey.PageNoteRendered]: string;
   [ScriptorKey.StepRaw]: string;
   [ScriptorKey.StepTokens]: string;
   [ScriptorKey.StepRendered]: string;
@@ -73,7 +77,9 @@ export interface ScriptorPageText {
 export const LANG_TO_SCRIPTOR_PAGE_TEXT_MAP: Record<Lang, ScriptorPageText> = {
   zh: {
     [ScriptorKey.PageTitle]: "自由语打字机",
-    [ScriptorKey.PageNote]: "原始纯文本 → 分词配置 → 语块化内容",
+    [ScriptorKey.PageNoteRaw]: "原始纯文本",
+    [ScriptorKey.PageNoteTokens]: "分词配置",
+    [ScriptorKey.PageNoteRendered]: "语块化内容",
     [ScriptorKey.StepRaw]: "原始",
     [ScriptorKey.StepTokens]: "分词配置",
     [ScriptorKey.StepRendered]: "语块化内容",
@@ -106,7 +112,9 @@ export const LANG_TO_SCRIPTOR_PAGE_TEXT_MAP: Record<Lang, ScriptorPageText> = {
   },
   en: {
     [ScriptorKey.PageTitle]: "Nortu Typewriter",
-    [ScriptorKey.PageNote]: "Raw text → Token config → Syntanodes",
+    [ScriptorKey.PageNoteRaw]: "Raw text",
+    [ScriptorKey.PageNoteTokens]: "Token config",
+    [ScriptorKey.PageNoteRendered]: "Syntanodes",
     [ScriptorKey.StepRaw]: "Raw",
     [ScriptorKey.StepTokens]: "Token config",
     [ScriptorKey.StepRendered]: "Syntanodes",

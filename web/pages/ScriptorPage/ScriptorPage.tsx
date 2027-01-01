@@ -6,6 +6,7 @@
  * 文案按当前界面语言取，语言切换在页头版本切换钮右边；移动版见 `ScriptorMobilePage`。
  */
 import { useEffect } from "react";
+import { RiArrowRightLine } from "@remixicon/react";
 import DotBackground from "../../components/DotBackground/DotBackground.tsx";
 import ScrollArea from "../../components/ScrollArea/ScrollArea.tsx";
 import SiteHeader from "../../components/SiteHeader/SiteHeader.tsx";
@@ -39,7 +40,19 @@ const ScriptorPage = () => {
               <h2 className={styles.sheetTitle}>
                 {t[ScriptorKey.PageTitle]}
               </h2>
-              <p className={styles.sheetNote}>{t[ScriptorKey.PageNote]}</p>
+              <p className={styles.sheetNote}>
+                <span>{t[ScriptorKey.PageNoteRaw]}</span>
+                <RiArrowRightLine
+                  className={styles.sheetNoteArrow}
+                  aria-hidden="true"
+                />
+                <span>{t[ScriptorKey.PageNoteTokens]}</span>
+                <RiArrowRightLine
+                  className={styles.sheetNoteArrow}
+                  aria-hidden="true"
+                />
+                <span>{t[ScriptorKey.PageNoteRendered]}</span>
+              </p>
             </header>
 
             <ScriptorEditor />

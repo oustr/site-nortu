@@ -150,8 +150,19 @@ $cap: 480;
 }
 
 .sheetNote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: u(4);
   margin: u(2) 0 0;
   color: t.$ink-3;
   font-size: u(12.5);
   line-height: u(19);
+}
+
+.sheetNoteArrow {
+  flex: none;
+  width: u(13);
+  height: u(13);
+  color: t.$ink-4;
 }

@@ -73,10 +73,21 @@ $sheet-radius: 16px;
 }
 
 .sheetNote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
   margin: 4px 0 0;
   color: t.$ink-3;
   font-size: 14px;
   line-height: 22px;
+}
+
+.sheetNoteArrow {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: t.$ink-4;
 }
 
 /* ── 三步 ──────────────────────────────────────────────────────────────── */
