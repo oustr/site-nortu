@@ -96,6 +96,12 @@ export const homeSections: ResourceSection[] = [
           href: "https://nortu-tutorial.app.workbuddy.host/?sharecode=TJF5HBUTRG&shareId=ced02542112346ba9f608cf212de9a82",
         },
         {
+          title: { key: HomeKey.CardScriptor },
+          author: "Nosto",
+          /* 站内打字机页：原始文本三步语块化 */
+          to: "/scriptor",
+        },
+        {
           label: { key: HomeKey.CardFontLabel },
           title: { key: HomeKey.CardFontTitle },
           author: "Nosto",

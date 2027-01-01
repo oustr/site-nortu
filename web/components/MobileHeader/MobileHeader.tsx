@@ -9,6 +9,12 @@ import {
 } from "@remixicon/react";
 import NortuLogo from "../NortuLogo/NortuLogo.tsx";
 import { toggleNortuZogi, useNortuZogi } from "../NortuZogi/nortuZogi.ts";
+import LanguageSwitch from "../LanguageSwitch/LanguageSwitch.tsx";
+import {
+  LANG_TO_SCRIPTOR_PAGE_TEXT_MAP,
+  ScriptorKey,
+} from "../../i18n/scriptor.ts";
+import { useLanguage } from "../../language.ts";
 import { toggleViewMode } from "../../viewMode.ts";
 import MobileContactDialog from "../../pages/HomeMobilePage/MobileContactDialog.tsx";
 import MobileLogoDialog from "../../pages/HomeMobilePage/MobileLogoDialog.tsx";
@@ -23,6 +29,7 @@ const NAV_ITEMS = [
   { label: "首页", to: "/" },
   { label: "词汇表", to: "/vocabulary" },
   { label: "语法", to: "/grammar" },
+  { label: "打字机", to: "/scriptor" },
 ];
 
 type MobileHeaderProps = {
@@ -37,6 +44,9 @@ const MobileHeader = ({
   convertAriaLabel = "字符转换：ij 转为 ıʒ，也可按 Tab 切换",
 }: MobileHeaderProps) => {
   const { pathname } = useLocation();
+  const t = LANG_TO_SCRIPTOR_PAGE_TEXT_MAP[useLanguage()];
+  /** 打字机页有中英文两套文案：语言切换放在下拉菜单的版本切换钮右边 */
+  const hasLanguageSwitch = pathname.startsWith("/scriptor");
   const [menuOpen, setMenuOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [logoOpen, setLogoOpen] = useState(false);
@@ -138,6 +148,13 @@ const MobileHeader = ({
               />
               <span>移动版</span>
             </button>
+
+            {hasLanguageSwitch && (
+              <LanguageSwitch
+                ariaLabel={t[ScriptorKey.Aria_LanguageSwitch]}
+                tone="dark"
+              />
+            )}
 
             <button
               type="button"

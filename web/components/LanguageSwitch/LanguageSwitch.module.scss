@@ -78,3 +78,32 @@
     color: t.$ink-dark-1;
   }
 }
+
+/*
+ * 深底版本（页头 / 移动端下拉菜单）：容器抬亮一档、未选中字用浅灰，
+ * 选中滑块反过来用浅色底 + 深色字，压在深灰页头上才看得清。
+ */
+.switchDark {
+  background-color: rgba(255, 255, 255, 0.1);
+
+  .thumb {
+    background-color: #dcdcdc;
+    box-shadow: 0 l(1) l(3) rgba(0, 0, 0, 0.2);
+  }
+
+  .option {
+    color: t.$ink-dark-2;
+
+    &:hover {
+      color: t.$ink-dark-1;
+    }
+  }
+
+  .optionActive {
+    color: t.$ink-1;
+
+    &:hover {
+      color: t.$ink-1;
+    }
+  }
+}

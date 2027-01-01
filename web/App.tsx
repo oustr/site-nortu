@@ -33,6 +33,9 @@ const VocabularyMobilePage = lazy(
 const ScriptorPage = lazy(
   () => import("./pages/ScriptorPage/ScriptorPage.tsx")
 );
+const ScriptorMobilePage = lazy(
+  () => import("./pages/ScriptorMobilePage/ScriptorMobilePage.tsx")
+);
 
 /**
  * 站点挂在 GitHub Pages 项目页 /nortu/ 下：构建时 base 是 /nortu/，dev/preview 是 /。
@@ -51,8 +54,8 @@ const NotFound = () => (
   </div>
 );
 
-/** 目前有移动版的路由：首页、词汇表与语法 */
-const MOBILE_ROUTES = new Set(["/", "/vocabulary", "/grammar"]);
+/** 目前有移动版的路由：首页、词汇表、语法与打字机 */
+const MOBILE_ROUTES = new Set(["/", "/vocabulary", "/grammar", "/scriptor"]);
 
 /**
  * 当前是否显示移动版：全局模式是移动端、且当前路由有移动版才算。
@@ -73,14 +76,20 @@ const useIsMobileView = () => {
     isMobileHome: pathname === "/" && mobile,
     isMobileVocabulary: pathname === "/vocabulary" && mobile,
     isMobileGrammar: pathname === "/grammar" && mobile,
+    isMobileScriptor: pathname === "/scriptor" && mobile,
   };
 };
 
 /** 放在 BrowserRouter 里：滚动框与路由共用同一层，才能按当前路由切换内容层宽度 */
 const AppViewport = () => {
-  const { isMobileHome, isMobileVocabulary, isMobileGrammar } =
-    useIsMobileView();
-  const isMobileView = isMobileHome || isMobileVocabulary || isMobileGrammar;
+  const {
+    isMobileHome,
+    isMobileVocabulary,
+    isMobileGrammar,
+    isMobileScriptor,
+  } = useIsMobileView();
+  const isMobileView =
+    isMobileHome || isMobileVocabulary || isMobileGrammar || isMobileScriptor;
 
   return (
     /*
@@ -119,7 +128,12 @@ const AppViewport = () => {
                 )
               }
             />
-            <Route path="/scriptor" element={<ScriptorPage />} />
+            <Route
+              path="/scriptor"
+              element={
+                isMobileScriptor ? <ScriptorMobilePage /> : <ScriptorPage />
+              }
+            />
             <Route path="/test" element={<TestPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

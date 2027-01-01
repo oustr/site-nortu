@@ -7,9 +7,15 @@ import {
 } from "@remixicon/react";
 import ContactDialog from "../ContactDialog/ContactDialog.tsx";
 import HoverFill from "../HoverFill/HoverFill.tsx";
+import LanguageSwitch from "../LanguageSwitch/LanguageSwitch.tsx";
 import LogoDialog from "../LogoDialog/LogoDialog.tsx";
 import NortuLogo from "../NortuLogo/NortuLogo.tsx";
 import { toggleNortuZogi, useNortuZogi } from "../NortuZogi/nortuZogi.ts";
+import {
+  LANG_TO_SCRIPTOR_PAGE_TEXT_MAP,
+  ScriptorKey,
+} from "../../i18n/scriptor.ts";
+import { useLanguage } from "../../language.ts";
 import { toggleViewMode } from "../../viewMode.ts";
 import styles from "./SiteHeader.module.scss";
 
@@ -41,9 +47,14 @@ const SiteHeader = () => {
   const navActiveIndex = NAV_ITEMS.findIndex((item) =>
     item.to === "/" ? pathname === "/" : pathname.startsWith(item.to)
   );
-  /** 有移动版的页面（词汇表、语法）才显示切换入口 */
+  /** 有移动版的页面（词汇表、语法、打字机）才显示切换入口 */
   const hasMobileView =
-    pathname.startsWith("/vocabulary") || pathname.startsWith("/grammar");
+    pathname.startsWith("/vocabulary") ||
+    pathname.startsWith("/grammar") ||
+    pathname.startsWith("/scriptor");
+  /** 打字机页有中英文两套文案：语言切换放在版本切换钮右边 */
+  const hasLanguageSwitch = pathname.startsWith("/scriptor");
+  const t = LANG_TO_SCRIPTOR_PAGE_TEXT_MAP[useLanguage()];
 
   return (
     <>
@@ -102,6 +113,13 @@ const SiteHeader = () => {
               />
               <span>桌面版</span>
             </button>
+          )}
+
+          {hasLanguageSwitch && (
+            <LanguageSwitch
+              ariaLabel={t[ScriptorKey.Aria_LanguageSwitch]}
+              tone="dark"
+            />
           )}
 
           {/*

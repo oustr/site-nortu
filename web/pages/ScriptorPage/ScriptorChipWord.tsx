@@ -12,6 +12,11 @@ import DetailText from "../../components/DetailText/DetailText.tsx";
 import Popover from "../../components/Popover/Popover.tsx";
 import { definitionSegmentsOf } from "../../data/definition.ts";
 import type { Vocabulary } from "../../data/vocabulary.ts";
+import {
+  LANG_TO_SCRIPTOR_PAGE_TEXT_MAP,
+  ScriptorKey,
+} from "../../i18n/scriptor.ts";
+import { useLanguage } from "../../language.ts";
 import type { ScriptorCell } from "./scriptor.tokens.ts";
 import styles from "./ScriptorPage.module.scss";
 
@@ -26,6 +31,8 @@ interface ScriptorChipWordProps {
   space: boolean;
   /** 并进一枚合并方块里的形态：自己不画框，只留字与词条卡 */
   merged?: boolean;
+  /** 移动版：词条卡（portal 到 body）单独挂移动版尺寸 */
+  mobile?: boolean;
   /** 词表：解析等价释义与详情里的 Nortu 语块用 */
   vocabulary: Vocabulary;
   /** 悬停态由父级持有：词格自己 hover，或下方对应的 token 被 hover 时都算 */
@@ -39,10 +46,12 @@ const ScriptorChipWord = ({
   text,
   space,
   merged = false,
+  mobile = false,
   vocabulary,
   hovered,
   onHoverChange,
 }: ScriptorChipWordProps) => {
+  const t = LANG_TO_SCRIPTOR_PAGE_TEXT_MAP[useLanguage()];
   const anchorRef = useRef<HTMLButtonElement>(null);
   const pointerTypeRef = useRef("mouse");
   const [pinned, setPinned] = useState(false);
@@ -120,7 +129,9 @@ const ScriptorChipWord = ({
         side="top"
         align="center"
         offset={11}
-        className={styles.wordCard}
+        className={`${styles.wordCard} ${
+          mobile ? styles.wordCardMobile : ""
+        }`.trim()}
       >
         {open && (
           <div>
@@ -146,7 +157,7 @@ const ScriptorChipWord = ({
                 </div>
               ) : (
                 <div className={`${styles.wordDefinition} ${styles.wordEmpty}`}>
-                  空置词条
+                  {t[ScriptorKey.EmptyEntry]}
                 </div>
               )}
 

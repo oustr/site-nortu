@@ -1,0 +1,157 @@
+@use "../../styles/tokens" as t;
+
+/*
+ * 移动端打字机页：整页是一块居中的手机屏（宽屏 480 封顶，两侧露出页面底），
+ * 页内所有长度走单位长度 --unit-length（1 单位 = 手机屏宽的 1/390）。
+ * 顶栏沿用移动端页头（品牌 + 导航 + 菜单）；正文是一张白卡，内部三步编辑器
+ * 与桌面版共用同一组件，尺寸覆盖写在 ScriptorPage.module.scss 的 `.mobile` 里。
+ */
+
+$design: 390;
+$cap: 480;
+
+@function u($n) {
+  @return calc(var(--unit-length) * #{$n});
+}
+
+.page {
+  --unit-length: calc(min(100vw, #{$cap}px) / #{$design});
+
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #ececec;
+  color: t.$ink-1;
+  -webkit-tap-highlight-color: transparent;
+
+  /* 滚动条尺寸按单位长度缩放 */
+  :global(.os-scrollbar) {
+    --os-size: u(20);
+    --os-padding-perpendicular: u(4);
+    --os-padding-axis: u(3);
+    --os-handle-border-radius: u(3);
+    --os-track-border-radius: u(3);
+    --os-handle-min-size: u(40);
+
+    &:hover {
+      --os-padding-perpendicular: u(3);
+    }
+  }
+}
+
+.shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: calc(var(--unit-length) * #{$design});
+  height: 100%;
+  overflow: hidden;
+  background: t.$paper;
+}
+
+@media (min-width: #{$cap}px) {
+  .shell {
+    box-shadow:
+      0 0 0 1px t.$line-strong,
+      0 u(24) u(80) rgba(19, 19, 19, 0.12);
+  }
+}
+
+/* ── 正文区 ────────────────────────────────────────────────────────────── */
+
+.stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.paper {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  background-color: t.$paper;
+  background-image: radial-gradient(rgba(19, 19, 19, 0.09) 1px, transparent 1px);
+  background-size: u(9) u(9);
+}
+
+.stage .paperShadow {
+  height: u(14);
+}
+
+.stage .backToTop {
+  position: absolute;
+  right: u(12);
+  bottom: u(12);
+  z-index: 2;
+  width: u(48);
+  height: u(48);
+  border-radius: u(12);
+  box-shadow: 0 u(2) u(8) rgba(19, 19, 19, 0.12);
+
+  svg {
+    width: u(22);
+    height: u(22);
+  }
+
+  &:hover {
+    border-color: t.$ink-5;
+    color: t.$ink-1;
+  }
+
+  &:active {
+    background-color: t.$paper;
+  }
+}
+
+.paperTrack {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: u(10);
+  width: 100%;
+  min-height: 100%;
+  /* 底部留白与移动端词汇表 / 语法页对齐 */
+  padding: u(10) u(12) u(50);
+}
+
+/* 白卡：与移动端语法页正文卡同一套描边 / 圆角 / 轻投影 */
+.sheet {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  padding: u(14);
+  border: 1px solid t.$line;
+  border-radius: u(12);
+  background-color: t.$surface;
+  box-shadow: 0 #{u(1)} #{u(2)} rgba(19, 19, 19, 0.03);
+}
+
+.sheetHead {
+  flex: none;
+  margin-bottom: u(12);
+  padding-bottom: u(12);
+  border-bottom: 1px solid t.$line;
+}
+
+.sheetTitle {
+  margin: 0;
+  color: t.$ink-1;
+  font-size: u(19);
+  line-height: u(27);
+  letter-spacing: 0.02em;
+  -webkit-text-stroke: 0.4px currentColor;
+  overflow-wrap: anywhere;
+}
+
+.sheetNote {
+  margin: u(2) 0 0;
+  color: t.$ink-3;
+  font-size: u(12.5);
+  line-height: u(19);
+}

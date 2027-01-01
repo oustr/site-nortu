@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | `/` | `web/pages/HomeDesktopPage/`、`web/pages/HomeMobilePage/` | 首页：视图模式存 `localStorage` 的 `siteNortu:viewMode`（`web/viewMode.ts`），有值就用它，没有再按页面宽度猜一次；界面语言（中 / En）存 `siteNortu:language`（`web/language.ts`），右上角 `LanguageSwitch` 滑块在版本切换钮左边，桌面版与移动版共用；移动版为手机屏（宽屏居中 480 封顶，窄屏铺满），两版均静态 import（入口页不做懒加载） |
 | `/grammar` | `web/pages/GrammarDesktopPage/`、`web/pages/GrammarMobilePage/` | 语法页：左列篇目卡，右侧渲染成品稿（首页「自由语语法」卡直达） |
-| `/scriptor` | `web/pages/ScriptorPage/` | 打字机：原始纯文本 → 分词配置 → 语块化内容三步，目前只到输出语块化内容为止 |
+| `/scriptor` | `web/pages/ScriptorPage/`、`web/pages/ScriptorMobilePage/` | 打字机：原始纯文本 → 分词配置 → 语块化内容三步，目前只到输出语块化内容为止；桌面 / 移动共用三步编辑器，文案按界面语言（中 / En）取（见 `web/i18n/scriptor.ts`） |
 | `/test` | `web/pages/TestPage/` | 测试页，`React.lazy` 按需加载，仅用于验证路由 |
 | `*` | `App.tsx` 内 `NotFound` | 兜底提示 + 回首页 |
 

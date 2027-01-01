@@ -20,6 +20,11 @@ import {
 } from "../../components/NortuZogi/nortuZogi.ts";
 import { SHARED_APOSTROPHE } from "../../data/symbols.ts";
 import { useVocabulary } from "../../data/vocabulary.ts";
+import {
+  LANG_TO_SCRIPTOR_PAGE_TEXT_MAP,
+  ScriptorKey,
+} from "../../i18n/scriptor.ts";
+import { useLanguage } from "../../language.ts";
 import ScriptorChipWord from "./ScriptorChipWord.tsx";
 import {
   cellsOfLRTTexts,
@@ -37,7 +42,10 @@ import {
   tokenMarkTextOfCells,
   tokenTextsOfCells,
 } from "./scriptor.tokens.ts";
-import type { ScriptorCell } from "./scriptor.tokens.ts";
+import type {
+  ParseTokenMarkError,
+  ScriptorCell,
+} from "./scriptor.tokens.ts";
 import styles from "./ScriptorPage.module.scss";
 
 /** 停在哪一步：raw = 只有第一步；tokens = 第二步行已出；rendered = 第三步已渲染 */
@@ -46,10 +54,14 @@ type Stage = "raw" | "tokens" | "rendered";
 /** 第一步的输入格式：纯文本 / N文本 */
 type InputMode = "plain" | "tokens";
 
-const RAW_PLACEHOLDER = "例如：no's Nortu unr";
-const TOKENS_PLACEHOLDER =
-  "例如：◣4986,1314,1193,138◥，仅解读◣◥中内容";
-const JOINED_PLACEHOLDER = '例如：【aa】【bb】【,】【"cc"】';
+/** 解析失败的原因编号 → 译文 key */
+const PARSE_ERROR_KEY: Record<ParseTokenMarkError, ScriptorKey> = {
+  noMark: ScriptorKey.ErrorNoMark,
+  nestedMark: ScriptorKey.ErrorNestedMark,
+  unclosedMark: ScriptorKey.ErrorUnclosedMark,
+  invalidJson: ScriptorKey.ErrorInvalidJson,
+  invalidTokens: ScriptorKey.ErrorInvalidTokens,
+};
 
 /**
  * 受控 textarea 的字符转换：命中映射表的那一下 preventDefault，
@@ -134,7 +146,13 @@ const ChipStep = ({ step, title, hint, actions, children }: ChipStepProps) => (
   </section>
 );
 
-const ScriptorEditor = () => {
+interface ScriptorEditorProps {
+  /** 移动版：同一套交互，尺寸改走单位长度（见 ScriptorPage.module.scss 的 `.mobile`） */
+  mobile?: boolean;
+}
+
+const ScriptorEditor = ({ mobile = false }: ScriptorEditorProps) => {
+  const t = LANG_TO_SCRIPTOR_PAGE_TEXT_MAP[useLanguage()];
   const vocabulary = useVocabulary();
   const ready = vocabulary.size > 0;
 
@@ -142,8 +160,8 @@ const ScriptorEditor = () => {
   const [inputMode, setInputMode] = useState<InputMode>("plain");
   const [rawText, setRawText] = useState("");
   const [tokenText, setTokenText] = useState("");
-  /** N文本解析失败时的提示 */
-  const [parseError, setParseError] = useState("");
+  /** N文本解析失败时的提示（存译文 key，切换语言跟着换） */
+  const [parseError, setParseError] = useState<ScriptorKey | null>(null);
 
   const [joined, setJoined] = useState("");
   const [cells, setCells] = useState<ScriptorCell[]>([]);
@@ -178,7 +196,7 @@ const ScriptorEditor = () => {
     } else {
       setTokenText(value);
     }
-    setParseError("");
+    setParseError(null);
     setJoined("");
     setCells([]);
     setStage("raw");
@@ -190,7 +208,7 @@ const ScriptorEditor = () => {
     if (mode === inputMode) return;
 
     setInputMode(mode);
-    setParseError("");
+    setParseError(null);
     setJoined("");
     setCells([]);
     setStage("raw");
@@ -213,7 +231,7 @@ const ScriptorEditor = () => {
 
     const parsed = parseTokenMarkText(tokenText);
     if (!parsed.ok) {
-      setParseError(parsed.error);
+      setParseError(PARSE_ERROR_KEY[parsed.error]);
       setJoined("");
       setCells([]);
       setStage("raw");
@@ -223,7 +241,7 @@ const ScriptorEditor = () => {
 
     const nextCells = cellsOfTokens(parsed.tokens, vocabulary);
 
-    setParseError("");
+    setParseError(null);
     // 原始输入框原样留着（粘贴的两行文本不删第一行），只解读 ◣◥ 里的内容
     setJoined(nextCells.length === 0 ? "" : lrtTextsOfCells(nextCells));
     setCells(nextCells);
@@ -331,17 +349,19 @@ const ScriptorEditor = () => {
   };
 
   return (
-    <div className={styles.chipBodyInner}>
+    <div
+      className={`${styles.chipBodyInner} ${mobile ? styles.mobile : ""}`.trim()}
+    >
       {/* 第一步：原始文本（两种输入格式，改字即作废后两步） */}
       <ChipStep
         step={1}
         title={
           <>
-            <span>原始</span>
+            <span>{t[ScriptorKey.StepRaw]}</span>
             <span
               className={styles.chipModeGroup}
               role="group"
-              aria-label="输入格式"
+              aria-label={t[ScriptorKey.InputFormat]}
             >
               <button
                 type="button"
@@ -349,7 +369,7 @@ const ScriptorEditor = () => {
                 onClick={() => handleModeChange("plain")}
                 className={styles.chipModeOption}
               >
-                纯文本
+                {t[ScriptorKey.ModePlain]}
               </button>
               <button
                 type="button"
@@ -357,7 +377,7 @@ const ScriptorEditor = () => {
                 onClick={() => handleModeChange("tokens")}
                 className={styles.chipModeOption}
               >
-                N文本
+                {t[ScriptorKey.ModeTokens]}
               </button>
             </span>
           </>
@@ -374,16 +394,20 @@ const ScriptorEditor = () => {
           placeholder={
             ready
               ? inputMode === "plain"
-                ? RAW_PLACEHOLDER
-                : TOKENS_PLACEHOLDER
-              : "词表加载中…"
+                ? t[ScriptorKey.RawPlaceholder]
+                : t[ScriptorKey.TokensPlaceholder]
+              : t[ScriptorKey.VocabularyLoading]
           }
-          aria-label={inputMode === "plain" ? "原始纯文本" : "原始N文本"}
+          aria-label={
+            inputMode === "plain"
+              ? t[ScriptorKey.RawTextAria]
+              : t[ScriptorKey.TokensTextAria]
+          }
           className={styles.chipTextarea}
         />
-        {parseError !== "" && (
+        {parseError !== null && (
           <p className={styles.chipInputError} role="alert">
-            {parseError}
+            {t[parseError]}
           </p>
         )}
       </ChipStep>
@@ -399,7 +423,7 @@ const ScriptorEditor = () => {
           className={styles.chipPrimary}
         >
           <RiArrowDownLine className={styles.chipPrimaryIcon} />
-          拆解
+          {t[ScriptorKey.Split]}
         </button>
       </div>
 
@@ -408,12 +432,12 @@ const ScriptorEditor = () => {
         <>
           <ChipStep
             step={2}
-            title="分词配置"
+            title={t[ScriptorKey.StepTokens]}
             actions={
               <>
                 <button
                   type="button"
-                  aria-label="插入【】"
+                  aria-label={t[ScriptorKey.InsertBrackets]}
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => insertMark("【】", 1)}
                   className={styles.chipGhost}
@@ -422,7 +446,7 @@ const ScriptorEditor = () => {
                 </button>
                 <button
                   type="button"
-                  aria-label='插入【""】'
+                  aria-label={t[ScriptorKey.InsertQuotes]}
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => insertMark('【""】', 2)}
                   className={styles.chipGhost}
@@ -442,8 +466,8 @@ const ScriptorEditor = () => {
               spellCheck={false}
               autoCorrect="off"
               autoCapitalize="off"
-              placeholder={JOINED_PLACEHOLDER}
-              aria-label="分词配置"
+              placeholder={t[ScriptorKey.JoinedPlaceholder]}
+              aria-label={t[ScriptorKey.JoinedAria]}
               className={styles.chipTextarea}
             />
           </ChipStep>
@@ -459,7 +483,7 @@ const ScriptorEditor = () => {
               className={styles.chipPrimary}
             >
               <RiArrowDownLine className={styles.chipPrimaryIcon} />
-              语块化
+              {t[ScriptorKey.Chunk]}
             </button>
           </div>
         </>
@@ -469,11 +493,14 @@ const ScriptorEditor = () => {
       {stage === "rendered" && (
         <ChipStep
           step={3}
-          title="语块化内容"
+          title={t[ScriptorKey.StepRendered]}
           hint={
             unmatchedCount > 0 ? (
               <span className={styles.chipStepWarn}>
-                {unmatchedCount} 处匹配不到
+                {t[ScriptorKey.UnmatchedHint].replace(
+                  "{count}",
+                  String(unmatchedCount),
+                )}
               </span>
             ) : undefined
           }
@@ -509,6 +536,7 @@ const ScriptorEditor = () => {
                       text={flowTextOfCell(index, cells)}
                       space={false}
                       merged
+                      mobile={mobile}
                       vocabulary={vocabulary}
                       hovered={hoveredIndex === index}
                       onHoverChange={(hovered) => {
@@ -524,6 +552,7 @@ const ScriptorEditor = () => {
                       text={flowTextOfCell(index + 1, cells)}
                       space={false}
                       merged
+                      mobile={mobile}
                       vocabulary={vocabulary}
                       hovered={hoveredIndex === index + 1}
                       onHoverChange={(hovered) => {
@@ -544,6 +573,7 @@ const ScriptorEditor = () => {
                   cell={cell}
                   text={text}
                   space={space}
+                  mobile={mobile}
                   vocabulary={vocabulary}
                   hovered={hoveredIndex === index}
                   onHoverChange={(hovered) => {
@@ -590,9 +620,9 @@ const ScriptorEditor = () => {
               type="button"
               onClick={handleCopy}
               className={styles.chipGhost}
-              aria-label="复制◣◥ 文本"
+              aria-label={t[ScriptorKey.CopyMark]}
             >
-              {copied ? "已复制" : "复制◣◥ 文本"}
+              {copied ? t[ScriptorKey.Copied] : t[ScriptorKey.CopyMark]}
             </button>
           </div>
         </ChipStep>

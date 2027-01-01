@@ -16,6 +16,7 @@ export const enum HomeKey {
   CardVocabulary = "cardVocabulary",
   CardGrammar = "cardGrammar",
   CardTutorial = "cardTutorial",
+  CardScriptor = "cardScriptor",
   CardFontLabel = "cardFontLabel",
   CardFontTitle = "cardFontTitle",
   FontDialogTitle = "fontDialogTitle",
@@ -50,6 +51,7 @@ export interface HomePageText {
   [HomeKey.CardVocabulary]: string;
   [HomeKey.CardGrammar]: string;
   [HomeKey.CardTutorial]: string;
+  [HomeKey.CardScriptor]: string;
   [HomeKey.CardFontLabel]: string;
   [HomeKey.CardFontTitle]: string;
   [HomeKey.FontDialogTitle]: string;
@@ -86,6 +88,7 @@ export const LANG_TO_HOME_PAGE_TEXT_MAP: Record<Lang, HomePageText> = {
     [HomeKey.CardVocabulary]: "自由语词汇表",
     [HomeKey.CardGrammar]: "自由语语法",
     [HomeKey.CardTutorial]: "自由语统合教程",
+    [HomeKey.CardScriptor]: "自由语打字机",
     [HomeKey.CardFontLabel]: "自由语字体",
     [HomeKey.CardFontTitle]: "Nozu硬黑体",
     [HomeKey.FontDialogTitle]: "下载字体",
@@ -118,6 +121,7 @@ export const LANG_TO_HOME_PAGE_TEXT_MAP: Record<Lang, HomePageText> = {
     [HomeKey.CardVocabulary]: "Nortu Vocab",
     [HomeKey.CardGrammar]: "Nortu Grammar",
     [HomeKey.CardTutorial]: "Nortu Tutorial",
+    [HomeKey.CardScriptor]: "Nortu Typewriter",
     [HomeKey.CardFontLabel]: "Nortu font",
     [HomeKey.CardFontTitle]: "Nozu Sans",
     [HomeKey.FontDialogTitle]: "Download font",

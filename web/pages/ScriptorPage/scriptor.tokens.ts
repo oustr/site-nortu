@@ -375,9 +375,17 @@ export const tokenMarkTextOfCells = (
   cells: readonly ScriptorCell[],
 ): string => tokenMarkTextOfTokens(tokensOfCells(cells));
 
+/** N文本解析失败的原因：文案由页面按当前语言查词条表，这里只给编号 */
+export type ParseTokenMarkError =
+  | "noMark"
+  | "nestedMark"
+  | "unclosedMark"
+  | "invalidJson"
+  | "invalidTokens";
+
 export type ParseTokenMarkResult =
   | { ok: true; tokens: ScriptorToken[] }
-  | { ok: false; error: string };
+  | { ok: false; error: ParseTokenMarkError };
 
 /**
  * 从文本里找出第一个 `◣...◥` 语块标记的位置。
@@ -427,13 +435,13 @@ export const parseTokenMarkText = (text: string): ParseTokenMarkResult => {
   const located = locateTokenMark(text);
 
   if (located === null) {
-    return { ok: false, error: "没有找到 ◣...◥ 语块标记" };
+    return { ok: false, error: "noMark" };
   }
   if (located === "nested") {
-    return { ok: false, error: "多余的 ◣：语块标记不能嵌套" };
+    return { ok: false, error: "nestedMark" };
   }
   if (located.end === -1) {
-    return { ok: false, error: "◣ 没有配对的 ◥" };
+    return { ok: false, error: "unclosedMark" };
   }
 
   const inner = text.slice(located.start + 1, located.end);
@@ -442,11 +450,11 @@ export const parseTokenMarkText = (text: string): ParseTokenMarkResult => {
   try {
     parsed = JSON.parse(`[${inner}]`);
   } catch {
-    return { ok: false, error: "◣…◥ 里的 tokens 不是合法的 JSON 数组元素写法" };
+    return { ok: false, error: "invalidJson" };
   }
 
   if (!Array.isArray(parsed) || !parsed.every(isScriptorToken)) {
-    return { ok: false, error: "◣…◥ 里的 tokens 只允许整数或字符串" };
+    return { ok: false, error: "invalidTokens" };
   }
 
   return { ok: true, tokens: parsed };

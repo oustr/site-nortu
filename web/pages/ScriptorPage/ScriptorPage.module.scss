@@ -1,9 +1,14 @@
 @use "../../styles/tokens" as t;
 
+/* 移动版共用同一套组件，尺寸改走单位长度（1 单位 = 手机屏宽的 1/390） */
+@function u($n) {
+  @return calc(var(--unit-length) * #{$n});
+}
+
 /*
  * 打字机页：沿用语法页的版面骨架（深色页头 + 点阵底 + 居中一列滚动），
  * 内容是一张白卡，里面竖排三步：原始纯文本 → 分词配置 → 语块化内容。
- * 尺寸全部写死 px（桌面页，全站 min-width: 1000px）。
+ * 桌面尺寸全部写死 px（全站 min-width: 1000px）；移动版用 `.mobile` 覆盖成单位长度。
  */
 
 $column-width: 800px;
@@ -633,4 +638,216 @@ button.chipCell {
   line-height: 16px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+/* ── 移动版：同一套三步组件按单位长度缩放 ──────────────────────────────── */
+
+/*
+ * 移动版的编辑器根节点：挂上 `.mobile` 后，下面这些覆盖把字号、行高、圆角与
+ * 内外距换成单位长度；桌面版仍走上面的固定 px。
+ */
+.mobile {
+  --unit-length: calc(min(100vw, 480px) / 390);
+
+  gap: u(10);
+
+  .chipStep {
+    gap: u(8);
+    padding: u(12);
+    border-radius: u(10);
+  }
+
+  .chipStepHead {
+    flex-wrap: wrap;
+    gap: u(6);
+    min-height: u(20);
+  }
+
+  .chipStepIndex {
+    width: u(20);
+    height: u(20);
+    font-size: u(12);
+  }
+
+  .chipStepTitle {
+    gap: u(8);
+    font-size: u(15);
+  }
+
+  .chipModeGroup {
+    gap: u(2);
+    padding: u(2);
+    border-radius: u(7);
+  }
+
+  .chipModeOption {
+    height: u(24);
+    padding: 0 u(9);
+    border-radius: u(5);
+    font-size: u(13);
+  }
+
+  .chipStepHint {
+    font-size: u(13);
+  }
+
+  .chipTextarea {
+    min-height: u(110);
+    padding: u(10) u(12);
+    border-radius: u(8);
+    font-size: u(16);
+    line-height: u(25);
+  }
+
+  .chipInputError {
+    font-size: u(12);
+    line-height: u(18);
+  }
+
+  .chipActions {
+    margin-top: u(-10);
+    padding-left: u(13);
+
+    &[data-linked] {
+      margin-bottom: u(-10);
+    }
+  }
+
+  .chipActions .chipPrimary {
+    padding-left: u(8);
+    /* 按钮上沿咬住上方卡片（同桌面版），上角不留圆角 */
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+
+  .chipStepActions {
+    gap: u(6);
+  }
+
+  .chipGhost {
+    height: u(24);
+    padding: 0 u(8);
+    border-radius: u(5);
+    font-size: u(13);
+  }
+
+  .chipPrimary {
+    gap: u(4);
+    height: u(34);
+    padding: 0 u(14);
+    border-radius: u(7);
+    font-size: u(15);
+  }
+
+  .chipPrimaryIcon {
+    width: u(16);
+    height: u(16);
+  }
+
+  .chipCells {
+    min-height: u(52);
+    padding: u(11) u(13);
+    border-radius: u(8);
+    row-gap: u(4);
+  }
+
+  .chipCell {
+    padding: 0 u(3);
+    border-radius: u(4);
+    font-size: u(16);
+    line-height: u(24);
+
+    &[data-space] {
+      margin-right: u(6);
+    }
+  }
+
+  .chipCellMerged {
+    border-radius: u(4);
+    font-size: u(16);
+    line-height: u(24);
+
+    &[data-space] {
+      margin-right: u(6);
+    }
+  }
+
+  .chipCellMergedPart {
+    padding: 0 u(3);
+  }
+
+  .chipCellSharedMark {
+    padding: 0 u(1);
+  }
+
+  .chipMarkBlock {
+    gap: u(8);
+    padding: u(10) u(12);
+    border-radius: u(8);
+  }
+
+  .chipMarkText {
+    font-size: u(14);
+    line-height: u(24);
+  }
+}
+
+/*
+ * 词条卡是 portal 到 body 的，拿不到 `.mobile` 祖先，单独挂这个类；
+ * `--unit-length` 在本类上再声明一次，卡片自己的字号与尺寸才有一条尺子可量。
+ */
+@mixin mobileWordCard {
+  max-width: u(250);
+  padding: u(8) u(10) u(10);
+  border-radius: u(10);
+  box-shadow: 0 u(8) u(24) rgba(19, 19, 19, 0.14);
+
+  .wordHead {
+    gap: u(5);
+  }
+
+  .wordForm {
+    font-size: u(14);
+    line-height: u(18);
+  }
+
+  .wordType {
+    padding: 0 u(5);
+    border-radius: u(3);
+    font-size: u(9.5);
+    line-height: u(13);
+  }
+
+  .wordId {
+    font-size: u(9.5);
+  }
+
+  .wordBody {
+    margin-top: u(2);
+    padding-left: u(10);
+  }
+
+  .wordPronunciation {
+    font-size: u(11);
+    line-height: u(14);
+  }
+
+  .wordDefinition {
+    font-size: u(12);
+    line-height: u(17);
+  }
+
+  .wordDetail {
+    margin-top: u(3);
+    margin-left: u(-3);
+    padding: u(3);
+    border-radius: u(3);
+    font-size: u(11);
+    line-height: u(15);
+  }
+}
+
+.wordCardMobile {
+  --unit-length: calc(min(100vw, 480px) / 390);
+  @include mobileWordCard;
 }

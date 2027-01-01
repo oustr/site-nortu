@@ -3,16 +3,24 @@
  *
  * 目前只做三步输入框（原始纯文本 → 分词配置 → 语块化内容），
  * 不接稿纸编辑、语块系与导出；词表与语法页共用同一份已发布词表。
+ * 文案按当前界面语言取，语言切换在页头版本切换钮右边；移动版见 `ScriptorMobilePage`。
  */
 import { useEffect } from "react";
 import DotBackground from "../../components/DotBackground/DotBackground.tsx";
 import ScrollArea from "../../components/ScrollArea/ScrollArea.tsx";
 import SiteHeader from "../../components/SiteHeader/SiteHeader.tsx";
 import { loadVocabulary } from "../../data/vocabulary.ts";
+import {
+  LANG_TO_SCRIPTOR_PAGE_TEXT_MAP,
+  ScriptorKey,
+} from "../../i18n/scriptor.ts";
+import { useLanguage } from "../../language.ts";
 import ScriptorEditor from "./ScriptorEditor.tsx";
 import styles from "./ScriptorPage.module.scss";
 
 const ScriptorPage = () => {
+  const t = LANG_TO_SCRIPTOR_PAGE_TEXT_MAP[useLanguage()];
+
   /** 词表与页面一起预热：拉到之后第一步才可输入 */
   useEffect(() => {
     void loadVocabulary();
@@ -28,10 +36,10 @@ const ScriptorPage = () => {
         <div className={styles.track}>
           <main className={styles.sheet}>
             <header className={styles.sheetHead}>
-              <h2 className={styles.sheetTitle}>自由语打字机</h2>
-              <p className={styles.sheetNote}>
-                原始纯文本 → 分词配置 → 语块化内容
-              </p>
+              <h2 className={styles.sheetTitle}>
+                {t[ScriptorKey.PageTitle]}
+              </h2>
+              <p className={styles.sheetNote}>{t[ScriptorKey.PageNote]}</p>
             </header>
 
             <ScriptorEditor />
