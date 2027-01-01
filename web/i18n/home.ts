@@ -121,7 +121,7 @@ export const LANG_TO_HOME_PAGE_TEXT_MAP: Record<Lang, HomePageText> = {
     [HomeKey.CardVocabulary]: "Nortu Vocab",
     [HomeKey.CardGrammar]: "Nortu Grammar",
     [HomeKey.CardTutorial]: "Nortu Tutorial",
-    [HomeKey.CardScriptor]: "Nortu Typewriter",
+    [HomeKey.CardScriptor]: "Nortu Scriptor",
     [HomeKey.CardFontLabel]: "Nortu font",
     [HomeKey.CardFontTitle]: "Nozu Sans",
     [HomeKey.FontDialogTitle]: "Download font",

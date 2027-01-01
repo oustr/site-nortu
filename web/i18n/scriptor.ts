@@ -76,7 +76,7 @@ export interface ScriptorPageText {
 /** 打字机页各语言的翻译表 */
 export const LANG_TO_SCRIPTOR_PAGE_TEXT_MAP: Record<Lang, ScriptorPageText> = {
   zh: {
-    [ScriptorKey.PageTitle]: "自由语打字机",
+    [ScriptorKey.PageTitle]: "自由语打字机 — 分词器",
     [ScriptorKey.PageNoteRaw]: "原始纯文本",
     [ScriptorKey.PageNoteTokens]: "分词配置",
     [ScriptorKey.PageNoteRendered]: "语块化内容",
@@ -111,7 +111,7 @@ export const LANG_TO_SCRIPTOR_PAGE_TEXT_MAP: Record<Lang, ScriptorPageText> = {
     [ScriptorKey.Aria_LanguageSwitch]: "语言切换",
   },
   en: {
-    [ScriptorKey.PageTitle]: "Nortu Typewriter",
+    [ScriptorKey.PageTitle]: "Nortu Scriptor — Tokenizer",
     [ScriptorKey.PageNoteRaw]: "Raw text",
     [ScriptorKey.PageNoteTokens]: "Token config",
     [ScriptorKey.PageNoteRendered]: "Syntanodes",
