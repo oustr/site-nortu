@@ -6,4 +6,5 @@ export const enum StorageKey {
   Language = "siteNortu:language",
   ViewMode = "siteNortu:viewMode",
   NortuZogi = "siteNortu:nortuZogi",
+  NortuCapsule = "siteNortu:nortuCapsule",
 }

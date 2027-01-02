@@ -210,6 +210,7 @@ $sidebar-bg: #3b3b3b;
  * 与正文卡同宽同圆角的白底，左内边距对齐正文；两卡之间留 12px 露出点阵。
  */
 .docHead {
+  position: relative;
   flex: none;
   box-sizing: border-box;
   width: $card-width;
@@ -243,11 +244,59 @@ $sidebar-bg: #3b3b3b;
  * 拉丁会走合成加粗、中文落到系统字体，两边粗细对不齐）。
  */
 .docTitle {
-  margin: 4px 0 0;
+  margin: 0;
   color: t.$ink-1;
   font-size: 24px;
   line-height: 32px;
   -webkit-text-stroke: 0.4px currentColor;
+}
+
+/* 标题与编号同一行：编号跟在标题右边，浅一档、小一号 */
+.docTitleRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.docId {
+  flex: none;
+  color: #858585;
+  font-size: 15px;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 复制本篇链接：钉在标题卡右上角，小图标按钮 */
+.docShare {
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background-color: transparent;
+  color: #595959;
+  cursor: pointer;
+  transition:
+    background-color 160ms,
+    color 160ms;
+
+  &:hover {
+    background-color: t.$paper;
+    color: t.$ink-1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-3;
+    outline-offset: 2px;
+  }
 }
 
 /* 正文卡片：宽度固定 752px、纯白圆角；四周内边距一致，底部的留白交给滚动区 */
@@ -304,6 +353,24 @@ $sidebar-bg: #3b3b3b;
   margin-right: 0.2857em;
 }
 
+/*
+ * Nortu 语块的胶囊外壳（页头「突出化」开关打开时由 `RenderChip` 套上）：
+ * 浅灰底 + 细描边 + 小圆角，
+ * 跟周围的中文与散字一眼分得开；本体不加任何 hover 效果。
+ * 用行内盒而不是 inline-block：长语块换行时靠 `box-decoration-break: clone`
+ * 在每一行各自收成圆角，不会撑破段落排版。
+ */
+.nortuCapsule {
+  display: inline;
+  padding: 0.05em 0.32em;
+  border: 1px solid #cfcfcf;
+  border-radius: 0.25em;
+  background-color: #f4f4f4;
+  color: t.$ink-2;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
 /* ── 正文里的词与词条卡 ──────────────────────────────────────────────── */
 
 /*
@@ -325,7 +392,7 @@ $sidebar-bg: #3b3b3b;
   white-space: inherit;
   text-decoration: underline;
   text-decoration-color: transparent;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 1.5px;
   /* 线别贴着字的腿 */
   text-underline-offset: 0.25em;
   cursor: pointer;
@@ -339,6 +406,11 @@ $sidebar-bg: #3b3b3b;
     outline: 2px solid t.$ink-3;
     outline-offset: 2px;
   }
+}
+
+/* 突出化（胶囊）时下划线加粗一档，与外面的胶囊一样更醒目 */
+.nortuCapsule .word {
+  text-decoration-thickness: 2px;
 }
 
 /*
@@ -543,11 +615,15 @@ $sidebar-bg: #3b3b3b;
 }
 
 /* 卡片上的字：一行装得下就一行，装不下就折行 */
+/*
+ * 行高比字号多留一点：里面的 Nortu 胶囊有描边与上下内边距，盒高会略超行高，
+ * 贴着 20px 时顶边会被 overflow: hidden 裁掉一线；抬到 22px 给足上下余量。
+ */
 .syntaText {
   overflow: hidden;
   color: t.$ink-1;
   font-size: 14px;
-  line-height: 20px;
+  line-height: 22px;
   white-space: normal;
   overflow-wrap: anywhere;
 }
@@ -645,6 +721,15 @@ $sidebar-bg: #3b3b3b;
     min-height: u(26);
   }
 
+  /* 悬停下划线粗细同样跟着单位长度缩，不写死 px；移动端整体再细一档 */
+  .word {
+    text-decoration-thickness: u(1.2);
+  }
+
+  .nortuCapsule .word {
+    text-decoration-thickness: u(1.8);
+  }
+
   .graph {
     border-radius: u(12);
   }
@@ -668,7 +753,7 @@ $sidebar-bg: #3b3b3b;
 
   .syntaText {
     font-size: u(13.5);
-    line-height: u(18);
+    line-height: u(21);
   }
 
   .syntaMeaning {

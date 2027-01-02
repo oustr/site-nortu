@@ -166,6 +166,7 @@ $header-ink-2: t.$ink-dark-2;
 
 .menuModeButton,
 .menuConvertButton,
+.menuCapsuleButton,
 .menuContactButton {
   display: inline-flex;
   flex: none;
@@ -212,8 +213,8 @@ $header-ink-2: t.$ink-dark-2;
   white-space: nowrap;
 }
 
-.menuConvertButton {
-  gap: u(3);
+.menuConvertButton,
+.menuCapsuleButton {
   padding: 0 u(8);
   border: 1px solid rgba(255, 255, 255, 0.16);
   background-color: rgba(255, 255, 255, 0.04);
@@ -223,6 +224,16 @@ $header-ink-2: t.$ink-dark-2;
     background-color: rgba(255, 255, 255, 0.14);
     color: $header-ink-1;
   }
+}
+
+.menuConvertButton {
+  gap: u(3);
+}
+
+.menuCapsuleButton {
+  font-size: u(12);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
 }
 
 .menuContactButton {
@@ -240,6 +251,14 @@ $header-ink-2: t.$ink-dark-2;
   width: u(14);
   height: u(14);
   color: t.$ink-dark-3;
+}
+
+.capsuleGlyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .convertGlyph {

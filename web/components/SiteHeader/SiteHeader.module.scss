@@ -168,7 +168,8 @@ $header-bg: #333333;
  * 关着的时候只是一圈浅描边；打开（`aria-pressed`）后压一层浅白底、描边提亮一档，
  * 与导航项的悬停手感保持同一档深浅。高度与联系方式钮一致（34px）。
  */
-.convertButton {
+.convertButton,
+.capsuleButton {
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -200,6 +201,17 @@ $header-bg: #333333;
     outline: 2px solid t.$ink-dark-2;
     outline-offset: 2px;
   }
+}
+
+/* 胶囊开关里那两个字：字号与导航项同一档，垂直居中 */
+.capsuleGlyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 /*

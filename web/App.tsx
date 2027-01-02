@@ -1,15 +1,10 @@
 import { lazy, Suspense, useEffect } from "react";
-import {
-  BrowserRouter,
-  Link,
-  Route,
-  Routes,
-  useLocation,
-} from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { installNortuZogiHotkey } from "./components/NortuZogi/nortuZogi.ts";
 import ScrollArea from "./components/ScrollArea/ScrollArea.tsx";
 import HomeDesktopPage from "./pages/HomeDesktopPage/HomeDesktopPage.tsx";
 import HomeMobilePage from "./pages/HomeMobilePage/HomeMobilePage.tsx";
+import NotFoundPage from "./pages/NotFoundPage/NotFoundPage.tsx";
 import { setViewMode, useViewMode } from "./viewMode.ts";
 import styles from "./App.module.scss";
 
@@ -36,6 +31,8 @@ const ScriptorPage = lazy(
 const ScriptorMobilePage = lazy(
   () => import("./pages/ScriptorMobilePage/ScriptorMobilePage.tsx")
 );
+/* 文库：后续再加，先注释掉路由占位 */
+// const CorpusPage = lazy(() => import("./pages/CorpusPage/CorpusPage.tsx"));
 
 /**
  * 站点挂在 GitHub Pages 项目页 /nortu/ 下：构建时 base 是 /nortu/，dev/preview 是 /。
@@ -43,29 +40,28 @@ const ScriptorMobilePage = lazy(
  */
 const basename = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
 
-/** 兜底页：路径不存在时给个回首页的出口，别让用户看空白 */
-const NotFound = () => (
-  <div className={styles.notFound}>
-    <h1 className={styles.notFoundTitle}>页面不存在</h1>
-    <p className={styles.notFoundNote}>这个地址没有对应的内容</p>
-    <Link to="/" className={styles.notFoundLink}>
-      返回首页
-    </Link>
-  </div>
-);
-
 /** 目前有移动版的路由：首页、词汇表、语法与打字机 */
 const MOBILE_ROUTES = new Set(["/", "/vocabulary", "/grammar", "/scriptor"]);
+
+/** 已注册的路由：其余路径一律渲染 404 页（404 也区分桌面版 / 移动版） */
+const KNOWN_ROUTES = new Set([
+  "/",
+  "/vocabulary",
+  "/grammar",
+  "/scriptor",
+  "/test",
+]);
 
 /**
  * 当前是否显示移动版：全局模式是移动端、且当前路由有移动版才算。
  * 跳到没有移动版的页面时先用桌面版渲染，并把全局模式改成桌面版，
- * 之后再去别的页面也沿用桌面版。
+ * 之后再去别的页面也沿用桌面版；404 页自带移动版，不强制切回桌面版。
  */
 const useIsMobileView = () => {
   const { pathname } = useLocation();
   const mode = useViewMode();
-  const hasMobile = MOBILE_ROUTES.has(pathname);
+  const isNotFoundPath = !KNOWN_ROUTES.has(pathname);
+  const hasMobile = MOBILE_ROUTES.has(pathname) || isNotFoundPath;
   const mobile = mode === "mobile" && hasMobile;
 
   useEffect(() => {
@@ -77,6 +73,7 @@ const useIsMobileView = () => {
     isMobileVocabulary: pathname === "/vocabulary" && mobile,
     isMobileGrammar: pathname === "/grammar" && mobile,
     isMobileScriptor: pathname === "/scriptor" && mobile,
+    isMobileNotFound: isNotFoundPath && mobile,
   };
 };
 
@@ -87,9 +84,14 @@ const AppViewport = () => {
     isMobileVocabulary,
     isMobileGrammar,
     isMobileScriptor,
+    isMobileNotFound,
   } = useIsMobileView();
   const isMobileView =
-    isMobileHome || isMobileVocabulary || isMobileGrammar || isMobileScriptor;
+    isMobileHome ||
+    isMobileVocabulary ||
+    isMobileGrammar ||
+    isMobileScriptor ||
+    isMobileNotFound;
 
   return (
     /*
@@ -134,8 +136,13 @@ const AppViewport = () => {
                 isMobileScriptor ? <ScriptorMobilePage /> : <ScriptorPage />
               }
             />
+            {/* 文库：后续再加，先隐藏该路由 */}
+            {/* <Route path="/corpus" element={<CorpusPage />} /> */}
             <Route path="/test" element={<TestPage />} />
-            <Route path="*" element={<NotFound />} />
+            <Route
+              path="*"
+              element={<NotFoundPage mobile={isMobileNotFound} />}
+            />
           </Routes>
         </Suspense>
       </div>

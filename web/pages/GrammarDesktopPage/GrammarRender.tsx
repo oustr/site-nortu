@@ -21,6 +21,7 @@ import {
 } from "./grammar.tokens";
 import { useVocabulary } from "../../data/vocabulary.ts";
 import type { Vocabulary } from "../../data/vocabulary.ts";
+import { useNortuCapsule } from "../../nortuCapsule.ts";
 import type { NortuToken, Segment, Syntanode } from "./grammar.type";
 import GrammarWordToken from "./GrammarWordToken";
 
@@ -42,42 +43,46 @@ export const RenderChip = ({
 }) => {
   const latestVocabulary = useVocabulary();
   const vocabulary = vocabularyOverride ?? latestVocabulary;
+  const capsule = useNortuCapsule();
   const cells = useMemo(
     () => cellsOfTokens(tokens, vocabulary),
     [tokens, vocabulary],
   );
 
-  return (
-    <>
-      {cells.map((cell, index) => {
-        const space = hasSpaceBehind(index, cells);
+  const content = cells.map((cell, index) => {
+    const space = hasSpaceBehind(index, cells);
 
-        /*
-         * 词那一格：缝补在**按钮外面**（空格是正文里的字，不是这一格的内容）——
-         * 悬停时那条下划线只跟着按钮里的字走，不会连空格一起画出来。
-         */
-        if (cell.type === "word") {
-          return (
-            <Fragment key={index}>
-              <GrammarWordToken
-                ddi={cell.ddi}
-                text={renderedTextOfCell(index, cells)}
-                vocabulary={vocabulary}
-              />
-              {space ? " " : ""}
-            </Fragment>
-          );
-        }
+    /*
+     * 词那一格：缝补在**按钮外面**（空格是正文里的字，不是这一格的内容）——
+     * 悬停时那条下划线只跟着按钮里的字走，不会连空格一起画出来。
+     */
+    if (cell.type === "word") {
+      return (
+        <Fragment key={index}>
+          <GrammarWordToken
+            ddi={cell.ddi}
+            text={renderedTextOfCell(index, cells)}
+            vocabulary={vocabulary}
+          />
+          {space ? " " : ""}
+        </Fragment>
+      );
+    }
 
-        /* 分隔符 / 字面量 / 未收录：就是正文里的字，不留任何外形 */
-        return (
-          <span key={index}>
-            {cellText(cell)}
-            {space ? " " : ""}
-          </span>
-        );
-      })}
-    </>
+    /* 分隔符 / 字面量 / 未收录：就是正文里的字，不留任何外形 */
+    return (
+      <span key={index}>
+        {cellText(cell)}
+        {space ? " " : ""}
+      </span>
+    );
+  });
+
+  /* 胶囊模式：整枚 Nortu 语块包在一枚胶囊里；关掉时直接摊成正文 */
+  return capsule ? (
+    <span className={styles.nortuCapsule}>{content}</span>
+  ) : (
+    <>{content}</>
   );
 };
 

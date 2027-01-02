@@ -1,0 +1,18 @@
+@use "../../styles/tokens" as t;
+
+/* 文库页：与语法页同一套骨架（固定页头 + 下面一块铺满的纸色正文区） */
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: t.$paper;
+  color: t.$ink-1;
+}
+
+.body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}

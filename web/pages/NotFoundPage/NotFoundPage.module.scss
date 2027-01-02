@@ -1,0 +1,125 @@
+@use "../../styles/tokens" as t;
+
+@function u($n) {
+  @return calc(var(--unit-length) * #{$n});
+}
+
+/* 桌面版 404：整页居中，右上角两枚控件复用桌面首页的类名与样式 */
+.desktopPage {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 72px 40px 112px;
+  background-color: t.$paper;
+  color: t.$ink-1;
+  text-align: center;
+}
+
+.desktopTitle {
+  margin: 0;
+  color: t.$ink-1;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 44px;
+  /* 不用合成加粗（中文系统字会糊得太粗），改用轻描边提一点粗 */
+  -webkit-text-stroke: 0.4px currentColor;
+}
+
+/* 返回首页：深底浅字的大按钮，一眼能看见、好点 */
+.desktopLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 132px;
+  height: 44px;
+  margin-top: 12px;
+  padding: 0 24px;
+  border-radius: 10px;
+  background-color: t.$surface-dark;
+  color: t.$ink-dark-1;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition:
+    background-color 160ms,
+    color 160ms;
+
+  &:hover {
+    background-color: t.$surface-dark-hover;
+    color: #ffffff;
+  }
+
+  &:active {
+    background-color: #303030;
+  }
+
+  &:focus-visible {
+    outline: 2px solid t.$ink-3;
+    outline-offset: 2px;
+  }
+}
+
+/* 移动版 404：在首页手机屏骨架里居中排文案，尺寸跟着单位长度缩 */
+.mobileBody {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: u(10);
+  width: 100%;
+  min-height: calc(
+    100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)
+  );
+  padding: calc(env(safe-area-inset-top, 0px) + #{u(72)}) 0
+    calc(env(safe-area-inset-bottom, 0px) + #{u(72)});
+  text-align: center;
+}
+
+.mobileTitle {
+  margin: 0;
+  color: t.$ink-1;
+  font-size: u(24);
+  font-weight: 400;
+  line-height: u(34);
+  /* 与桌面端同一招：轻描边提粗，不靠合成加粗 */
+  -webkit-text-stroke: 0.3px currentColor;
+}
+
+.mobileLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: u(118);
+  height: u(40);
+  margin-top: u(8);
+  padding: 0 u(22);
+  border-radius: u(10);
+  background-color: t.$surface-dark;
+  color: t.$ink-dark-1;
+  font-size: u(14.5);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 160ms,
+    color 160ms;
+
+  &:active {
+    background-color: t.$surface-dark-hover;
+    color: #ffffff;
+  }
+
+  &:focus-visible {
+    outline: u(2) solid t.$ink-3;
+    outline-offset: u(2);
+  }
+}

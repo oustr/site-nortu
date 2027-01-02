@@ -8,6 +8,8 @@
  * `GrammarDocView` / `GrammarRender` / `SyntaGraph` 里。
  */
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { RiCheckLine, RiShareForwardFill } from "@remixicon/react";
 import BackToTop from "../../components/BackToTop/BackToTop.tsx";
 import DotBackground from "../../components/DotBackground/DotBackground.tsx";
 import HoverFill from "../../components/HoverFill/HoverFill.tsx";
@@ -15,7 +17,12 @@ import ScrollArea from "../../components/ScrollArea/ScrollArea.tsx";
 import type { ScrollAreaRef } from "../../components/ScrollArea/ScrollArea.tsx";
 import SiteHeader from "../../components/SiteHeader/SiteHeader.tsx";
 import GrammarDocView from "./GrammarDocView";
-import { grammarDocs, grammarGroups, grammarGroupTitleOf } from "./grammar.data";
+import {
+  grammarDocs,
+  grammarGroups,
+  grammarGroupTitleOf,
+  grammarDocById,
+} from "./grammar.data";
 import { loadVocabulary } from "../../data/vocabulary.ts";
 import styles from "./GrammarDesktopPage.module.scss";
 
@@ -26,29 +33,101 @@ import styles from "./GrammarDesktopPage.module.scss";
 const DOC_INDEX = new Map(grammarDocs.map((doc, index) => [doc.key, index]));
 
 const GrammarDesktopPage = () => {
-  /** 当前选中的篇目（默认第一篇） */
-  const [activeKey, setActiveKey] = useState(grammarDocs[0]?.key ?? "");
+  /** 链接里的 `?id=`：进来时直接定位到对应篇目，切篇时写回地址栏 */
+  const [searchParams, setSearchParams] = useSearchParams();
+  const idParam = searchParams.get("id");
+  /** 当前选中的篇目（链接带有效 id 就用它，否则默认第一篇） */
+  const [activeKey, setActiveKey] = useState(
+    () => (grammarDocById(idParam) ?? grammarDocs[0])?.key ?? "",
+  );
   /** 稿纸那层滚动框：切篇要把它滚回顶部 */
   const paperRef = useRef<ScrollAreaRef | null>(null);
+  /** 刚复制过链接：图标短暂换成对勾 */
+  const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
 
   /** 词表与页面一起预热：拉到之后各枚语块自己换字 */
   useEffect(() => {
     void loadVocabulary();
   }, []);
 
-  /** 切篇：换正文，并把右边那块滚回顶部（上一片可能已经滚到中间了） */
-  const selectDoc = useCallback((key: string) => {
-    setActiveKey(key);
-    /*
-     * 桌面是 OverlayScrollbars 的视口、触屏是宿主自己，组件内部统一成
-     * `scrollElement()`，这里不用关心是哪一种。
-     */
-    const viewport = paperRef.current?.scrollElement();
-    if (viewport) viewport.scrollTop = 0;
-  }, []);
+  /* 卸载时清掉复制提示的定时器 */
+  useEffect(
+    () => () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    },
+    [],
+  );
+
+  /*
+   * 地址栏里的 id 变了（前进后退、手动改链接）：有效就跟着切到对应篇目；
+   * 没有 id 或 id 不存在（比如直接打开 `/grammar`）就补成最小 id 那一篇。
+   */
+  useEffect(() => {
+    const doc = grammarDocById(idParam);
+    if (doc) {
+      setActiveKey(doc.key);
+      return;
+    }
+    const fallback = grammarDocs[0];
+    if (!fallback) return;
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.set("id", String(fallback.id));
+        return next;
+      },
+      { replace: true },
+    );
+  }, [idParam, setSearchParams]);
+
+  /** 切篇：换正文、把 id 写回链接，并把右边那块滚回顶部（上一片可能已经滚到中间了） */
+  const selectDoc = useCallback(
+    (key: string) => {
+      setActiveKey(key);
+      setCopied(false);
+      const doc = grammarDocs.find((item) => item.key === key);
+      if (doc) {
+        setSearchParams(
+          (prev) => {
+            const next = new URLSearchParams(prev);
+            next.set("id", String(doc.id));
+            return next;
+          },
+          { replace: true },
+        );
+      }
+      /*
+       * 桌面是 OverlayScrollbars 的视口、触屏是宿主自己，组件内部统一成
+       * `scrollElement()`，这里不用关心是哪一种。
+       */
+      const viewport = paperRef.current?.scrollElement();
+      if (viewport) viewport.scrollTop = 0;
+    },
+    [setSearchParams],
+  );
 
   const activeDoc =
     grammarDocs.find((doc) => doc.key === activeKey) ?? grammarDocs[0];
+
+  /** 复制当前篇目的链接（带 ?id=），图标短暂换对勾提示复制成功 */
+  const copyLink = useCallback(async () => {
+    if (!activeDoc) return;
+    const url = `${window.location.origin}${window.location.pathname}?id=${activeDoc.id}`;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      return;
+    }
+    setCopied(true);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => setCopied(false), 1500);
+  }, [activeDoc]);
+
   /** 正文卡上方那张标题卡的字：第一行取所属分组，第二行取当前篇名 */
   const title = activeDoc?.title;
   const groupTitle = grammarGroupTitleOf(activeDoc?.key);
@@ -124,7 +203,28 @@ const GrammarDesktopPage = () => {
                     </>
                   )}
                 </p>
-                <h2 className={styles.docTitle}>{title}</h2>
+                <div className={styles.docTitleRow}>
+                  <h2 className={styles.docTitle}>{title}</h2>
+                  {activeDoc && (
+                    <span className={styles.docId}>#{activeDoc.id}</span>
+                  )}
+                  {activeDoc && (
+                    <button
+                      type="button"
+                      className={styles.docShare}
+                      onClick={copyLink}
+                      aria-label={
+                        copied ? "已复制本篇链接" : "复制本篇链接"
+                      }
+                    >
+                      {copied ? (
+                        <RiCheckLine size={20} aria-hidden="true" />
+                      ) : (
+                        <RiShareForwardFill size={20} aria-hidden="true" />
+                      )}
+                    </button>
+                  )}
+                </div>
               </header>
             )}
 

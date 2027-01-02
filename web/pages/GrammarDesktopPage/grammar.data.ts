@@ -17,6 +17,8 @@ import type { Block } from "./grammar.type";
 export interface GrammarDoc {
   /** 文件路径，用作列表 key（同一篇稿子只可能有一个文件） */
   key: string;
+  /** 篇目编号：从 1 开始，按左列顺序连续编号，对应链接里的 `?id=` */
+  id: number;
   /** 篇目名：文件名去掉 `.nobject` 后缀 */
   title: string;
   blocks: Block[];
@@ -96,7 +98,7 @@ const allDocs: GrammarDoc[] = Object.entries(modules).flatMap(
       return [];
     }
 
-    return [{ key: path, title: topicOfPath(path), blocks: parsed.blocks }];
+    return [{ key: path, id: 0, title: topicOfPath(path), blocks: parsed.blocks }];
   },
 );
 
@@ -129,6 +131,19 @@ if (unlisted.length > 0) {
 export const grammarDocs: GrammarDoc[] = grammarGroups.flatMap(
   (group) => group.docs,
 );
+
+/* 编号按左列顺序从 1 开始连续编，链接里 `?id=3` 就指第 3 篇 */
+grammarDocs.forEach((doc, index) => {
+  doc.id = index + 1;
+});
+
+/** 按链接里的 `?id=` 找篇目；不是正整数或不存在的编号返回 undefined */
+export const grammarDocById = (
+  value: string | null | undefined,
+): GrammarDoc | undefined => {
+  if (!value || !/^\d+$/.test(value)) return undefined;
+  return grammarDocs.find((doc) => doc.id === Number(value));
+};
 
 /** 篇目 key → 所属分组标题（面包屑第一行「语法 > 分组名」用） */
 const GROUP_TITLE_BY_DOC = new Map(

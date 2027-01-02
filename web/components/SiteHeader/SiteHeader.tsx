@@ -11,6 +11,7 @@ import LanguageSwitch from "../LanguageSwitch/LanguageSwitch.tsx";
 import LogoDialog from "../LogoDialog/LogoDialog.tsx";
 import NortuLogo from "../NortuLogo/NortuLogo.tsx";
 import { toggleNortuZogi, useNortuZogi } from "../NortuZogi/nortuZogi.ts";
+import { toggleNortuCapsule, useNortuCapsule } from "../../nortuCapsule.ts";
 import {
   LANG_TO_SCRIPTOR_PAGE_TEXT_MAP,
   ScriptorKey,
@@ -29,6 +30,8 @@ const NAV_ITEMS = [
   { label: "词汇表", to: "/vocabulary" },
   { label: "语法", to: "/grammar" },
   { label: "打字机", to: "/scriptor" },
+  /* 文库：后续再加，先隐藏 */
+  // { label: "文库", to: "/corpus" },
 ];
 
 const SiteHeader = () => {
@@ -42,6 +45,8 @@ const SiteHeader = () => {
   const closeLogo = useCallback(() => setLogoOpen(false), []);
   /** 字符转换开关：状态是全局的，词汇表搜索框按它换字 */
   const nortuZogi = useNortuZogi();
+  /** Nortu 文本胶囊开关：状态是全局的，词汇表与语法页的 Nortu 语块按它换外形 */
+  const nortuCapsule = useNortuCapsule();
 
   /** 导航里当前页那一项的序号：交给 HoverFill 把选中底滑过去 */
   const navActiveIndex = NAV_ITEMS.findIndex((item) =>
@@ -121,6 +126,20 @@ const SiteHeader = () => {
               tone="dark"
             />
           )}
+
+          {/*
+           * Nortu 文本突出化：开着把 Nortu 语块包进胶囊，关掉直接摊成正文。
+           * 位置紧挨字符转换左边，与它同一套描边胶囊外观。
+           */}
+          <button
+            type="button"
+            className={styles.capsuleButton}
+            aria-pressed={nortuCapsule}
+            onClick={toggleNortuCapsule}
+            aria-label="突出化：Nortu 文本包在胶囊里（关闭则直接显示为正文）"
+          >
+            <span className={styles.capsuleGlyph}>突出化</span>
+          </button>
 
           {/*
            * 字符转换：按钮上直接写「ij → ıʒ」，一眼看出按下去会换什么。

@@ -6,7 +6,8 @@
  * 深色篇目列（同桌面左栏），选中一篇即切换并收起。没有底栏。
  */
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { RiArrowLeftRightFill } from "@remixicon/react";
+import { useSearchParams } from "react-router-dom";
+import { RiArrowLeftRightFill, RiCheckLine, RiShareForwardFill } from "@remixicon/react";
 import BackToTop from "../../components/BackToTop/BackToTop.tsx";
 import HoverFill from "../../components/HoverFill/HoverFill.tsx";
 import MobileHeader from "../../components/MobileHeader/MobileHeader.tsx";
@@ -19,6 +20,7 @@ import {
   grammarDocs,
   grammarGroups,
   grammarGroupTitleOf,
+  grammarDocById,
 } from "../GrammarDesktopPage/grammar.data";
 import styles from "./GrammarMobilePage.module.scss";
 
@@ -26,8 +28,13 @@ import styles from "./GrammarMobilePage.module.scss";
 const DOC_INDEX = new Map(grammarDocs.map((doc, index) => [doc.key, index]));
 
 const GrammarMobilePage = () => {
-  /** 当前选中的篇目（默认第一篇） */
-  const [activeKey, setActiveKey] = useState(grammarDocs[0]?.key ?? "");
+  /** 链接里的 `?id=`：进来时直接定位到对应篇目，切篇时写回地址栏 */
+  const [searchParams, setSearchParams] = useSearchParams();
+  const idParam = searchParams.get("id");
+  /** 当前选中的篇目（链接带有效 id 就用它，否则默认第一篇） */
+  const [activeKey, setActiveKey] = useState(
+    () => (grammarDocById(idParam) ?? grammarDocs[0])?.key ?? "",
+  );
   /** 左侧篇目列是否展开 */
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -35,11 +42,46 @@ const GrammarMobilePage = () => {
   const sidebarRef = useRef<ScrollAreaRef | null>(null);
   const activeCardRef = useRef<HTMLButtonElement | null>(null);
   const sidebarId = useId();
+  /** 刚复制过链接：图标短暂换成对勾 */
+  const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
 
   /** 词表与页面一起预热：拉到之后各枚语块自己换字 */
   useEffect(() => {
     void loadVocabulary();
   }, []);
+
+  /* 卸载时清掉复制提示的定时器 */
+  useEffect(
+    () => () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    },
+    [],
+  );
+
+  /*
+   * 地址栏里的 id 变了（前进后退、手动改链接）：有效就跟着切到对应篇目；
+   * 没有 id 或 id 不存在（比如直接打开 `/grammar`）就补成最小 id 那一篇。
+   */
+  useEffect(() => {
+    const doc = grammarDocById(idParam);
+    if (doc) {
+      setActiveKey(doc.key);
+      return;
+    }
+    const fallback = grammarDocs[0];
+    if (!fallback) return;
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.set("id", String(fallback.id));
+        return next;
+      },
+      { replace: true },
+    );
+  }, [idParam, setSearchParams]);
 
   /** 打开篇目列时把当前篇目滚到可视区约 1/3 高度处（滚动位置跟着列表内容走） */
   useEffect(() => {
@@ -68,17 +110,49 @@ const GrammarMobilePage = () => {
     return () => window.cancelAnimationFrame(frame);
   }, [sidebarOpen]);
 
-  /** 切篇：换正文，并把正文区滚回顶部；篇目列收起来把位置让给正文 */
-  const selectDoc = useCallback((key: string) => {
-    setActiveKey(key);
-    setSidebarOpen(false);
+  /** 切篇：换正文、把 id 写回链接，并把正文区滚回顶部；篇目列收起来把位置让给正文 */
+  const selectDoc = useCallback(
+    (key: string) => {
+      setActiveKey(key);
+      setCopied(false);
+      setSidebarOpen(false);
+      const doc = grammarDocs.find((item) => item.key === key);
+      if (doc) {
+        setSearchParams(
+          (prev) => {
+            const next = new URLSearchParams(prev);
+            next.set("id", String(doc.id));
+            return next;
+          },
+          { replace: true },
+        );
+      }
 
-    const viewport = paperRef.current?.scrollElement();
-    if (viewport) viewport.scrollTop = 0;
-  }, []);
+      const viewport = paperRef.current?.scrollElement();
+      if (viewport) viewport.scrollTop = 0;
+    },
+    [setSearchParams],
+  );
 
   const activeDoc =
     grammarDocs.find((doc) => doc.key === activeKey) ?? grammarDocs[0];
+
+  /** 复制当前篇目的链接（带 ?id=），图标短暂换对勾提示复制成功 */
+  const copyLink = useCallback(async () => {
+    if (!activeDoc) return;
+    const url = `${window.location.origin}${window.location.pathname}?id=${activeDoc.id}`;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      return;
+    }
+    setCopied(true);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => setCopied(false), 1500);
+  }, [activeDoc]);
+
   const title = activeDoc?.title;
   const groupTitle = grammarGroupTitleOf(activeDoc?.key);
 
@@ -111,12 +185,29 @@ const GrammarMobilePage = () => {
                   </>
                 )}
                 <span className={styles.titleDoc}>{title ?? "语法"}</span>
+                {activeDoc && (
+                  <span className={styles.titleId}>#{activeDoc.id}</span>
+                )}
               </span>
               <RiArrowLeftRightFill
                 className={styles.titleIcon}
                 aria-hidden="true"
               />
             </button>
+            {activeDoc && (
+              <button
+                type="button"
+                className={styles.titleCopyButton}
+                onClick={copyLink}
+                aria-label={copied ? "已复制本篇链接" : "复制本篇链接"}
+              >
+                {copied ? (
+                  <RiCheckLine aria-hidden="true" />
+                ) : (
+                  <RiShareForwardFill aria-hidden="true" />
+                )}
+              </button>
+            )}
           </div>
         </MobileHeader>
 

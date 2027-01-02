@@ -9,6 +9,7 @@ import {
 } from "@remixicon/react";
 import NortuLogo from "../NortuLogo/NortuLogo.tsx";
 import { toggleNortuZogi, useNortuZogi } from "../NortuZogi/nortuZogi.ts";
+import { toggleNortuCapsule, useNortuCapsule } from "../../nortuCapsule.ts";
 import LanguageSwitch from "../LanguageSwitch/LanguageSwitch.tsx";
 import {
   LANG_TO_SCRIPTOR_PAGE_TEXT_MAP,
@@ -30,6 +31,8 @@ const NAV_ITEMS = [
   { label: "词汇表", to: "/vocabulary" },
   { label: "语法", to: "/grammar" },
   { label: "打字机", to: "/scriptor" },
+  /* 文库：后续再加，先隐藏 */
+  // { label: "文库", to: "/corpus" },
 ];
 
 type MobileHeaderProps = {
@@ -52,6 +55,7 @@ const MobileHeader = ({
   const [logoOpen, setLogoOpen] = useState(false);
 
   const nortuZogi = useNortuZogi();
+  const nortuCapsule = useNortuCapsule();
   const menuRef = useRef<HTMLDivElement | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
 
@@ -155,6 +159,18 @@ const MobileHeader = ({
                 tone="dark"
               />
             )}
+
+            <button
+              type="button"
+              role="menuitemcheckbox"
+              aria-checked={nortuCapsule}
+              aria-pressed={nortuCapsule}
+              aria-label="突出化：Nortu 文本包在胶囊里（关闭则直接显示为正文）"
+              className={styles.menuCapsuleButton}
+              onClick={toggleNortuCapsule}
+            >
+              <span className={styles.capsuleGlyph}>突出化</span>
+            </button>
 
             <button
               type="button"
